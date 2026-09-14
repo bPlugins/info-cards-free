@@ -4,8 +4,8 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, cards, gutenberg, info, section  
 Buy me a coffee: https://www.buymeacoffee.com/abuhayat
 Requires at least: 6.5+
-Tested up to: 7.0
-Stable tag: 3.0.2
+Tested up to: 7.1
+Stable tag: 3.0.3
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -54,6 +54,7 @@ In conclusion, the Info Cards Block Plugin is an excellent choice for anyone loo
 - Card shadows & depth effects.
 - Priority updates & support.
 - Added 7+ new built-in blocks.
+- Added a new Analytics page to track block performance and activity.
 
 
 
@@ -164,6 +165,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+= 3.0.3- 15 Sep, 2026 =
+* Added a new Analytics page to track block performance and activity.
 = 3.0.2- 08 July, 2026 =
 * Add the Modern Dashboard
 = 3.0.1- 10 June, 2026 =

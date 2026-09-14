@@ -20,6 +20,7 @@ import {
 import { useState } from "react";
 import { BDevice } from "../../../../../../../../bpl-tools/Components/Deprecated";
 import { gearIcon } from "../../../../../../../../bpl-tools/utils/icons";
+import AdvertiseCard from '../../../../../../../../bpl-tools/ProControls/AdvertiseCard'
 
 
 const General = ({
@@ -84,179 +85,8 @@ const General = ({
         title={__("Themes ", "info-cards")}
         initialOpen={true}
       >
-        <SelectControl
-          className="mt20"
-          label={__("Choose A Theme", "info-cards")}
-          labelPosition="left"
-          value={theme}
-          onChange={(val) => {
-            const newCards = cards.map((card) => ({
-              ...card,
-              background: ["default", "theme1", "theme2", "theme3"].includes(
-                val
-              )
-                ? { color: "#fff" }
-                : { color: "#570DF8" },
-            }));
+     <AdvertiseCard planLink="/wp-admin/admin.php?page=info-cards-dashboard#/pricing" />
 
-            "default" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 3 },
-                layout: "vertical",
-                titleColor: "#000",
-                descColor: "#000",
-                isImg: true,
-                imgPos: "first",
-                cardPadding: { top: "0", right: "0", bottom: "0", left: "0" },
-                btnColors: { color: "#fff", bg: "#4527a4" },
-                btnHovColors: { color: "#fff", bg: "#fe6601" },
-                            align:"none",
-                            styles:{}
-
-              });
-            // updateAllCard("background", { color: "#fff" })
-
-            "theme1" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 3 },
-                layout: "vertical",
-                titleColor: "#000",
-                descColor: "#000",
-                isImg: true,
-                imgPos: "last",
-                cardPadding: { top: "0", right: "0", bottom: "0", left: "0" },
-                btnColors: { color: "#fff", bg: "#4527a4" },
-                btnHovColors: { color: "#fff", bg: "#fe6601" },
-                            align:"none",
-                            styles:{}
-
-              });
-            // updateAllCard("background", { color: "#fff" })
-
-            "theme2" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 3 },
-                layout: "vertical",
-                titleColor: "#000",
-                descColor: "#000",
-                isImg: true,
-                imgPos: "first",
-                cardPadding: {
-                  top: "15px",
-                  right: "15px",
-                  bottom: "15px",
-                  left: "15px",
-                },
-                btnColors: { color: "#fff", bg: "#4527a4" },
-                btnHovColors: { color: "#fff", bg: "#fe6601" },
-                            align:"none",
-                            styles:{}
-
-              });
-            // updateAllCard("background", { color: "#fff" })
-
-            "theme3" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 2 },
-                layout: "horizontal",
-                titleColor: "#000",
-                descColor: "#000",
-                isImg: true,
-                imgPos: "first",
-                cardPadding: { top: "0", right: "0", bottom: "0", left: "0" },
-                btnColors: { color: "#fff", bg: "#4527a4" },
-                btnHovColors: { color: "#fff", bg: "#fe6601" },
-                            align:"none"
-
-              });
-            // updateAllCard("background", { color: "#fff" })
-
-            "theme4" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 3 },
-                layout: "vertical",
-                isImg: true,
-                imgPos: "first",
-                titleColor: "#fff",
-                descColor: "#fff",
-                cardPadding: { top: "0", right: "0", bottom: "0", left: "0" },
-                btnColors: { color: "#fff", bg: "#000" },
-                btnHovColors: { color: "#ffffffb3", bg: "#000000b3" },
-                            align:"none",
-                            styles:{}
-
-              });
-            // updateAllCard("background", { color: "#570DF8" }));
-
-            "theme5" === val &&
-              setAttributes({
-                cards: newCards,
-                theme: val,
-                columns: { ...columns, desktop: 3 },
-                layout: "vertical",
-                isImg: true,
-                imgPos: "first",
-                titleColor: "#fff",
-                descColor: "#fff",
-                cardPadding: { top: "0", right: "0", bottom: "0", left: "0" },
-                btnColors: { color: "#fff", bg: "#000" },
-                btnHovColors: { color: "#ffffffb3", bg: "#000000b3" },
-                            align:"none",
-                            styles:{}
-
-              });
-
-
-            // updateAllCard("background", { color: "#570DF8" })
-
-       
-          }}
-          options={[
-            { label: "Default", value: "default" },
-            { label: "Theme 1", value: "theme1" },
-            { label: "Theme 2", value: "theme2" },
-            { label: "Theme 3", value: "theme3" },
-            { label: "Theme 4", value: "theme4" },
-            { label: "Theme 5", value: "theme5" }
-          ]}
-        />
-
-        {theme === "theme10" ?
-          <div
-            style={{
-              backgroundColor: "#e7f3fe",
-              color: "#084298",
-              padding: "10px",
-              borderLeft: "5px solid #2196F3",
-              borderRadius: "4px",
-              margin: "10px 0",
-            }}
-          >
-            💡 <strong>Note:</strong> This mouse animation works only on the
-            frontend.
-          </div>:<div
-            style={{
-              backgroundColor: "#e7f3fe",
-              color: "#084298",
-              padding: "10px",
-              borderLeft: "5px solid #2196F3",
-              borderRadius: "4px",
-              margin: "10px 0",
-            }}
-          >
-            💡 <strong>Note:</strong> If you change the theme now, certain settings will return to their default values
-          </div>
-        }
       </PanelBody>
 
     
@@ -626,6 +456,8 @@ const General = ({
               </>
             )}
           </PanelBody>
+     <AdvertiseCard planLink="/wp-admin/admin.php?page=info-cards-dashboard#/pricing" />
+
         </>
      
 

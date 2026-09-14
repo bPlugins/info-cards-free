@@ -18,7 +18,7 @@ export const dashboardInfo = (info) => {
     media: {
       logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
       banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-      thumbnail: `https://ps.w.org/info-cards/assets/icon-128x128.png?rev=2881794`,
+            thumbnail: `https://ps.w.org/info-cards/assets/icon.svg?rev=3623293`,
       //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
       // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
       // isYoutube: false,
@@ -169,6 +169,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+     {
+  version:"3.0.3",
+  type:"new",
+  list:[
+    "<strong>New:</strong> Added a new Analytics page to track block performance and activity.",
+  ]
+},
     {
       version: "3.0.2",
       type: "update",
@@ -234,6 +241,7 @@ export const welcomeInfo = (adminUrl = "") => ({
     "Padding & Spacing Options",
     "Border Style & Radius Control",
     "Added 9+ new built-in blocks.",
+    "Added a new Analytics page to track block performance and activity."
   ],
 });
 
