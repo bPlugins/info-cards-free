@@ -169,6 +169,14 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "3.0.4",
+      type: "update",
+      list: [
+        "<strong>Update:</strong> Improved the Analytics page with card click tracking, 7D/30D/3M date ranges, a daily clicks chart and CSV export.",
+        "<strong>Update:</strong> Added data retention settings and an option to clear analytics data.",
+      ],
+    },
      {
   version:"3.0.3",
   type:"new",
