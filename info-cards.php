@@ -4,7 +4,7 @@
  * Description:       Create beautiful cards with text and image.
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Version:           3.0.5
+ * Version:           3.0.6
  * Author:            bPlugins
  * Author URI:        http://bplugins.com
  * Plugin URI:        https://wordpress.org/plugins/info-cards/
@@ -30,7 +30,7 @@ if ( function_exists( 'info_cards_fs' ) ) {
     } );
 } else {
 
-    define( 'ICB_VERSION',    isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '3.0.5' );
+    define( 'ICB_VERSION',    isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '3.0.6' );
     define( 'ICB_DIR_URL',    plugin_dir_url( __FILE__ ) );
     define( 'ICB_DIR_PATH',   plugin_dir_path( __FILE__ ) );
 
@@ -82,6 +82,7 @@ if ( function_exists( 'info_cards_fs' ) ) {
     require_once ICB_DIR_PATH . 'includes/utility/functions.php';
     require_once ICB_DIR_PATH . 'includes/rootPlugin/plugin.php';
     require_once ICB_DIR_PATH . 'includes/class-infoCards-analytics.php';
+    require_once ICB_DIR_PATH . 'includes/admin/Deal.php';
     require_once ICB_DIR_PATH . 'includes/class-icb-promo-banner.php';
 
     new InfoCards_Analytics();
@@ -91,18 +92,27 @@ if ( function_exists( 'info_cards_fs' ) ) {
     // -----------------------------------------------------------------------
 function pluginActionLinks( $links, $file ) {
     if ( plugin_basename( __FILE__ ) === $file ) {
-        $goProLink = 'https://bplugins.com/products/info-cards/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+        if ( \ICB\Deal::isActive() ) {
+            $links['bfcm-deal'] = sprintf(
+                '<a href="%s" style="%s">%s</a>',
+                esc_url( \ICB\Deal::url() ),
+                'color: #dc2626; font-weight: 700;',
+                sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    __( 'Get Pro Now and Save %s in this BFCM!', 'info-cards' ),
+                    \ICB\Deal::offText()
+                )
+            );
+        } else {
+            $goProLink = 'https://bplugins.com/products/info-cards/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
 
-        $linkText = ( current_time( 'Y-m-d' ) > '2026-12-05' )
-            ? __( 'Upgrade to Pro', 'info-cards' )
-            : __( 'Upgrade to Pro & Save Up to 45% This Black Friday!', 'info-cards' );
-
-        $links['help-and-demos'] = sprintf(
-            '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-            esc_url( $goProLink ),
-            'color:#d63638;font-weight:bold;',
-            $linkText
-        );
+            $links['help-and-demos'] = sprintf(
+                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
+                esc_url( $goProLink ),
+                'color:#d63638;font-weight:bold;',
+                __( 'Upgrade to Pro', 'info-cards' )
+            );
+        }
     }
 
     return $links;

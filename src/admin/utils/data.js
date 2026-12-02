@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 import { animatedGradientCardsIcon, expandableAnimatedCardSliderIcon, expandingFlexCardsIcon, foldOutRevealIcon, infoCardsIcon, magnifyingGlassCardsIcon, newsCardsIcon, playerCardsIcon } from "../../utils/icons";
 
 const slug = "info-cards";
@@ -44,6 +46,55 @@ export const dashboardInfo = (info) => {
       label: "Start Now",
       url: `wp-admin/post-new.php?post_type=page&title=Info Cards<!-- wp:icb/cards {"align":"wide","clientId":"24b0b5bd-d1b5-4234-9e21-684af8a46e6f"} /-->&nonce=${nonce}`,
     },
+  };
+};
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ICB\Deal).
+export const dealPageInfo = (info) => {
+  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+  const { media, freemius } = dashboardInfo({ version });
+  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+  return {
+    name: 'Info Cards',
+    version,
+    media,
+    freemius,
+    deal: {
+      endTime,
+      discount,
+      upTo,
+      coupon,
+      label: __('Black Friday · Cyber Monday', 'info-cards'),
+      licenses: [1, 3, null],
+      featured: 'unlimited',
+      cycles: ['lifetime'],
+      hero: {
+        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 12+ ready-made themes, hover and animation effects, and shortcodes for any page builder.', 'info-cards')
+      },
+      spotlight: {
+        licenses: 1,
+        cycle: 'lifetime',
+        items: [
+          { title: __('ShortCode Anywhere', 'info-cards'), description: __('Embed cards in any page builder or theme', 'info-cards') },
+          { title: __('12+ Ready-Made Themes', 'info-cards'), description: __('Polished card designs, ready in one click', 'info-cards') },
+          { title: __('Advanced Layout Templates', 'info-cards'), description: __('Grid, list and creative card arrangements', 'info-cards') },
+          { title: __('Hover & Animation Effects', 'info-cards'), description: __('Bring cards to life on hover and scroll', 'info-cards') },
+          { title: __('Gradient & Advanced Colors', 'info-cards'), description: __('Gradient backgrounds and full color control', 'info-cards') },
+          { title: __('Card Shadow & Depth Effects', 'info-cards'), description: __('Layered shadows for a modern 3D look', 'info-cards') }
+        ]
+      },
+      pricingUrl: `https://bplugins.com/products/info-cards/pricing/?${utm}`,
+      supportUrl: 'https://bplugins.com/support/',
+      dashboardUrl,
+      terms: sprintf(
+        /* translators: %s: Last day of the sale. */
+        __('Sale ends %s. Prices are in USD.', 'info-cards'),
+        endDate
+      )
+    }
   };
 };
 
@@ -169,6 +220,13 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+{
+  version: "3.0.6",
+  type: "new",
+  list: [
+    "<strong>New:</strong> Added a Black Friday deal page with live sale prices; the promotional banner and plugin action link now open it.",
+  ],
+},
 {
   version: "3.0.5",
   type: "update",
