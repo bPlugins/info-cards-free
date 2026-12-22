@@ -13,7 +13,7 @@ const Theme5 = ({ attributes, card, index, updateCard }) => {
         <img src={img} alt={title} />
       ) : (
         <MediaPlaceholder
-          label={__(" Card Image:", "imgBox")}
+          label={__(" Card Image:", "info-cards")}
           value={{ url: img }}
           onChange={(val) => updateCard(index, "img", val?.url)}
         />

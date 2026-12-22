@@ -74,20 +74,20 @@ import { BBlocksAds } from "../../../../../../../bpl-tools/Components";
           <AlignmentToolbar
             value={alignment}
             onChange={(val) => setAttributes({ alignment: val })}
-            describedBy={__("Block Name Alignment")}
+            describedBy={__("Block Name Alignment", "info-cards")}
             alignmentControls={[
               {
-                title: __("Block Name in left", "textdomain"),
+                title: __("Block Name in left", "info-cards"),
                 align: "left",
                 icon: "align-left",
               },
               {
-                title: __("Block Name in center", "textdomain"),
+                title: __("Block Name in center", "info-cards"),
                 align: "center",
                 icon: "align-center",
               },
               {
-                title: __("Block Name in right", "textdomain"),
+                title: __("Block Name in right", "info-cards"),
                 align: "right",
                 icon: "align-right",
               },

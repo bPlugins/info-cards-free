@@ -1,14 +1,13 @@
-=== Info Cards – Add Text and Media in Card Layouts===
-Contributors: bplugins, abuhayat, shihabshamim, freemius
+=== Info Cards – Add Text and Media in Card Layouts ===
+Contributors: bplugins, abuhayat, shihabshamim
 Donate link: https://www.buymeacoffee.com/abuhayat
-Tags: block, cards, gutenberg, info, section  
-Buy me a coffee: https://www.buymeacoffee.com/abuhayat
-Requires at least: 6.5+
-Tested up to: 7.1
-Stable tag: 3.0.6
+Tags: block, cards, gutenberg, info, section
+Requires at least: 6.5
+Tested up to: 7.2
+Stable tag: 3.0.7
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Simple and easy way to create and display information cards anywhere . 
 
@@ -32,32 +31,23 @@ In conclusion, the Info Cards Block Plugin is an excellent choice for anyone loo
 
 = Free Features =
 
--  Fully customizable.
--  Set custom color.
--  Build-in templates.
--  Set Columns, column gap and row gap .
--  Use an image in the card.
--  Support links.
--  Typography .
--  Responsive layout.
--  Easy to use.
-- Added a new Analytics page to track block performance and activity.
+* 6 ready-made themes: Default and Theme 1 to Theme 5.
+* Vertical and horizontal layouts, columns per device, column gap and row gap.
+* Title, description, image, button and link for each card.
+* Typography controls: font family, weight, size per device, spacing and more.
+* Custom colors, gradient backgrounds, padding, border radius and card shadow.
+* Shortcodes: build cards under Info Cards > ShortCodes and show them in any page builder with `[icb id="123"]`.
+* Analytics: clicks per card for the last 7, 30 or 90 days, with CSV export.
+* Responsive layout.
 
 = Pro Features =
--  Universal Shortcodes: Compatible with all page builders.
--  All Free features.
--  12+ ready-made themes.
-- Advanced templates & layouts.
-- More typography controls (font family, weight, spacing).
-- Hover & animation effects.
-- Gradient & advanced color options.
-- Border, padding, margin full control.
-- Card shadows & depth effects.
-- Priority updates & support.
-- Added 7+ new built-in blocks.
-- Added a new Analytics page to track block performance and activity.
 
+Info Cards Pro is a separate plugin with:
 
+* 7 more themes (Theme 6 to Theme 12), with their own layouts, hover and animation effects.
+* 8 more blocks: 3D Fold Out Reveal, Animated Gradient Cards, Expandable Animated Card Slider, Expanding Flex Cards, Magnifying Glass Cards, News Cards, Nice Box and Player Cards.
+* Analytics for custom date ranges and up to 6 months.
+* Priority support.
 
 = How to use info cards =
 - Install the info cards plugin.
@@ -108,7 +98,7 @@ In conclusion, the Info Cards Block Plugin is an excellent choice for anyone loo
 4. Activate the plugin and Enjoy!
 
 = Manually: =
-1. Download the plugin zip file from wordpress.org website and upload the **business-review.zip**  to the **`/wp-content/plugins/`** directory
+1. Download the plugin zip file from wordpress.org website and upload the **info-cards.zip**  to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
@@ -141,6 +131,10 @@ You can use unlimited times as you want.
 
 You can post your questions on the [support forum here](https://wordpress.org/support/plugin/info-cards/)
 
+= Does the plugin load Google Fonts? =
+
+Only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings). It is off on a new site. On a site that used the plugin before version 3.0.7 it is turned on during the update, so your cards look and work the same. Nothing is loaded from Google unless a card has a Google font chosen in its Typography.
+
 
 == Screenshots ==
 1. Info Cards-Default
@@ -149,23 +143,75 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 4. Info Cards-Theme 3
 5. Info Cards-Theme 4
 6. Info Cards-Theme 5
-7. Info Cards-Theme 6
-8. Info Cards-Theme 7
-9. Info Cards-Theme 8
-10. Info Cards-Theme 9
-11. Info Cards-Theme 10
-12. Info Cards-Theme 11
-13. Info Cards-Theme 12
-14. 3D Fold Out Revel 
-15. Animated Gradient Cards
-16. Expandable Animated Card Slider
-17. Expanding Flex Cards 
-18. Magnifying Glass Cards 
-19. News Cards 
-20. Player Cards 
+7. Info Cards-Theme 6 (Pro)
+8. Info Cards-Theme 7 (Pro)
+9. Info Cards-Theme 8 (Pro)
+10. Info Cards-Theme 9 (Pro)
+11. Info Cards-Theme 10 (Pro)
+12. Info Cards-Theme 11 (Pro)
+13. Info Cards-Theme 12 (Pro)
+14. 3D Fold Out Revel (Pro)
+15. Animated Gradient Cards (Pro)
+16. Expandable Animated Card Slider (Pro)
+17. Expanding Flex Cards (Pro)
+18. Magnifying Glass Cards (Pro)
+19. News Cards (Pro)
+20. Player Cards (Pro)
+
+
+== External Services ==
+
+The plugin connects to the following services only in the cases described here.
+
+= Google Fonts =
+Used only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings; off on a new site, and turned on automatically when updating a site that used the plugin before version 3.0.7). Then, on the pages that show a card with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
+Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
+
+= Freemius checkout =
+Only when an administrator clicks a buy button on the plugin's Pricing or Feature Comparison page (Info Cards > Help And Demo), the Freemius checkout opens in a new browser tab (checkout.freemius.com) to buy Info Cards Pro. Nothing is sent before that click.
+Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
+
+= bPlugins demos and documentation =
+The Demos, Documentation, Support and Pricing links open pages on bblockswp.com and bplugins.com in a new tab when clicked. Nothing is loaded from these sites before a click.
+Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
+
+Click analytics are stored only in your own site's database: the card title, the page and the number of clicks per day. No IP address is stored; a salted hash of it is kept for about a minute to ignore repeated clicks.
+
+
+== Source Code & Build ==
+
+The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag v3.0.7), together with the shared bPlugins component library bpl-tools (tag v3.0.0).
+
+* Plugin source: https://github.com/bPlugins/info-cards-free/tree/v3.0.7
+* bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.0.0
+
+To build:
+
+1. Place the two repositories side by side: `info-cards-free/` and `bpl-tools/` in the same parent folder.
+2. In `bpl-tools/`: `npm install --legacy-peer-deps`
+3. In `info-cards-free/`: `npm ci --legacy-peer-deps && npm run build`
+
+The source is in `src/` (block: `src/blocks/info-cards/`, dashboard: `src/admin/`) and the build helpers are in `tools/`.
+
+Bundled third-party code, fonts and images:
+
+* bpl-tools (bPlugins), GPL-2.0-or-later: https://github.com/bPlugins/bpl-tools
+* Immer, MIT: https://github.com/immerjs/immer
+* React Router, MIT: https://github.com/remix-run/react-router
+* Lato and Roboto fonts (admin pages only), SIL Open Font License 1.1: https://fonts.google.com/specimen/Lato, https://fonts.google.com/specimen/Roboto (licence texts in `assets/fonts/`)
+* Block example photo, Pexels License: https://www.pexels.com/photo/97533/
 
 
 == Changelog ==
+
+= 3.0.7 - 22 Dec, 2026 =
+* New: "Load Google Fonts" setting. Updated sites keep their Google Fonts.
+* New: The Analytics page shows your real click summary: clicks, cards clicked, busiest day and daily average.
+* Update: The dashboard, the editor and the Analytics page load nothing from other servers, except a Google font chosen in a card while "Load Google Fonts" is on.
+* Update: Removed the Freemius SDK, the promotional banner and page, an unused external script and the "delete data on uninstall" switch, which had no effect. Your data is kept when the plugin is deleted.
+* Fix: The dashboard links work when WordPress is installed in a subfolder.
+* Security: Safer card text, styles, shortcode, dashboard settings and click tracking.
+
 
 
 = 3.0.6 - 02 Dec, 2026 =
@@ -234,6 +280,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Upgrade Notice ==
+
+= 3.0.7 =
+No remote requests without your action, Google Fonts only when enabled, security fixes. Your cards, shortcodes, analytics and settings are kept.
 
 = 1.0.11 - 1 July, 2025 =
 * Resolved the button hide issue and added five new themes;

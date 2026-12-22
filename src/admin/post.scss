@@ -1,6 +1,6 @@
 $primaryColor: #146EF5;
 
-.bPlAdminShortcode {
+.infoCardsAdminShortcode {
 	position: relative;
 	display: inline-block;
 	margin: 0 auto;
@@ -16,7 +16,7 @@ $primaryColor: #146EF5;
 		border-radius: 3px;
 	}
 
-	.tooltip {
+	.infoCardsTooltip {
 		visibility: hidden;
 		width: 140px;
 		background-color: #555;
@@ -44,7 +44,7 @@ $primaryColor: #146EF5;
 		}
 	}
 
-	&:hover .tooltip {
+	&:hover .infoCardsTooltip {
 		visibility: visible;
 		opacity: 1;
 	}

@@ -4,119 +4,60 @@
  * Description:       Create beautiful cards with text and image.
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Version:           3.0.6
+ * Version:           3.0.7
  * Author:            bPlugins
- * Author URI:        http://bplugins.com
+ * Author URI:        https://bplugins.com
  * Plugin URI:        https://wordpress.org/plugins/info-cards/
- * License:          GPLv3 or later
- * License URI:        http://www.gnu.org/licenses/gpl-3.0.html
+ * License:           GPLv3 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       info-cards
- * @fs_free_only /vendor/freemius-lite
+ *
+ * @package InfoCards
  */
 
-if ( ! defined( 'ABSPATH' ) ) { exit; }
-
-if ( function_exists( 'info_cards_fs' ) ) {
-    register_activation_hook( __FILE__, function () {
-        if ( ! function_exists( 'is_plugin_active' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        }
-        if ( is_plugin_active( 'info-cards/info-cards.php' ) ) {
-            deactivate_plugins( 'info-cards/info-cards.php' );
-        }
-        if ( is_plugin_active( 'info-cards-pro/info-cards.php' ) ) {
-            deactivate_plugins( 'info-cards-pro/info-cards.php' );
-        }
-    } );
-} else {
-
-    define( 'ICB_VERSION',    isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '3.0.6' );
-    define( 'ICB_DIR_URL',    plugin_dir_url( __FILE__ ) );
-    define( 'ICB_DIR_PATH',   plugin_dir_path( __FILE__ ) );
-
-    define( 'ICB_DIR',      ICB_DIR_URL );
-    define( 'ICB_DIR_PATH_LEGACY', ICB_DIR_PATH );
-
-    if ( ! function_exists( 'info_cards_fs' ) ) {
-        function info_cards_fs() {
-            global $info_cards_fs;
-
-            if ( ! isset( $info_cards_fs ) ) {
-               
-                    require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
-                
-
-                $apbConfig = [
-                    'id'                  => '17727',
-                    'slug'                => 'info-cards',
-                    'type'                => 'plugin',
-                    'public_key'          => 'pk_a98bc1d71dc1e0a8bf0aede3af3e0',
-                    'is_premium'          => false,
-                    'premium_suffix'      => 'Pro',
-                    'has_premium_version' => true,
-                    'has_addons'          => false,
-                    'has_paid_plans'      => true,
-                    'trial'               => [
-                        'days'               => 7,
-                        'is_require_payment' => false,
-                    ],
-                    'menu'                => [
-                        'slug'       => 'info-cards-dashboard',
-                        'first-path' => 'admin.php?page=info-cards-dashboard#/welcome',
-                        'support'    => false,
-                    ],
-                ];
-
-                $info_cards_fs =fs_lite_dynamic_init( $apbConfig );
-            }
-
-            return $info_cards_fs;
-        }
-
-        info_cards_fs();
-        do_action( 'info_cards_fs_loaded' );
-    }
-
-    
-
-    require_once ICB_DIR_PATH . 'includes/utility/functions.php';
-    require_once ICB_DIR_PATH . 'includes/rootPlugin/plugin.php';
-    require_once ICB_DIR_PATH . 'includes/class-infoCards-analytics.php';
-    require_once ICB_DIR_PATH . 'includes/admin/Deal.php';
-    require_once ICB_DIR_PATH . 'includes/class-icb-promo-banner.php';
-
-    new InfoCards_Analytics();
-
-    // -----------------------------------------------------------------------
-    // Plugin action links
-    // -----------------------------------------------------------------------
-function pluginActionLinks( $links, $file ) {
-    if ( plugin_basename( __FILE__ ) === $file ) {
-        if ( \ICB\Deal::isActive() ) {
-            $links['bfcm-deal'] = sprintf(
-                '<a href="%s" style="%s">%s</a>',
-                esc_url( \ICB\Deal::url() ),
-                'color: #dc2626; font-weight: 700;',
-                sprintf(
-                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-                    __( 'Get Pro Now and Save %s in this BFCM!', 'info-cards' ),
-                    \ICB\Deal::offText()
-                )
-            );
-        } else {
-            $goProLink = 'https://bplugins.com/products/info-cards/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
-
-            $links['help-and-demos'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="%s">%s</a>',
-                esc_url( $goProLink ),
-                'color:#d63638;font-weight:bold;',
-                __( 'Upgrade to Pro', 'info-cards' )
-            );
-        }
-    }
-
-    return $links;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'pluginActionLinks', 10, 2 );
+/*
+ * Whether Info Cards Pro is active on this site (single site or network-wide).
+ * Pro replaces this free plugin and registers the same block, post type and shortcode, so while it is
+ * active the free code does not load at all. Pro defines info_cards_fs() when it loads first; the folder
+ * check covers every other load order. A closure, so no global function is declared just for this check.
+ */
+$infocards_pro_active = ( static function () {
+	if ( function_exists( 'info_cards_fs' ) ) {
+		return true;
+	}
+
+	$active = (array) get_option( 'active_plugins', [] );
+
+	if ( is_multisite() ) {
+		$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) );
+	}
+
+	foreach ( $active as $plugin ) {
+		if ( is_string( $plugin ) && 0 === strpos( $plugin, 'info-cards-pro/' ) ) {
+			return true;
+		}
+	}
+
+	return false;
+} )();
+
+if ( ! $infocards_pro_active && ! defined( 'INFOCARDS_VERSION' ) ) {
+	define( 'INFOCARDS_VERSION', '3.0.7' );
+	define( 'INFOCARDS_FILE', __FILE__ );
+	define( 'INFOCARDS_DIR_URL', plugin_dir_url( __FILE__ ) );
+	define( 'INFOCARDS_DIR_PATH', plugin_dir_path( __FILE__ ) );
+
+	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-settings.php';
+	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-analytics.php';
+	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-plugin.php';
+
+	new InfoCards_Settings();
+	new InfoCards_Analytics();
+	new InfoCards_Plugin();
+
+	register_deactivation_hook( __FILE__, [ 'InfoCards_Analytics', 'unschedule' ] );
 }

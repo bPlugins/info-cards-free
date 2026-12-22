@@ -1,55 +1,47 @@
-	import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 
-	import Welcome       from '../../../../bpl-tools/Admin/Welcome';
-	import Demos         from '../../../../bpl-tools/Admin/Demos';
-	import Pricing       from '../../../../bpl-tools/Admin/Pricing';
-	import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
-	import OurPlugins    from '../../../../bpl-tools/Admin/OurPlugins';
-	import Settings      from '../../../../bpl-tools/Admin/Settings';
-	import Blocks        from '../../../../bpl-tools/Admin/Blocks';
+// Free variants (bpl-tools v3.0.0): no Pro plan badge, Pro ad panel or isPremium branches in the bundle.
+import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
+import Blocks from '../../../../bpl-tools/Admin/Blocks';
+import Demos from '../../../../bpl-tools/Admin/Demos';
+// The Base components take the product data as a prop: the bundled copy (utils/product-17727.json) is used,
+// so the Pricing and Feature Comparison pages make no request to api.bplugins.com.
+import PricingBase from '../../../../bpl-tools/Admin/Pricing/Base';
+import FeatureCompareBase from '../../../../bpl-tools/Admin/FeatureCompare/Base';
 
-	import Layout  from './Layout';
-	import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
-	import useBlocksSettings from '../hooks/useBlocksSettings';
-	import blocks from '../utils/blocks';
+import Layout from './Layout';
+import GoogleFontsSetting from './GoogleFontsSetting';
+import useBlocksSettings from '../hooks/useBlocksSettings';
+import blocks from '../utils/blocks';
+import { demoInfo, pricingInfo, welcomeInfo } from '../utils/data';
+import product from '../utils/product-17727.json';
 
-	const App = ( props ) => {
-		const { adminUrl, action, nonce } = props;
-		const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
+// Old bookmarks (#/our-plugins) fall through to "*" and open the Welcome page.
+const App = (props) => {
+	const { adminUrl, action, nonce } = props;
+	const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
 
-		return (
-			<Router>
-				<Routes>
-					<Route path='/' element={ <Layout { ...props } /> }>
-						<Route index          element={ <Welcome { ...props } { ...welcomeInfo(adminUrl) } /> } />
-						<Route path='welcome'  element={ <Welcome { ...props } { ...welcomeInfo(adminUrl) } /> } />
+	return <Router>
+		<Routes>
+			<Route path='/' element={<Layout {...props} />}>
+				<Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
-						{/* Block toggle management — always visible */ }
-						<Route path='blocks'         element={	<Blocks
-							{...props}
-							pageTitle='All Blocks'
-							allBlocks={blocks}
-							disabledBlocks={data}
-							status={internalStatus}
-							onChange={saveToBackend} />
-					}
-					/>
+				<Route path='welcome' element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
-						<Route path='demos'          element={ <Demos demoInfo={ demoInfo } { ...props } /> } />
+				<Route path='blocks' element={<Blocks {...props} pageTitle={__('All Blocks', 'info-cards')} allBlocks={blocks} disabledBlocks={data} status={internalStatus} onChange={saveToBackend} />} />
 
-						<Route path='pricing'          element={ <Pricing pricingInfo={ pricingInfo } options={ {} } { ...props } /> } /> 
-						<Route path='feature-comparison' element={ <FeatureCompare plans={ [ 'free', 'pro' ] } { ...props } /> } /> 
+				<Route path='demos' element={<Demos demoInfo={demoInfo} {...props} />} />
 
+				<Route path='pricing' element={<PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={product} />} />
 
-						<Route path='our-plugins'    element={ <OurPlugins { ...props } /> } />
+				<Route path='feature-comparison' element={<FeatureCompareBase plans={['free', 'pro']} {...props} product={product} />} />
 
-						<Route path='settings'       element={ <Settings { ...props } ajaxAction='icbSaveUninstallOption' /> } />
+				<Route path='settings' element={<GoogleFontsSetting {...props} />} />
 
-						<Route path='*'              element={ <Navigate to='/welcome' replace /> } />
-					</Route>
-				</Routes>
-			</Router>
-		);
-	};
-
-	export default App;
+				<Route path='*' element={<Navigate to='/welcome' replace />} />
+			</Route>
+		</Routes>
+	</Router>;
+};
+export default App;

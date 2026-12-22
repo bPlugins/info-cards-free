@@ -1,3 +1,9 @@
+import defaultPreview from '../../../images/previews/default.png';
+import theme1Preview from '../../../images/previews/theme1.png';
+import theme2Preview from '../../../images/previews/theme2.png';
+import theme3Preview from '../../../images/previews/theme3.png';
+import theme4Preview from '../../../images/previews/theme4.png';
+import theme5Preview from '../../../images/previews/theme5.png';
   import { produce } from "immer";
   import Cards from "../Components/Backend/Cards";
 
@@ -2117,7 +2123,7 @@
     {
       label: "Default",
       value: "default",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-5.png",
+      img: defaultPreview,
       height: "auto",
       width: "160px"
      
@@ -2125,7 +2131,7 @@
     {
       label: "Theme-1",
       value: "theme1",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-6.png",
+      img: theme1Preview,
       height: "auto",
       width: "160px"
       
@@ -2133,7 +2139,7 @@
     {
       label: "Theme-2",
       value: "theme2",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-7.png",
+      img: theme2Preview,
       height: "auto",
       width: "160px"
       
@@ -2141,7 +2147,7 @@
     {
       label: "Theme-3",
       value: "theme3",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-8.png",
+      img: theme3Preview,
       height: "auto",
       width: "160px"
      
@@ -2149,7 +2155,7 @@
     {
       label: "Theme-4",
       value: "theme4",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-9.png",
+      img: theme4Preview,
       height: "auto",
       width: "160px"
     
@@ -2157,7 +2163,7 @@
     {
       label: "Theme-5",
       value: "theme5",
-      img: "https://templates.bplugins.com/wp-content/uploads/2025/07/image-10.png",
+      img: theme5Preview,
       height: "auto",
       width: "160px"
       

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Info Cards — a trio of icon-title-text cards lifting on hover in sequence">
+<title>Info Cards — hover-lift trio</title>
+<defs>
+<linearGradient id="ifcA-tile" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#146ef5"/>
+<stop offset="1" stop-color="#6155f5"/>
+</linearGradient>
+<linearGradient id="ifcA-ico" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3b8bff"/>
+<stop offset="1" stop-color="#8a7dff"/>
+</linearGradient>
+<radialGradient id="ifcA-glow" cx="0.5" cy="0.4" r="0.62">
+<stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+<stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="ifcA-clip"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+</defs>
+<style>
+:root { --ifc: 3.6s; }
+.ifcA-lift { transform-box: fill-box; }
+.ifcA-l0 { animation: ifcA-lift0 var(--ifc) ease-in-out infinite; }
+.ifcA-l1 { animation: ifcA-lift1 var(--ifc) ease-in-out infinite; }
+.ifcA-l2 { animation: ifcA-lift2 var(--ifc) ease-in-out infinite; }
+.ifcA-s0 { animation: ifcA-sh0 var(--ifc) ease-in-out infinite; }
+.ifcA-s1 { animation: ifcA-sh1 var(--ifc) ease-in-out infinite; }
+.ifcA-s2 { animation: ifcA-sh2 var(--ifc) ease-in-out infinite; }
+.ifcA-sheen { animation: ifcA-sweep var(--ifc) linear infinite; }
+@keyframes ifcA-lift0 { 0%,100%{transform:translateY(0)} 5%{transform:translateY(-13px)} 25%{transform:translateY(-13px)} 30%{transform:translateY(0)} }
+@keyframes ifcA-lift1 { 0%,33%,100%{transform:translateY(0)} 38%{transform:translateY(-13px)} 58%{transform:translateY(-13px)} 63%{transform:translateY(0)} }
+@keyframes ifcA-lift2 { 0%,66%,100%{transform:translateY(0)} 71%{transform:translateY(-13px)} 91%{transform:translateY(-13px)} 96%{transform:translateY(0)} }
+@keyframes ifcA-sh0 { 0%,100%,30%{opacity:0} 5%,25%{opacity:0.22} }
+@keyframes ifcA-sh1 { 0%,33%,63%,100%{opacity:0} 38%,58%{opacity:0.22} }
+@keyframes ifcA-sh2 { 0%,66%,96%,100%{opacity:0} 71%,91%{opacity:0.22} }
+@keyframes ifcA-sweep { 0%{transform:translateX(-240px)} 100%{transform:translateX(300px)} }
+@media (prefers-reduced-motion: reduce) {
+ .ifcA-l0,.ifcA-l1,.ifcA-l2,.ifcA-s0,.ifcA-s1,.ifcA-s2,.ifcA-sheen{animation:none}
+ .ifcA-l0{transform:translateY(-13px)} .ifcA-s0{opacity:0.22}
+}
+</style>
+<g clip-path="url(#ifcA-clip)">
+<rect x="0" y="0" width="256" height="256" fill="url(#ifcA-tile)"/>
+<circle cx="72" cy="58" r="90" fill="url(#ifcA-glow)"/>
+<circle cx="42" cy="34" r="60" fill="#ffffff" opacity="0.08"/>
+
+<!-- card 0 -->
+<g transform="translate(26,72)">
+<ellipse class="ifcA-s0" cx="30" cy="118" rx="26" ry="5" fill="#0a1230" opacity="0"/>
+<g class="ifcA-lift ifcA-l0">
+<rect x="0" y="0" width="60" height="112" rx="12" fill="#ffffff"/>
+<circle cx="30" cy="27" r="14" fill="url(#ifcA-ico)"/>
+<circle cx="30" cy="21" r="2.3" fill="#ffffff"/>
+<rect x="28.6" y="26" width="2.8" height="11" rx="1.4" fill="#ffffff"/>
+<rect x="12" y="52" width="36" height="6" rx="3" fill="#c9cfe0"/>
+<rect x="10" y="68" width="40" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="79" width="30" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="90" width="34" height="4" rx="2" fill="#e2e6f1"/>
+</g>
+</g>
+
+<!-- card 1 -->
+<g transform="translate(98,72)">
+<ellipse class="ifcA-s1" cx="30" cy="118" rx="26" ry="5" fill="#0a1230" opacity="0"/>
+<g class="ifcA-lift ifcA-l1">
+<rect x="0" y="0" width="60" height="112" rx="12" fill="#ffffff"/>
+<circle cx="30" cy="27" r="14" fill="url(#ifcA-ico)"/>
+<circle cx="30" cy="21" r="2.3" fill="#ffffff"/>
+<rect x="28.6" y="26" width="2.8" height="11" rx="1.4" fill="#ffffff"/>
+<rect x="12" y="52" width="36" height="6" rx="3" fill="#c9cfe0"/>
+<rect x="10" y="68" width="40" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="79" width="30" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="90" width="34" height="4" rx="2" fill="#e2e6f1"/>
+</g>
+</g>
+
+<!-- card 2 -->
+<g transform="translate(170,72)">
+<ellipse class="ifcA-s2" cx="30" cy="118" rx="26" ry="5" fill="#0a1230" opacity="0"/>
+<g class="ifcA-lift ifcA-l2">
+<rect x="0" y="0" width="60" height="112" rx="12" fill="#ffffff"/>
+<circle cx="30" cy="27" r="14" fill="url(#ifcA-ico)"/>
+<circle cx="30" cy="21" r="2.3" fill="#ffffff"/>
+<rect x="28.6" y="26" width="2.8" height="11" rx="1.4" fill="#ffffff"/>
+<rect x="12" y="52" width="36" height="6" rx="3" fill="#c9cfe0"/>
+<rect x="10" y="68" width="40" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="79" width="30" height="4" rx="2" fill="#e2e6f1"/>
+<rect x="10" y="90" width="34" height="4" rx="2" fill="#e2e6f1"/>
+</g>
+</g>
+
+<g class="ifcA-sheen"><polygon points="0,0 70,0 30,256 -40,256" fill="#ffffff" opacity="0.10"/></g>
+</g>
+</svg>

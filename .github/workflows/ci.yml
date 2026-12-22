@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [development, test, main]
+  pull_request:
+    branches: [development, test, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  old-user-guard:
+    name: Old-user guard (block contract + integrity)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Block attributes / defaults unchanged
+        run: node .github/scripts/check-block-contract.js
+
+      - name: src <-> build sync, build files, version consistency
+        run: node .github/scripts/check-integrity.js
+
+      - name: No external calls, iframes, source maps or Freemius in shipped files
+        run: node .github/scripts/check-no-external.js
+
+  php-lint:
+    name: PHP lint (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+
+      - name: Stage shipped files
+        run: bash .github/scripts/stage-dist.sh "$RUNNER_TEMP/dist"
+
+      - name: php -l on every shipped PHP file
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            out=$(php -l "$f" 2>&1) || { echo "::error file=${f#$RUNNER_TEMP/dist/info-cards/}::$out"; status=1; }
+          done < <(find "$RUNNER_TEMP/dist/info-cards" -name '*.php' -print0)
+          exit $status
+
+  phpcs:
+    name: PHPCS (WordPress Coding Standards)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+          tools: cs2pr
+
+      - name: Install PHPCS + WPCS + PHPCompatibilityWP
+        run: |
+          composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress \
+            squizlabs/php_codesniffer:^3.10 \
+            wp-coding-standards/wpcs:^3.1 \
+            phpcompatibility/phpcompatibility-wp:"*" \
+            dealerdirect/phpcodesniffer-composer-installer:^1.0
+          echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
+
+      - name: Run PHPCS
+        run: |
+          phpcs --standard=.github/phpcs.xml.dist --report-full --report-checkstyle=./phpcs-report.xml \
+            --runtime-set ignore_warnings_on_exit 1 \
+            info-cards.php uninstall.php includes src/blocks/info-cards/render.php
+
+      - name: Annotate PR with PHPCS results
+        if: ${{ always() && github.event_name == 'pull_request' && hashFiles('phpcs-report.xml') != '' }}
+        run: cs2pr ./phpcs-report.xml --graceful-warnings
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Stage shipped files (same layout as the release zip)
+        run: bash .github/scripts/stage-dist.sh "$GITHUB_WORKSPACE/dist"
+
+      - name: Run Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: './dist/info-cards'

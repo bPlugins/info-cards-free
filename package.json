@@ -1,9 +1,9 @@
 {
   "name": "info-cards",
-  "version": "0.1.0",
-  "description": "Example block scaffolded with Create Block tool.",
-  "author": "The WordPress Contributors",
-  "license": "GPL-2.0-or-later",
+  "version": "3.0.7",
+  "description": "Create beautiful cards with text and image.",
+  "author": "bPlugins",
+  "license": "GPL-3.0-or-later",
   "main": "build/index.js",
   "scripts": {
     "packages-update": "wp-scripts packages-update",
@@ -13,12 +13,9 @@
     "format": "wp-scripts format",
     "start": "wp-scripts start --webpack-copy-php",
     "build": "wp-scripts build --webpack-copy-php",
-    "i18n-pot": "wp i18n make-pot . languages/info-cards.pot --exclude=\"src\" && cp ./languages/info-cards.pot ./languages/info-cards-en_US.po",
-    "i18n-json": "wp i18n make-json languages/ --no-purge",
-    "i18n-mo": "wp i18n make-mo languages/",
-    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
-    "plugin-zip": "wp-scripts plugin-zip",
-    "bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
+    "i18n": "wp i18n make-pot . languages/info-cards.pot --slug=info-cards --domain=info-cards --exclude=src,node_modules,tools,.claude,.github",
+    "guard": "node .github/scripts/check-block-contract.js && node .github/scripts/check-integrity.js && node .github/scripts/check-no-external.js",
+    "bundle": "npm run lint && npm run build && npm run i18n"
   },
   "dependencies": {
     "@wordpress/components": "^29.0.0",

@@ -2,509 +2,1634 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Info Cards 3.0.6\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/info-cards-free\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T03:17:32+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-22T03:34:40+00:00\n"
+"Project-Id-Version: Info Cards 3.0.7\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/info-cards\n"
 "X-Domain: info-cards\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: info-cards.php
-#: includes/class-icb-promo-banner.php:391
-#: includes/class-icb-promo-banner.php:395
-#: includes/rootPlugin/inc/AdminMenu.php:17
-#: includes/rootPlugin/inc/Init.php:159
+#: info-cards.php:3
+#: includes/class-infocards-plugin.php:144
+#: includes/class-infocards-plugin.php:288
 msgid "Info Cards"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: info-cards.php
+#: info-cards.php:10
 msgid "https://wordpress.org/plugins/info-cards/"
 msgstr ""
 
 #. Description of the plugin
-#: info-cards.php
+#: info-cards.php:4
 msgid "Create beautiful cards with text and image."
 msgstr ""
 
 #. Author of the plugin
-#: info-cards.php
+#: info-cards.php:8
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: info-cards.php
-msgid "http://bplugins.com"
+#: info-cards.php:9
+msgid "https://bplugins.com"
 msgstr ""
 
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:91
-#, php-format
-msgid "up to %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:93
-#, php-format
-msgid "%d%%"
-msgstr ""
-
-#. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:120
-#, php-format
-msgid "UP TO %d%%"
-msgstr ""
-
-#. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:122
-#, php-format
-msgid "%d%% OFF"
-msgstr ""
-
-#: includes/admin/Deal.php:126
-msgid "Black Friday Deal"
-msgstr ""
-
-#: includes/admin/Deal.php:127
-msgid "Black Friday"
-msgstr ""
-
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: includes/class-icb-promo-banner.php:413
-#, php-format
-msgid "Info Cards Biggest Black Friday Sale Is Live – Save %s!"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:425
-msgid "Create beautiful cards with text and image, customizable styles, animation effects, and advanced card features for your WordPress content."
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:437
-msgid "Pro Card Styles"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:442
-msgid "Animation Effects"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:447
-msgid "Advanced Analytics"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:452
-msgid "Priority Support"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:465
-msgid "Unlock PRO Features →"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:475
-msgid "Dismiss"
-msgstr ""
-
-#: includes/class-icb-promo-banner.php:476
-msgid "Dismiss banner"
-msgstr ""
-
-#: includes/class-infoCards-analytics.php:60
-#: includes/class-infoCards-analytics.php:61
+#: includes/class-infocards-analytics.php:77
+#: includes/class-infocards-analytics.php:78
 msgid "Analytics"
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:284
+#: includes/class-infocards-analytics.php:490
 msgid "7D"
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:285
+#: includes/class-infocards-analytics.php:494
 msgid "30D"
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:286
+#: includes/class-infocards-analytics.php:498
 msgid "3M"
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:352
-#: includes/class-infoCards-analytics.php:502
-#: includes/class-infoCards-analytics.php:515
+#: includes/class-infocards-analytics.php:584
+#: includes/class-infocards-analytics.php:766
+#: includes/class-infocards-analytics.php:783
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:575
+#: includes/class-infocards-analytics.php:845
 msgid "You are not allowed to view this page."
 msgstr ""
 
-#: includes/class-infoCards-analytics.php:640
+#: includes/class-infocards-analytics.php:922
 msgid "no change"
 msgstr ""
 
-#: includes/rootPlugin/inc/AdminMenu.php:16
-msgid "Info Cards - bPlugins"
-msgstr ""
-
-#: includes/rootPlugin/inc/AdminMenu.php:27
-msgid "Help And Demo - bPlugins"
-msgstr ""
-
-#: includes/rootPlugin/inc/AdminMenu.php:28
-msgid "Help And Demo"
-msgstr ""
-
-#: includes/rootPlugin/inc/RestAPI.php:71
-msgid "Invalid security token."
-msgstr ""
-
-#: includes/rootPlugin/inc/RestAPI.php:75
-msgid "You do not have permission to perform this action."
-msgstr ""
-
-#: includes/rootPlugin/inc/RestAPI.php:86
-msgid "Data deletion enabled."
-msgstr ""
-
-#: includes/rootPlugin/inc/RestAPI.php:87
-msgid "Data will be preserved on uninstall."
-msgstr ""
-
-#: includes/rootPlugin/inc/ShortCode.php:28
+#: includes/class-infocards-plugin.php:162
 msgid "ShortCodes"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:29
-#: includes/rootPlugin/inc/ShortCode.php:107
+#: includes/class-infocards-plugin.php:163
+#: includes/class-infocards-plugin.php:252
+#: includes/class-infocards-plugin.php:273
 msgid "ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:30
+#: includes/class-infocards-plugin.php:164
 msgid "Add New"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:31
+#: includes/class-infocards-plugin.php:165
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:32
+#: includes/class-infocards-plugin.php:166
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:33
+#: includes/class-infocards-plugin.php:167
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:34
+#: includes/class-infocards-plugin.php:168
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:35
+#: includes/class-infocards-plugin.php:169
 msgid "Search ShortCodes"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:36
+#: includes/class-infocards-plugin.php:170
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:108
+#: includes/class-infocards-plugin.php:253
 msgid "Date"
 msgstr ""
 
-#: includes/rootPlugin/inc/ShortCode.php:116
+#: includes/class-infocards-plugin.php:274
+#: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/views/analytics.php:34
+#: includes/class-infocards-plugin.php:287
+msgid "Info Cards - bPlugins"
+msgstr ""
+
+#: includes/class-infocards-plugin.php:298
+msgid "Help And Demo - bPlugins"
+msgstr ""
+
+#: includes/class-infocards-plugin.php:299
+msgid "Help And Demo"
+msgstr ""
+
+#: includes/class-infocards-plugin.php:375
+#: includes/class-infocards-settings.php:171
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-infocards-plugin.php:385
+msgid "Invalid data."
+msgstr ""
+
+#: includes/class-infocards-plugin.php:406
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/class-infocards-settings.php:182
+msgid "Google Fonts are on. Fonts chosen in a block now load from Google."
+msgstr ""
+
+#: includes/class-infocards-settings.php:183
+msgid "Google Fonts are off. Nothing is loaded from Google."
+msgstr ""
+
+#: includes/views/analytics.php:39
 msgid "Info Cards Analytics"
 msgstr ""
 
 #. translators: 1: start date, 2: end date.
-#: includes/views/analytics.php:40
+#: includes/views/analytics.php:45
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: includes/views/analytics.php:55
+#: includes/views/analytics.php:60
 msgid "Date range"
 msgstr ""
 
-#: includes/views/analytics.php:57
-#: includes/views/analytics.php:62
-#: includes/views/analytics.php:66
-#: includes/views/analytics.php:79
-#: includes/views/analytics.php:87
-msgid "Available in Pro"
-msgstr ""
-
-#: includes/views/analytics.php:59
-msgid "Custom"
-msgstr ""
-
-#: includes/views/analytics.php:60
-#: includes/views/analytics.php:64
-#: includes/views/analytics.php:68
-#: includes/views/analytics.php:81
-#: includes/views/analytics.php:90
-#: includes/views/analytics.php:164
-msgid "Pro"
-msgstr ""
-
-#: includes/views/analytics.php:63
-msgid "Today"
-msgstr ""
-
-#: includes/views/analytics.php:67
-msgid "Yesterday"
-msgstr ""
-
-#: includes/views/analytics.php:80
-msgid "6M"
-msgstr ""
-
-#: includes/views/analytics.php:86
-msgid "compared to"
-msgstr ""
-
-#: includes/views/analytics.php:88
-msgid "Previous 6 months"
-msgstr ""
-
-#: includes/views/analytics.php:97
+#: includes/views/analytics.php:73
 msgid "Analytics cleared."
 msgstr ""
 
-#: includes/views/analytics.php:101
+#: includes/views/analytics.php:77
 msgid "Retention saved."
 msgstr ""
 
-#: includes/views/analytics.php:109
+#: includes/views/analytics.php:83
 msgid "Clicks"
 msgstr ""
 
-#: includes/views/analytics.php:122
+#: includes/views/analytics.php:98
 msgid "Cards clicked"
 msgstr ""
 
-#: includes/views/analytics.php:128
+#: includes/views/analytics.php:104
 msgid "distinct cards in this range"
 msgstr ""
 
-#: includes/views/analytics.php:133
+#: includes/views/analytics.php:109
 msgid "Busiest day"
 msgstr ""
 
-#: includes/views/analytics.php:139
+#: includes/views/analytics.php:115
 msgid "clicks in a single day"
 msgstr ""
 
-#: includes/views/analytics.php:144
+#: includes/views/analytics.php:120
 msgid "Daily average"
 msgstr ""
 
-#: includes/views/analytics.php:150
+#: includes/views/analytics.php:126
 msgid "across the range"
 msgstr ""
 
-#: includes/views/analytics.php:159
-msgid "Click summary is available in Info Cards Pro."
-msgstr ""
-
-#: includes/views/analytics.php:160
-msgid "See total clicks, cards clicked, your busiest day and daily average at a glance."
-msgstr ""
-
-#: includes/views/analytics.php:163
-#: info-cards.php:113
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: includes/views/analytics.php:172
-#: includes/views/analytics.php:252
+#: includes/views/analytics.php:133
+#: includes/views/analytics.php:213
 msgid "Clicks per day"
 msgstr ""
 
 #. translators: %s: number of clicks in the selected range.
-#: includes/views/analytics.php:178
+#: includes/views/analytics.php:139
 #, php-format
 msgid "%s click recorded"
 msgid_plural "%s clicks recorded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/views/analytics.php:194
+#: includes/views/analytics.php:155
 msgid "No clicks in this period. Try a longer range."
 msgstr ""
 
-#: includes/views/analytics.php:195
+#: includes/views/analytics.php:156
 msgid "No clicks recorded yet. Add an Info Cards block to a page, give its cards real links, and the clicks will show up here."
 msgstr ""
 
 #. translators: %s: number of clicks.
-#: includes/views/analytics.php:278
+#: includes/views/analytics.php:239
 #, php-format
 msgid "%s click"
 msgid_plural "%s clicks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/views/analytics.php:297
+#: includes/views/analytics.php:258
 msgid "Most clicked cards"
 msgstr ""
 
-#: includes/views/analytics.php:308
+#: includes/views/analytics.php:269
 msgid "Search cards"
 msgstr ""
 
-#: includes/views/analytics.php:310
+#: includes/views/analytics.php:271
 msgid "Search cards…"
 msgstr ""
 
-#: includes/views/analytics.php:313
+#: includes/views/analytics.php:274
 msgid "Search"
 msgstr ""
 
-#: includes/views/analytics.php:317
+#: includes/views/analytics.php:278
+#: build/blocks/info-cards/index.js:1
 msgid "Clear"
 msgstr ""
 
-#: includes/views/analytics.php:330
+#: includes/views/analytics.php:291
 msgid "Export CSV"
 msgstr ""
 
-#: includes/views/analytics.php:343
+#: includes/views/analytics.php:304
 msgid "No cards match that search in this range."
 msgstr ""
 
-#: includes/views/analytics.php:344
+#: includes/views/analytics.php:305
 msgid "Nothing clicked in this range."
 msgstr ""
 
-#: includes/views/analytics.php:372
+#: includes/views/analytics.php:333
+#: build/blocks/info-cards/index.js:1
 msgid "Card"
 msgstr ""
 
 #. translators: %d: number of days in the selected range.
-#: includes/views/analytics.php:377
+#: includes/views/analytics.php:338
 #, php-format
 msgid "Last %d days"
 msgstr ""
 
-#: includes/views/analytics.php:382
+#: includes/views/analytics.php:343
 msgid "In range"
 msgstr ""
 
-#: includes/views/analytics.php:383
+#: includes/views/analytics.php:344
 msgid "Trend"
 msgstr ""
 
-#: includes/views/analytics.php:384
+#: includes/views/analytics.php:345
 msgid "All time"
 msgstr ""
 
-#: includes/views/analytics.php:385
+#: includes/views/analytics.php:346
 msgid "Last clicked"
 msgstr ""
 
-#: includes/views/analytics.php:439
+#: includes/views/analytics.php:400
 msgid "Keep history for"
 msgstr ""
 
-#: includes/views/analytics.php:443
+#: includes/views/analytics.php:404
 msgid "As long as possible (90 days)"
 msgstr ""
 
-#: includes/views/analytics.php:444
+#: includes/views/analytics.php:405
 msgid "7 days"
 msgstr ""
 
-#: includes/views/analytics.php:445
+#: includes/views/analytics.php:406
 msgid "30 days"
 msgstr ""
 
-#: includes/views/analytics.php:446
+#: includes/views/analytics.php:407
 msgid "60 days"
 msgstr ""
 
-#: includes/views/analytics.php:449
+#: includes/views/analytics.php:410
 msgid "Save"
 msgstr ""
 
-#: includes/views/analytics.php:453
+#: includes/views/analytics.php:414
 msgid "Delete all recorded clicks? This cannot be undone."
 msgstr ""
 
-#: includes/views/analytics.php:458
+#: includes/views/analytics.php:419
 msgid "Clear analytics"
 msgstr ""
 
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: info-cards.php:102
-#, php-format
-msgid "Get Pro Now and Save %s in this BFCM!"
+#: build/admin-dashboard.js:1
+msgid "Plugin active"
 msgstr ""
 
-#: build/admin-dashboard.js:2
-msgid "Black Friday · Cyber Monday"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "You are on the free version. Upgrade at our lowest price of the year and unlock 12+ ready-made themes, hover and animation effects, and shortcodes for any page builder."
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "ShortCode Anywhere"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Embed cards in any page builder or theme"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "12+ Ready-Made Themes"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Polished card designs, ready in one click"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Advanced Layout Templates"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Grid, list and creative card arrangements"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Hover & Animation Effects"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Bring cards to life on hover and scroll"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Gradient & Advanced Colors"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Gradient backgrounds and full color control"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Card Shadow & Depth Effects"
-msgstr ""
-
-#: build/admin-dashboard.js:2
-msgid "Layered shadows for a modern 3D look"
-msgstr ""
-
-#: build/admin-dashboard.js:2
+#: build/admin-dashboard.js:1
 #, js-format
-msgid "Sale ends %s. Prices are in USD."
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Required"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Loading..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Saved successfully!"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Failed to save"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Saving changes..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Activate All"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Deactivate All"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No blocks found matching your search..."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Lifetime"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Single Site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Most Popular"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Use on every site you build."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "See what Pro adds to the free plugin."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:1
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Control how Info Cards behaves on your site."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "When this is on, a Google font chosen in an Info Cards block's Typography is loaded from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) on the pages that show the block and in the editor. Each visitor's browser then sends its IP address and the requested font to Google. When it is off, nothing is loaded from Google and the text uses the font only if the theme or the visitor's device has it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Chosen fonts load from Google"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Nothing is loaded from Google"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: build/admin-post.js:1
+msgid "Copied Successfully!"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Paste or type a image URL"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+#, js-format
+msgid "Upload %s"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+#, js-format
+msgid "Upload a %1$s or paste/write %1$s url to get started."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Upload"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Or"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "URL"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Apply"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Initial"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Local"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "No Repeat"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Repeat"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Repeat X"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Repeat Y"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Background"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Type:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Attachment:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Repeat:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Size:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Colors:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+#, js-format
+msgid "Button %d"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Shadow:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Spreed:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Stuck!! Get Support"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "If you are facing any issues, please contact us."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Recommended"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Go for Pro Plan"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Remove barriers and unlock premium features."
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Get Pro Access"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Themes "
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Add or Remove Cards"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Card Url"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Image Url"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Enter Image URL"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Button Url:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Button Show"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Layout"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Columns:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Column Gap"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Row Gap"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Elements"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Open Card Url In New Tab"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Open In New Tab"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Show Image"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Image Position"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Image Height"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Cards"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "background"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Border radious"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Content"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Alignment"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Typography"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Description"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Button"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Colors"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Hover Colors"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Border Radious"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid " Card Image:"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Enter Title"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Enter Description"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Block Name Alignment"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Block Name in left"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Block Name in center"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Block Name in right"
 msgstr ""
 
 #: build/blocks/info-cards/block.json

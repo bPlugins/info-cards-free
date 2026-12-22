@@ -1,0 +1,30 @@
+name: Branch Flow
+
+# Enforces the promotion flow: development -> test -> main
+on:
+  pull_request:
+    branches: [test, main]
+
+permissions:
+  contents: read
+
+jobs:
+  enforce-flow:
+    name: Enforce development -> test -> main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check source branch
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          echo "PR: $HEAD -> $BASE"
+          if [ "$BASE" = "test" ] && [ "$HEAD" != "development" ]; then
+            echo "::error::Only 'development' can be merged into 'test' (got '$HEAD')."
+            exit 1
+          fi
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "test" ]; then
+            echo "::error::Only 'test' can be merged into 'main' (got '$HEAD')."
+            exit 1
+          fi
+          echo "Branch flow OK."

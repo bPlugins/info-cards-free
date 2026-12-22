@@ -1,22 +1,54 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+/**
+ * Front-end markup of the Info Cards block: an empty container that build/blocks/info-cards/view.js fills
+ * from data-attributes.
+ *
+ * @package InfoCards
+ *
+ * @var array $attributes Block attributes.
+ */
 
-// Sanitize URLs in cards array to prevent Stored XSS
-if ( isset( $attributes['cards'] ) && is_array( $attributes['cards'] ) ) {
-    foreach ( $attributes['cards'] as &$info_cards_card ) {
-        if ( isset( $info_cards_card['btnUrl'] ) ) {
-            $info_cards_card['btnUrl'] = esc_url_raw( $info_cards_card['btnUrl'] );
-        }
-        if ( isset( $info_cards_card['cardUrl'] ) ) {
-            $info_cards_card['cardUrl'] = esc_url_raw( $info_cards_card['cardUrl'] );
-        }
-    }
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-$id = wp_unique_id( 'icbCards-' );
+/*
+ * Character references in the stored strings are decoded once, as the browser always did when it read this
+ * attribute (esc_attr() does not encode an existing reference). Decoding here and printing the JSON with
+ * JSON_HEX_* gives view.js the same strings as before, without any character that is special in HTML.
+ * The card texts are sanitised where they become HTML: src/blocks/info-cards/escapeHTML.js.
+ */
+$infocards_decode = static function ( $value ) use ( &$infocards_decode ) {
+	if ( is_array( $value ) ) {
+		return array_map( $infocards_decode, $value );
+	}
+
+	return is_string( $value ) ? InfoCards_Plugin::decode_entities( $value ) : $value;
+};
+
+$infocards_attributes = $infocards_decode( $attributes );
+$infocards_cards      = isset( $infocards_attributes['cards'] ) && is_array( $infocards_attributes['cards'] ) ? $infocards_attributes['cards'] : [];
+
+// Only safe protocols in the links.
+foreach ( $infocards_cards as $infocards_index => $infocards_card ) {
+	foreach ( [ 'btnUrl', 'cardUrl' ] as $infocards_key ) {
+		if ( is_array( $infocards_card ) && isset( $infocards_card[ $infocards_key ] ) ) {
+			$infocards_cards[ $infocards_index ][ $infocards_key ] = is_string( $infocards_card[ $infocards_key ] ) ? esc_url_raw( $infocards_card[ $infocards_key ] ) : '';
+		}
+	}
+}
+
+$infocards_attributes['cards'] = $infocards_cards;
+
+$infocards_json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
+$infocards_clicks     = class_exists( 'InfoCards_Analytics' ) ? InfoCards_Analytics::click_data( $infocards_cards ) : null;
 ?>
 <div
-    <?php echo wp_kses_post( get_block_wrapper_attributes() ); ?>
-    id="<?php echo esc_attr( $id ); ?>"
-    data-attributes='<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>'>
+	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	id="<?php echo esc_attr( wp_unique_id( 'icbCards-' ) ); ?>"
+	<?php if ( $infocards_clicks ) : ?>
+	data-clicks='<?php echo esc_attr( wp_json_encode( $infocards_clicks, $infocards_json_flags ) ); ?>'
+	<?php endif; ?>
+	data-google-fonts="<?php echo InfoCards_Settings::google_fonts() ? '1' : '0'; ?>"
+	data-attributes='<?php echo esc_attr( wp_json_encode( $infocards_attributes, $infocards_json_flags ) ); ?>'>
 </div>

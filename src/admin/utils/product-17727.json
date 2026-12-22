@@ -1,0 +1,122 @@
+{
+	"id": "17727",
+	"slug": "info-cards",
+	"title": "Info Cards",
+	"plans": [
+		{
+			"id": "29467",
+			"name": "free",
+			"title": "Free",
+			"features": [
+				{
+					"title": "Fully Customizable Cards"
+				},
+				{
+					"title": "Custom Color Controls"
+				},
+				{
+					"title": "6 Built-In Themes"
+				},
+				{
+					"title": "Column & Gap Settings"
+				},
+				{
+					"title": "Image Support in Cards"
+				},
+				{
+					"title": "Button & Card Links"
+				},
+				{
+					"title": "Typography Controls"
+				},
+				{
+					"title": "Responsive Card Layout"
+				},
+				{
+					"title": "Shortcode to Use Info Cards Anywhere"
+				},
+				{
+					"title": "Gradient Backgrounds"
+				},
+				{
+					"title": "Card Radius, Padding & Shadow"
+				},
+				{
+					"title": "Click Analytics with CSV Export"
+				}
+			]
+		},
+		{
+			"id": "29468",
+			"name": "pro",
+			"title": "Pro",
+			"pricing": [
+				{
+					"licenses": 1,
+					"lifetime": 29.99
+				},
+				{
+					"licenses": 3,
+					"lifetime": 59.99
+				},
+				{
+					"licenses": null,
+					"lifetime": 199
+				}
+			],
+			"features": [
+				{
+					"title": "Fully Customizable Cards"
+				},
+				{
+					"title": "Custom Color Controls"
+				},
+				{
+					"title": "6 Built-In Themes"
+				},
+				{
+					"title": "Column & Gap Settings"
+				},
+				{
+					"title": "Image Support in Cards"
+				},
+				{
+					"title": "Button & Card Links"
+				},
+				{
+					"title": "Typography Controls"
+				},
+				{
+					"title": "Responsive Card Layout"
+				},
+				{
+					"title": "Shortcode to Use Info Cards Anywhere"
+				},
+				{
+					"title": "Gradient Backgrounds"
+				},
+				{
+					"title": "Card Radius, Padding & Shadow"
+				},
+				{
+					"title": "Click Analytics with CSV Export"
+				},
+				{
+					"title": "7 More Ready-Made Themes"
+				},
+				{
+					"title": "8 More Card Blocks"
+				},
+				{
+					"title": "Advanced Layout Templates"
+				},
+				{
+					"title": "Hover & Animation Effects of the Pro Themes"
+				},
+				{
+					"title": "Longer and Custom Analytics Ranges"
+				}
+			]
+		}
+	]
+}

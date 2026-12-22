@@ -1,13 +1,12 @@
-import { __, sprintf } from '@wordpress/i18n';
+import pluginIcon from '../../images/icon-128x128.png';
+import pluginThumbnail from '../../images/icon.svg';
 
 import { animatedGradientCardsIcon, expandableAnimatedCardSliderIcon, expandingFlexCardsIcon, foldOutRevealIcon, infoCardsIcon, magnifyingGlassCardsIcon, newsCardsIcon, playerCardsIcon } from "../../utils/icons";
 
 const slug = "info-cards";
 
 export const dashboardInfo = (info) => {
-  const { version, licenseActiveNonce, action, nonce, adminUrl, deleteDataOnUninstall, uninstallNonce } = info;
-
-
+  const { version, action, nonce, adminUrl = '', googleFonts = false, googleFontsNonce = '' } = info;
 
   return {
     name: `Info Cards`,
@@ -16,14 +15,11 @@ export const dashboardInfo = (info) => {
       "The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content . With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message.",
     slug,
     version,
-    displayOurPlugins: true,
+    displayOurPlugins: false,
+    // Bundled with the plugin (src/images), so the dashboard loads nothing from WordPress.org.
     media: {
-      logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-      banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-            thumbnail: `https://ps.w.org/info-cards/assets/icon.svg?rev=3623293`,
-      //   proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/parallax-section.png`,
-      // video: "https://www.youtube.com/watch?v=milYZrqLJsE",
-      // isYoutube: false,
+      logo: pluginIcon,
+      thumbnail: pluginThumbnail,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
@@ -36,71 +32,22 @@ export const dashboardInfo = (info) => {
       plan_id: 29468,
       public_key: "pk_a98bc1d71dc1e0a8bf0aede3af3e0",
     },
-    licenseActiveNonce,
     action,
     nonce,
     adminUrl,
-    deleteDataOnUninstall,
-    uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
     startButton: {
       label: "Start Now",
-      url: `wp-admin/post-new.php?post_type=page&title=Info Cards<!-- wp:icb/cards {"align":"wide","clientId":"24b0b5bd-d1b5-4234-9e21-684af8a46e6f"} /-->&nonce=${nonce}`,
+      // Opens a new ShortCode, which starts with an Info Cards block.
+      url: `${adminUrl}post-new.php?post_type=icb`,
     },
-  };
-};
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (ICB\Deal).
-export const dealPageInfo = (info) => {
-  const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-  const { media, freemius } = dashboardInfo({ version });
-  const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-  const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-  return {
-    name: 'Info Cards',
-    version,
-    media,
-    freemius,
-    deal: {
-      endTime,
-      discount,
-      upTo,
-      coupon,
-      label: __('Black Friday · Cyber Monday', 'info-cards'),
-      licenses: [1, 3, null],
-      featured: 'unlimited',
-      cycles: ['lifetime'],
-      hero: {
-        description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 12+ ready-made themes, hover and animation effects, and shortcodes for any page builder.', 'info-cards')
-      },
-      spotlight: {
-        licenses: 1,
-        cycle: 'lifetime',
-        items: [
-          { title: __('ShortCode Anywhere', 'info-cards'), description: __('Embed cards in any page builder or theme', 'info-cards') },
-          { title: __('12+ Ready-Made Themes', 'info-cards'), description: __('Polished card designs, ready in one click', 'info-cards') },
-          { title: __('Advanced Layout Templates', 'info-cards'), description: __('Grid, list and creative card arrangements', 'info-cards') },
-          { title: __('Hover & Animation Effects', 'info-cards'), description: __('Bring cards to life on hover and scroll', 'info-cards') },
-          { title: __('Gradient & Advanced Colors', 'info-cards'), description: __('Gradient backgrounds and full color control', 'info-cards') },
-          { title: __('Card Shadow & Depth Effects', 'info-cards'), description: __('Layered shadows for a modern 3D look', 'info-cards') }
-        ]
-      },
-      pricingUrl: `https://bplugins.com/products/info-cards/pricing/?${utm}`,
-      supportUrl: 'https://bplugins.com/support/',
-      dashboardUrl,
-      terms: sprintf(
-        /* translators: %s: Last day of the sale. */
-        __('Sale ends %s. Prices are in USD.', 'info-cards'),
-        endDate
-      )
-    }
   };
 };
 
 export const welcomeInfo = (adminUrl = "") => ({
   // Hero card keyword chips
-  keywords: ["Info Cards", "Shortcode", "12+ Layouts"],
+  keywords: ["Info Cards", "Shortcode", "6 Themes"],
   keywordsLabel: "Features",
 
   // Getting Started tabbed steps
@@ -119,12 +66,12 @@ export const welcomeInfo = (adminUrl = "") => ({
           {
             num: 2,
             title: "Pick a Layout",
-            body: "Choose a card layout or one of the <strong>12+ ready-made themes</strong>.",
+            body: "Choose a card layout or one of the <strong>6 ready-made themes</strong>.",
           },
           {
             num: 3,
             title: "Add Your Content",
-            body: "Add titles, descriptions, icons, images, and links to each card.",
+            body: "Add a title, description, image, button and link to each card.",
           },
           {
             num: 4,
@@ -220,6 +167,16 @@ export const welcomeInfo = (adminUrl = "") => ({
 
   // Changelogs — each list item starts with <strong>Type:</strong> for badges
   changelogs: [
+    {
+      version: "3.0.7",
+      type: "update",
+      list: [
+        "<strong>New:</strong> \"Load Google Fonts\" setting (Settings). Updated sites keep their Google Fonts.",
+        "<strong>New:</strong> The Analytics page shows your real click summary.",
+        "<strong>Update:</strong> The dashboard and the editor no longer load anything from other servers.",
+        "<strong>Security:</strong> Safer card text, styles, shortcode and click tracking.",
+      ],
+    },
 {
   version: "3.0.6",
   type: "new",
@@ -292,30 +249,6 @@ export const welcomeInfo = (adminUrl = "") => ({
   ],
   changelogsLimit: 6,
   changelogsReadMoreLabel: "View More Changelogs",
-
-  // Pro upsell bullets (free users only)
-  proFeatures: [
-    "Universal Shortcodes: Compatible with all page builders.",
-    "Fully Customizable",
-    "Set Custom Color",
-    "Built-in Templates",
-    "Set Columns, Column Gap and Row Gap",
-    "Use an Image in the Card",
-    "Support Links & Buttons",
-    "Typography Control",
-    "Responsive Layout",
-    "Easy to Use",
-    "12+ Pre-built Info Card Layouts",
-    "Customizable Title & Description",
-    "Feature List Support Inside Cards",
-    "Customizable Icon",
-    "Icon Size & Style Control",
-    "Background & Gradient Customization",
-    "Padding & Spacing Options",
-    "Border Style & Radius Control",
-    "Added 9+ new built-in blocks.",
-    "Added a new Analytics page to track block performance and activity."
-  ],
 });
 
 export const demoInfo = {
@@ -327,91 +260,78 @@ export const demoInfo = {
       children: [
         {
           title: "Default",
-          type: "iframe",
           category: "basic",
           description: "Clean and minimal default layout design.",
           url: "https://bblockswp.com/demo/info-card-default/",
         },
         {
           title: "Theme 1",
-          type: "iframe",
           category: "theme",
           description: "Modern styled layout with enhanced typography.",
           url: "https://bblockswp.com/demo/info-cards-theme-1/",
         },
         {
           title: "Theme 2",
-          type: "iframe",
           category: "theme",
           description: "Balanced layout with subtle design accents.",
           url: "https://bblockswp.com/demo/info-cards-theme-2/",
         },
         {
           title: "Theme 3",
-          type: "iframe",
           category: "theme",
           description: "Elegant card layout with refined spacing.",
           url: "https://bblockswp.com/demo/info-cards-theme-3/",
         },
         {
           title: "Theme 4",
-          type: "iframe",
           category: "theme",
           description: "Bold visual style with strong highlight areas.",
           url: "https://bblockswp.com/demo/info-cards-theme-4/",
         },
         {
           title: "Theme 5",
-          type: "iframe",
           category: "theme",
           description: "Clean boxed layout with modern UI elements.",
           url: "https://bblockswp.com/demo/info-cards-theme-5/",
         },
         {
-          title: "Theme 6",
-          type: "iframe",
+          title: "Theme 6 (Pro)",
           category: "theme",
           description: "Creative layout with layered design structure.",
           url: "https://bblockswp.com/demo/info-cards-theme-6/",
         },
         {
-          title: "Theme 7",
-          type: "iframe",
+          title: "Theme 7 (Pro)",
           category: "theme",
           description: "Minimal and spacious design for modern sites.",
           url: "https://bblockswp.com/demo/info-cards-theme-7/",
         },
         {
-          title: "Theme 8",
-          type: "iframe",
+          title: "Theme 8 (Pro)",
           category: "theme",
           description: "Professional style layout with refined visuals.",
           url: "https://bblockswp.com/demo/info-cards-theme-8/",
         },
         {
-          title: "Theme 9",
-          type: "iframe",
+          title: "Theme 9 (Pro)",
           category: "theme",
           description: "Advanced structured layout with stylish elements.",
           url: "https://bblockswp.com/demo/info-cards-theme-9/",
         },
         {
-          title: "Theme 10",
-          type: "iframe",
+          title: "Theme 10 (Pro)",
           category: "theme",
           description: "Modern UI layout optimized for readability.",
           url: "https://bblockswp.com/demo/info-cards-theme-10/",
         },
         {
-          title: "Theme 11",
-          type: "image",
+          title: "Theme 11 (Pro)",
           category: "theme",
           description: "Creative visual layout with dynamic design.",
           url: "https://bblockswp.com/demo/info-cards-theme-11/",
         },
         {
-          title: "Theme 12",
-          type: "iframe",
+          title: "Theme 12 (Pro)",
           category: "premium",
           description: "Advanced premium layout with enhanced styling.",
           url: "https://bblockswp.com/demo/info-cards-theme-12/",
@@ -420,56 +340,49 @@ export const demoInfo = {
     },
     {
       icon: foldOutRevealIcon,
-      title: "3D Fold Out Reveal",
-      type: "iframe",
+      title: "3D Fold Out Reveal (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-3d-fold-out-reveal/",
     },
     {
       icon: expandingFlexCardsIcon,
-      title: "Expanding Flex Cards",
-      type: "iframe",
+      title: "Expanding Flex Cards (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-expanding-flex-cards/",
     },
     {
       icon: animatedGradientCardsIcon,
-      title: "Animated Gradient Cards",
-      type: "iframe",
+      title: "Animated Gradient Cards (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-animated-gradient-cards/",
     },
     {
       icon: expandableAnimatedCardSliderIcon,
-      title: "Expandable Animated Card Slider",
-      type: "iframe",
+      title: "Expandable Animated Card Slider (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-2/",
     },
     {
       icon: magnifyingGlassCardsIcon,
-      title: "Magnifying Glass Cards",
-      type: "iframe",
+      title: "Magnifying Glass Cards (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-magnifying-glass-card/",
     },
     {
       icon: newsCardsIcon,
-      title: "News Cards",
-      type: "iframe",
+      title: "News Cards (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-news-cards/",
     },
     {
       icon: playerCardsIcon,
-      title: "Player Cards",
-      type: "iframe",
+      title: "Player Cards (Pro)",
       category: "basic",
       description: "Clean and minimal default layout design.",
       url: "https://bblockswp.com/demo/info-cards-player-cards/",
@@ -481,7 +394,6 @@ export const demoInfo = {
 };
 
 export const pricingInfo = {
-  logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
   pluginId: 17727,
   planId: 29468,
   licenses: [1, 3, null],
