@@ -42,9 +42,15 @@ $infocards_attributes['cards'] = $infocards_cards;
 
 $infocards_json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 $infocards_clicks     = class_exists( 'InfoCards_Analytics' ) ? InfoCards_Analytics::click_data( $infocards_cards ) : null;
+
+// WordPress prints the class "align" when no alignment is chosen (the saved default is ""): left out.
+$infocards_wrapper = get_block_wrapper_attributes();
+if ( empty( $attributes['align'] ) ) {
+	$infocards_wrapper = preg_replace( '/(?<=class="|\s)align(?:\s+|(?="))/', '', $infocards_wrapper, 1 );
+}
 ?>
 <div
-	<?php echo wp_kses_data( get_block_wrapper_attributes() ); ?>
+	<?php echo wp_kses_data( $infocards_wrapper ); ?>
 	id="<?php echo esc_attr( wp_unique_id( 'icbCards-' ) ); ?>"
 	<?php if ( $infocards_clicks ) : ?>
 	data-clicks='<?php echo esc_attr( wp_json_encode( $infocards_clicks, $infocards_json_flags ) ); ?>'

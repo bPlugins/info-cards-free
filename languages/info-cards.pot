@@ -8,16 +8,16 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T03:34:40+00:00\n"
-"Project-Id-Version: Info Cards 3.0.7\n"
+"POT-Creation-Date: 2026-12-23T04:02:33+00:00\n"
+"Project-Id-Version: Info Cards 3.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/info-cards\n"
 "X-Domain: info-cards\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #: info-cards.php:3
-#: includes/class-infocards-plugin.php:144
-#: includes/class-infocards-plugin.php:288
+#: includes/class-infocards-plugin.php:150
+#: includes/class-infocards-plugin.php:547
 msgid "Info Cards"
 msgstr ""
 
@@ -41,115 +41,115 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: includes/class-infocards-analytics.php:77
-#: includes/class-infocards-analytics.php:78
+#: includes/class-infocards-analytics.php:118
+#: includes/class-infocards-analytics.php:119
 msgid "Analytics"
 msgstr ""
 
-#: includes/class-infocards-analytics.php:490
+#: includes/class-infocards-analytics.php:700
 msgid "7D"
 msgstr ""
 
-#: includes/class-infocards-analytics.php:494
+#: includes/class-infocards-analytics.php:704
 msgid "30D"
 msgstr ""
 
-#: includes/class-infocards-analytics.php:498
+#: includes/class-infocards-analytics.php:708
 msgid "3M"
 msgstr ""
 
-#: includes/class-infocards-analytics.php:584
-#: includes/class-infocards-analytics.php:766
-#: includes/class-infocards-analytics.php:783
+#: includes/class-infocards-analytics.php:794
+#: includes/class-infocards-analytics.php:976
+#: includes/class-infocards-analytics.php:993
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-infocards-analytics.php:845
+#: includes/class-infocards-analytics.php:1055
 msgid "You are not allowed to view this page."
 msgstr ""
 
-#: includes/class-infocards-analytics.php:922
+#: includes/class-infocards-analytics.php:1132
 msgid "no change"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:162
+#: includes/class-infocards-plugin.php:168
 msgid "ShortCodes"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:163
-#: includes/class-infocards-plugin.php:252
-#: includes/class-infocards-plugin.php:273
+#: includes/class-infocards-plugin.php:169
+#: includes/class-infocards-plugin.php:511
+#: includes/class-infocards-plugin.php:532
 msgid "ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:164
+#: includes/class-infocards-plugin.php:170
 msgid "Add New"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:165
+#: includes/class-infocards-plugin.php:171
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:166
+#: includes/class-infocards-plugin.php:172
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:167
+#: includes/class-infocards-plugin.php:173
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:168
+#: includes/class-infocards-plugin.php:174
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:169
+#: includes/class-infocards-plugin.php:175
 msgid "Search ShortCodes"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:170
+#: includes/class-infocards-plugin.php:176
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:253
+#: includes/class-infocards-plugin.php:512
 msgid "Date"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:274
+#: includes/class-infocards-plugin.php:533
 #: build/admin-post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:287
+#: includes/class-infocards-plugin.php:546
 msgid "Info Cards - bPlugins"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:298
+#: includes/class-infocards-plugin.php:558
 msgid "Help And Demo - bPlugins"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:299
+#: includes/class-infocards-plugin.php:559
 msgid "Help And Demo"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:375
-#: includes/class-infocards-settings.php:171
+#: includes/class-infocards-plugin.php:635
+#: includes/class-infocards-settings.php:139
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:385
+#: includes/class-infocards-plugin.php:645
 msgid "Invalid data."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:406
+#: includes/class-infocards-plugin.php:666
 #: build/admin-dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: includes/class-infocards-settings.php:182
+#: includes/class-infocards-settings.php:155
 msgid "Google Fonts are on. Fonts chosen in a block now load from Google."
 msgstr ""
 
-#: includes/class-infocards-settings.php:183
+#: includes/class-infocards-settings.php:156
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
@@ -441,14 +441,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Leave a Review"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -818,6 +810,10 @@ msgid "Free"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "No features match your search."
 msgstr ""
 
@@ -839,10 +835,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Toggle navigation"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Our Plugins"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1449,31 +1441,19 @@ msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
-msgid "Stuck!! Get Support"
-msgstr ""
-
-#: build/blocks/info-cards/index.js:1
-msgid "If you are facing any issues, please contact us."
-msgstr ""
-
-#: build/blocks/info-cards/index.js:1
-msgid "Get Support"
-msgstr ""
-
-#: build/blocks/info-cards/index.js:1
 msgid "Recommended"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
-msgid "Go for Pro Plan"
+msgid "Info Cards Pro"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
-msgid "Remove barriers and unlock premium features."
+msgid "Info Cards Pro adds 7 more themes and 8 more card blocks."
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
-msgid "Get Pro Access"
+msgid "See Pro"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1

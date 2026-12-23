@@ -20,7 +20,7 @@ import {
 import { useState } from "react";
 import { BDevice } from "../../../../../../../../bpl-tools/Components/Deprecated";
 import { gearIcon } from "../../../../../../../../bpl-tools/utils/icons";
-import AdvertiseCard from '../../../../../../../../bpl-tools/ProControls/AdvertiseCard'
+import ProCard from "../ProCard";
 
 
 // Printed by includes/class-infocards-plugin.php (correct for WordPress in a subfolder too).
@@ -88,7 +88,7 @@ const General = ({
         title={__("Themes ", "info-cards")}
         initialOpen={true}
       >
-     <AdvertiseCard planLink={pricingUrl} />
+     <ProCard pricingUrl={pricingUrl} />
 
       </PanelBody>
 
@@ -459,7 +459,7 @@ const General = ({
               </>
             )}
           </PanelBody>
-     <AdvertiseCard planLink={pricingUrl} />
+     <ProCard pricingUrl={pricingUrl} />
 
         </>
      

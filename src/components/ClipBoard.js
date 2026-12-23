@@ -22,7 +22,7 @@ const handleCopy = (e) => {
 
     if (tooltip.current) {
       tooltip.current.innerHTML = "Copied Successfully!";
-      tooltip.current.classList.add("copied");
+      tooltip.current.classList.add("isCopied");
     }
 
     setTimeout(() => {
@@ -30,7 +30,7 @@ const handleCopy = (e) => {
 
       if (tooltip.current) {
         tooltip.current.innerHTML = "Copy To Clipboard";
-        tooltip.current.classList.remove("copied");
+        tooltip.current.classList.remove("isCopied");
       }
     }, 1500);
   };
@@ -60,14 +60,14 @@ const handleCopy = (e) => {
 };
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
+    <div className="infoCardsShortCode">
+      <div className="infoCardsShortCodeInner">
+        <div className="infoCardsShortCodeInputWrapper">
+          <span ref={tooltip} className="infoCardsShortCodeTooltip">
             Copy To Clipboard
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="infoCardsShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -76,7 +76,7 @@ const handleCopy = (e) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="infoCardsShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -96,7 +96,7 @@ const handleCopy = (e) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
+        <div className="infoCardsShortCodeHeader">
           <span>Copy the shortcode and use it anywhere.</span>
         </div>
       </div>

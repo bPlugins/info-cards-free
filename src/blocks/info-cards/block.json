@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "icb/cards",
-	"version": "0.1.0",
+	"version": "3.0.8",
 	"title": "Info Cards",
 	"category": "info-cards",
 	"icon": "smiley",

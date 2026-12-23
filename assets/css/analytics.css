@@ -803,8 +803,7 @@
 	color: #646970;
 }
 
-#icbRetention,
-#aicRetention {
+#icbRetention {
 	padding: 8px 14px;
 	border: 1px solid #cbd5e1;
 	border-radius: 0 !important;
@@ -816,7 +815,7 @@
 	transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-#aicRetention:focus {
+#icbRetention:focus {
 	border-color: #146ef5;
 	background: #ffffff;
 	box-shadow: 0 0 0 3px rgba(20, 110, 245, 0.15);

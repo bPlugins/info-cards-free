@@ -59,6 +59,7 @@ class InfoCards_Plugin {
 		add_filter( 'block_categories_all', [ $this, 'register_block_category' ] );
 		add_filter( 'use_block_editor_for_post', [ $this, 'use_block_editor' ], 999, 2 );
 		add_shortcode( 'icb', [ $this, 'shortcode' ] );
+		add_filter( 'content_save_pre', [ $this, 'filter_card_text' ], 11 );
 
 		add_action( 'admin_menu', [ $this, 'admin_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
@@ -184,7 +185,7 @@ class InfoCards_Plugin {
 				'has_archive'         => false,
 				'hierarchical'        => false,
 				'capability_type'     => 'page',
-				'rewrite'             => [ 'slug' => 'apb' ],
+				'rewrite'             => false,
 				'supports'            => [ 'title', 'editor' ],
 				'template'            => [ [ self::BLOCK ] ],
 				'template_lock'       => 'all',
@@ -311,6 +312,192 @@ class InfoCards_Plugin {
 		}
 
 		return html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+	}
+
+	/**
+	 * Card texts written as character references (&lt;span style=…&gt;) become markup when the block is shown,
+	 * but wp_kses() sees them as plain text. When WordPress filters the HTML of a post being saved (the
+	 * author has no "unfiltered_html"), the styles in such texts get the same check as styles written as
+	 * markup. Saved posts and the posts of administrators and editors are not touched.
+	 *
+	 * @param string $content Post content (slashed).
+	 * @return string
+	 */
+	public function filter_card_text( $content ) {
+		if ( ! is_string( $content ) || false === strpos( $content, '<!-- wp:' . self::BLOCK ) || ! has_filter( 'content_save_pre', 'wp_filter_post_kses' ) ) {
+			return $content;
+		}
+
+		$changed = false;
+		$blocks  = self::filter_blocks( parse_blocks( wp_unslash( $content ) ), $changed );
+
+		return $changed ? wp_slash( serialize_blocks( $blocks ) ) : $content;
+	}
+
+	/**
+	 * Checks the card texts of Info Cards blocks, nested ones included.
+	 *
+	 * @param array $blocks  Parsed blocks.
+	 * @param bool  $changed Set to true when a text was changed.
+	 * @return array
+	 */
+	private static function filter_blocks( array $blocks, &$changed ) {
+		foreach ( $blocks as $index => $block ) {
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$blocks[ $index ]['innerBlocks'] = self::filter_blocks( $block['innerBlocks'], $changed );
+			}
+
+			if ( self::BLOCK !== $block['blockName'] || empty( $block['attrs']['cards'] ) || ! is_array( $block['attrs']['cards'] ) ) {
+				continue;
+			}
+
+			foreach ( $block['attrs']['cards'] as $card_index => $card ) {
+				foreach ( [ 'title', 'desc', 'btnLabal' ] as $key ) {
+					if ( ! is_array( $card ) || ! isset( $card[ $key ] ) || ! is_string( $card[ $key ] ) ) {
+						continue;
+					}
+
+					$text = self::filter_encoded_styles( $card[ $key ] );
+
+					if ( $text !== $card[ $key ] ) {
+						$blocks[ $index ]['attrs']['cards'][ $card_index ][ $key ] = $text;
+
+						$changed = true;
+					}
+				}
+			}
+		}
+
+		return $blocks;
+	}
+
+	/**
+	 * Removes the unsafe declarations of the styles that appear when a card text is decoded. A text without
+	 * such a style, or with safe styles only, is returned as it is.
+	 *
+	 * @param string $text Card text as stored.
+	 * @return string
+	 */
+	private static function filter_encoded_styles( $text ) {
+		$decoded = self::decode_entities( $text );
+
+		if ( $decoded === $text || false === stripos( $decoded, 'style' ) ) {
+			return $text;
+		}
+
+		// escapeHTML.js shows every other tag as text, so only its own tags may count as tags here (inside a
+		// <textarea>, for example, the parser below would skip them).
+		$mark = '[infocards-' . md5( $decoded ) . ']';
+		$html = (string) preg_replace( '/<(?!\/?(?:b|strong|i|em|span|a|br)(?:[\s\/>]|$))/i', $mark, $decoded );
+		$tags = new WP_HTML_Tag_Processor( $html );
+
+		$changed = false;
+
+		while ( $tags->next_tag() ) {
+			$style = $tags->get_attribute( 'style' );
+
+			if ( ! is_string( $style ) ) {
+				continue;
+			}
+
+			$safe = self::filter_style( $style );
+
+			if ( $safe === $style ) {
+				continue;
+			}
+
+			if ( '' === $safe ) {
+				$tags->remove_attribute( 'style' );
+			} else {
+				$tags->set_attribute( 'style', $safe );
+			}
+
+			$changed = true;
+		}
+
+		if ( ! $changed ) {
+			return $text;
+		}
+
+		// Encoded again, so decoding gives this text and nothing else.
+		return htmlspecialchars( str_replace( $mark, '<', $tags->get_updated_html() ), ENT_NOQUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8' );
+	}
+
+	/**
+	 * Removes declarations that can load a file, run code or cover the page. WordPress' own list
+	 * (safecss_filter_attr()) also refuses rgb() colors and other harmless styles that saved cards use, so a
+	 * declaration it refuses goes only when is_unsafe_declaration() says so.
+	 *
+	 * @param string $style Value of a style attribute.
+	 * @return string The same string when nothing is removed.
+	 */
+	private static function filter_style( $style ) {
+		$normalize = static function ( $css ) {
+			return strtolower( rtrim( (string) preg_replace( '/\s+/', '', $css ), ';' ) );
+		};
+
+		$covers = (bool) preg_match( '/position\s*:\s*(?:fixed|sticky)/i', self::plain_css( $style ) . ';' . $style );
+		$kept   = [];
+		$parts  = explode( ';', $style );
+
+		foreach ( $parts as $part ) {
+			if ( self::is_unsafe_declaration( $part, $covers ) && $normalize( safecss_filter_attr( $part ) ) !== $normalize( $part ) ) {
+				continue;
+			}
+
+			$kept[] = $part;
+		}
+
+		return count( $kept ) === count( $parts ) ? $style : trim( implode( ';', $kept ) );
+	}
+
+	/**
+	 * Whether a declaration uses a function that is not known to be harmless (url(), image-set(), src(),
+	 * expression()…), a script binding, or "inset" on an element that is fixed to the window.
+	 *
+	 * @param string $declaration Declaration.
+	 * @param bool   $covers      The element has a fixed or sticky position.
+	 * @return bool
+	 */
+	private static function is_unsafe_declaration( $declaration, $covers ) {
+		$css = self::plain_css( $declaration );
+
+		if ( preg_match( '/^\s*(?:behavior|-moz-binding)\s*:|(?:java|vb)script\s*:|@import/i', $css ) || ( $covers && preg_match( '/^\s*inset[a-z-]*\s*:/i', $css ) ) ) {
+			return true;
+		}
+
+		$harmless = '/^(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|calc|min|max|clamp|round|var|env|(?:repeating-)?(?:linear|radial|conic)-gradient|(?:-webkit-|-moz-|-o-)(?:repeating-)?(?:linear|radial)-gradient|blur|brightness|contrast|drop-shadow|grayscale|hue-rotate|invert|opacity|saturate|sepia|matrix(?:3d)?|perspective|rotate(?:3d|[xyz])?|scale(?:3d|[xyz])?|skew[xy]?|translate(?:3d|[xyz])?|cubic-bezier|steps|linear|circle|ellipse|inset|polygon|rect|repeat|minmax|fit-content)$/i';
+
+		// The scan also reads the text of comments and strings: a function hidden there is refused as well.
+		foreach ( [ $css, $declaration ] as $text ) {
+			preg_match_all( '/([^\s(),:;\'"\/*!+]*)\(/', $text, $matches );
+
+			foreach ( $matches[1] as $name ) {
+				if ( '' !== $name && ! preg_match( $harmless, $name ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * CSS without comments and with its escapes resolved (\75rl( is url( to a browser).
+	 *
+	 * @param string $css CSS.
+	 * @return string
+	 */
+	private static function plain_css( $css ) {
+		$css = (string) preg_replace( '~/\*.*?(?:\*/|$)~s', '', $css );
+
+		return (string) preg_replace_callback(
+			'/\\\\(?:([0-9a-f]{1,6})\s?|(.))/is',
+			static function ( $matches ) {
+				return isset( $matches[2] ) ? $matches[2] : html_entity_decode( '&#x' . $matches[1] . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			},
+			$css
+		);
 	}
 
 	/**

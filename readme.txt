@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, cards, gutenberg, info, section
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 3.0.7
+Stable tag: 3.0.8
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -46,7 +46,7 @@ Info Cards Pro is a separate plugin with:
 
 * 7 more themes (Theme 6 to Theme 12), with their own layouts, hover and animation effects.
 * 8 more blocks: 3D Fold Out Reveal, Animated Gradient Cards, Expandable Animated Card Slider, Expanding Flex Cards, Magnifying Glass Cards, News Cards, Nice Box and Player Cards.
-* Analytics for custom date ranges and up to 6 months.
+* Analytics for custom date ranges.
 * Priority support.
 
 = How to use info cards =
@@ -180,10 +180,10 @@ Click analytics are stored only in your own site's database: the card title, the
 
 == Source Code & Build ==
 
-The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag v3.0.7), together with the shared bPlugins component library bpl-tools (tag v3.0.0).
+The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag v3.0.8), together with the shared bPlugins component library bpl-tools (tag v3.1.2).
 
-* Plugin source: https://github.com/bPlugins/info-cards-free/tree/v3.0.7
-* bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.0.0
+* Plugin source: https://github.com/bPlugins/info-cards-free/tree/v3.0.8
+* bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
 
 To build:
 
@@ -203,6 +203,12 @@ Bundled third-party code, fonts and images:
 
 
 == Changelog ==
+
+= 3.0.8 - 22 Dec, 2026 =
+* Update: Immer, React Router and the bPlugins component library are up to date.
+* Update: Clearer text about Info Cards Pro, and less unused CSS.
+* Security: Unsafe styles in card texts are removed when an author or contributor saves a post.
+* Security: The click counter ignores malformed requests instead of failing.
 
 = 3.0.7 - 22 Dec, 2026 =
 * New: "Load Google Fonts" setting. Updated sites keep their Google Fonts.
@@ -280,6 +286,9 @@ Bundled third-party code, fonts and images:
 
 
 == Upgrade Notice ==
+
+= 3.0.8 =
+Security fixes and updated libraries. Your cards, shortcodes, analytics and settings stay as they are.
 
 = 3.0.7 =
 No remote requests without your action, Google Fonts only when enabled, security fixes. Your cards, shortcodes, analytics and settings are kept.

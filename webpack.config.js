@@ -2,6 +2,7 @@ const path = require('path');
 const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const AssetPhpGuardPlugin = require('./tools/asset-php-guard-plugin');
+const UnusedCssGuardPlugin = require('./tools/unused-css-guard-plugin');
 
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -39,6 +40,8 @@ module.exports = {
 				// @import in the compiled Sass is dropped. See tools/strip-google-fonts-loader.js.
 				const use = [...rule.use];
 				use.splice(use.length - 1, 0, path.resolve(__dirname, 'tools/strip-google-fonts-loader.js'));
+				// Rules of bpl-tools components this plugin does not use. See tools/strip-unused-css-loader.js.
+				use.splice(use.length - 1, 0, path.resolve(__dirname, 'tools/strip-unused-css-loader.js'));
 				return { ...rule, use };
 			}),
 			// bpl-tools strings have no text domain: add 'info-cards' to every __() / _x() / _n() / _nx()
@@ -65,6 +68,8 @@ module.exports = {
 		new ESLintPlugin(),
 		// ABSPATH guard in every generated *.asset.php.
 		new AssetPhpGuardPlugin(),
+		// No script may use a class whose CSS strip-unused-css-loader.js removed.
+		new UnusedCssGuardPlugin(),
 	],
 	optimization: {}
 };

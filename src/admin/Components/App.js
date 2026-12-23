@@ -1,9 +1,9 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-// Free variants (bpl-tools v3.0.0): no Pro plan badge, Pro ad panel or isPremium branches in the bundle.
+// Free variants (bpl-tools v3.1.2): no Pro plan badge, Pro ad panel or isPremium branches in the bundle.
 import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
-import Blocks from '../../../../bpl-tools/Admin/Blocks';
+import Blocks from '../../../../bpl-tools/Admin/Blocks/Free';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 // The Base components take the product data as a prop: the bundled copy (utils/product-17727.json) is used,
 // so the Pricing and Feature Comparison pages make no request to api.bplugins.com.

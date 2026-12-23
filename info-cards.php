@@ -4,7 +4,7 @@
  * Description:       Create beautiful cards with text and image.
  * Requires at least: 6.5
  * Requires PHP:      7.4
- * Version:           3.0.7
+ * Version:           3.0.8
  * Author:            bPlugins
  * Author URI:        https://bplugins.com
  * Plugin URI:        https://wordpress.org/plugins/info-cards/
@@ -46,7 +46,7 @@ $infocards_pro_active = ( static function () {
 } )();
 
 if ( ! $infocards_pro_active && ! defined( 'INFOCARDS_VERSION' ) ) {
-	define( 'INFOCARDS_VERSION', '3.0.7' );
+	define( 'INFOCARDS_VERSION', '3.0.8' );
 	define( 'INFOCARDS_FILE', __FILE__ );
 	define( 'INFOCARDS_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'INFOCARDS_DIR_PATH', plugin_dir_path( __FILE__ ) );

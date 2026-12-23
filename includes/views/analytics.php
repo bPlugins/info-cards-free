@@ -30,8 +30,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$base_url  = admin_url( 'admin.php?page=' . self::PAGE_SLUG );
-$retention = (int) get_option( self::OPTION_RETENTION, 0 );
+$infocards_base_url  = admin_url( 'admin.php?page=' . self::PAGE_SLUG );
+$infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 ?>
 <div class="wrap icbWrap">
 	<div class="icbHeader">
@@ -54,15 +54,15 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 	<?php
 	// Changing the period keeps the sort and the search but drops the
 	// page — page four of the last 7 days rarely exists.
-	$keep_args = array_diff_key( $view_args, [ 'range' => 1 ] );
+	$infocards_keep_args = array_diff_key( $view_args, [ 'range' => 1 ] );
 	?>
 	<div class="icbFilterBar">
 		<div class="icbSeg" role="group" aria-label="<?php esc_attr_e( 'Date range', 'info-cards' ); ?>">
-			<?php foreach ( $periods as $key => $preset ) : ?>
-				<a class="icbSegItem<?php echo (string) $key === $period['key'] ? ' isActive' : ''; ?>"
-					href="<?php echo esc_url( add_query_arg( array_merge( [ 'range' => (string) $key ], $keep_args ), $base_url ) ); ?>"
-					<?php echo (string) $key === $period['key'] ? 'aria-current="true"' : ''; ?>>
-					<?php echo esc_html( $preset['label'] ); ?>
+			<?php foreach ( $periods as $infocards_key => $infocards_preset ) : ?>
+				<a class="icbSegItem<?php echo (string) $infocards_key === $period['key'] ? ' isActive' : ''; ?>"
+					href="<?php echo esc_url( add_query_arg( array_merge( [ 'range' => (string) $infocards_key ], $infocards_keep_args ), $infocards_base_url ) ); ?>"
+					<?php echo (string) $infocards_key === $period['key'] ? 'aria-current="true"' : ''; ?>>
+					<?php echo esc_html( $infocards_preset['label'] ); ?>
 				</a>
 			<?php endforeach; ?>
 		</div>
@@ -165,78 +165,78 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 			 * dot and the hover points are HTML placed by percentage, so text
 			 * never stretches with the plot.
 			 */
-			$count = count( $series );
-			$last  = max( 1, $count - 1 );
+			$infocards_count = count( $series );
+			$infocards_last  = max( 1, $infocards_count - 1 );
 
 			// Gridlines on a round step so the axis reads 0, 4, 8, 12 rather
 			// than 0, 3.3, 6.7, 10.
-			$raw  = max( 1, $busiest ) / 3;
-			$mag  = $raw >= 1 ? pow( 10, floor( log10( $raw ) ) ) : 1;
-			$step = 10 * $mag;
-			foreach ( [ 1, 1.5, 2, 2.5, 4, 5, 7.5, 10 ] as $multiple ) {
-				$candidate = $multiple * $mag;
-				if ( $candidate >= $raw && floor( $candidate ) === (float) $candidate ) {
-					$step = $candidate;
+			$infocards_raw  = max( 1, $busiest ) / 3;
+			$infocards_mag  = $infocards_raw >= 1 ? pow( 10, floor( log10( $infocards_raw ) ) ) : 1;
+			$infocards_step = 10 * $infocards_mag;
+			foreach ( [ 1, 1.5, 2, 2.5, 4, 5, 7.5, 10 ] as $infocards_multiple ) {
+				$infocards_candidate = $infocards_multiple * $infocards_mag;
+				if ( $infocards_candidate >= $infocards_raw && floor( $infocards_candidate ) === (float) $infocards_candidate ) {
+					$infocards_step = $infocards_candidate;
 					break;
 				}
 			}
-			$step    = max( 1, (int) $step );
-			$ceiling = $step * 3;
+			$infocards_step    = max( 1, (int) $infocards_step );
+			$infocards_ceiling = $infocards_step * 3;
 
-			$points = [];
-			$line   = [];
-			foreach ( $series as $index => $point ) {
-				$x = $count > 1 ? ( $index / $last ) * 100 : 50;
-				$y = 100 - ( ( $point['value'] / $ceiling ) * 100 );
+			$infocards_points = [];
+			$infocards_line   = [];
+			foreach ( $series as $infocards_index => $infocards_point ) {
+				$infocards_x = $infocards_count > 1 ? ( $infocards_index / $infocards_last ) * 100 : 50;
+				$infocards_y = 100 - ( ( $infocards_point['value'] / $infocards_ceiling ) * 100 );
 
-				$points[] = [
-					'x'     => $x,
-					'y'     => $y,
-					'value' => (int) $point['value'],
-					'label' => wp_date( 'M j', $start->modify( '+' . $index . ' days' )->getTimestamp() ),
+				$infocards_points[] = [
+					'x'     => $infocards_x,
+					'y'     => $infocards_y,
+					'value' => (int) $infocards_point['value'],
+					'label' => wp_date( 'M j', $start->modify( '+' . $infocards_index . ' days' )->getTimestamp() ),
 				];
-				$line[]   = round( $x * 10, 2 ) . ',' . round( $y * 2, 2 );
+				$infocards_line[]   = round( $infocards_x * 10, 2 ) . ',' . round( $infocards_y * 2, 2 );
 			}
 
 			// Around seven date labels, always ending on the last day shown.
-			$every = max( 1, (int) ceil( $last / 6 ) );
-			$ticks = $count > 1 ? range( 0, $last, $every ) : [ 0 ];
-			if ( $count > 1 && end( $ticks ) !== $last ) {
-				if ( ( $last - end( $ticks ) ) < ( $every / 2 ) ) {
-					array_pop( $ticks );
+			$infocards_every = max( 1, (int) ceil( $infocards_last / 6 ) );
+			$infocards_ticks = $infocards_count > 1 ? range( 0, $infocards_last, $infocards_every ) : [ 0 ];
+			if ( $infocards_count > 1 && end( $infocards_ticks ) !== $infocards_last ) {
+				if ( ( $infocards_last - end( $infocards_ticks ) ) < ( $infocards_every / 2 ) ) {
+					array_pop( $infocards_ticks );
 				}
-				$ticks[] = $last;
+				$infocards_ticks[] = $infocards_last;
 			}
 
-			$end_point = end( $points );
+			$infocards_end_point = end( $infocards_points );
 			?>
-			<div class="icbLineChart<?php echo 1 === $count ? ' isSingle' : ''; ?>" role="img" aria-label="<?php esc_attr_e( 'Clicks per day', 'info-cards' ); ?>">
+			<div class="icbLineChart<?php echo 1 === $infocards_count ? ' isSingle' : ''; ?>" role="img" aria-label="<?php esc_attr_e( 'Clicks per day', 'info-cards' ); ?>">
 				<div class="icbLineYAxis" aria-hidden="true">
-					<?php for ( $tick = 0; $tick <= 3; $tick++ ) : ?>
-						<span style="bottom: <?php echo esc_attr( round( ( $tick / 3 ) * 100, 4 ) ); ?>%;"><?php echo esc_html( number_format_i18n( $tick * $step ) ); ?></span>
+					<?php for ( $infocards_tick = 0; $infocards_tick <= 3; $infocards_tick++ ) : ?>
+						<span style="bottom: <?php echo esc_attr( round( ( $infocards_tick / 3 ) * 100, 4 ) ); ?>%;"><?php echo esc_html( number_format_i18n( $infocards_tick * $infocards_step ) ); ?></span>
 					<?php endfor; ?>
 				</div>
 
 				<div class="icbLinePlot">
 					<svg class="icbLineSvg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-						<?php for ( $tick = 0; $tick <= 3; $tick++ ) : ?>
-							<?php $grid_y = round( 200 - ( ( $tick / 3 ) * 200 ), 2 ); ?>
-							<line class="icbLineGrid" x1="0" y1="<?php echo esc_attr( $grid_y ); ?>" x2="1000" y2="<?php echo esc_attr( $grid_y ); ?>" vector-effect="non-scaling-stroke" />
+						<?php for ( $infocards_tick = 0; $infocards_tick <= 3; $infocards_tick++ ) : ?>
+							<?php $infocards_grid_y = round( 200 - ( ( $infocards_tick / 3 ) * 200 ), 2 ); ?>
+							<line class="icbLineGrid" x1="0" y1="<?php echo esc_attr( $infocards_grid_y ); ?>" x2="1000" y2="<?php echo esc_attr( $infocards_grid_y ); ?>" vector-effect="non-scaling-stroke" />
 						<?php endfor; ?>
-						<polyline class="icbLinePath" points="<?php echo esc_attr( implode( ' ', $line ) ); ?>" vector-effect="non-scaling-stroke" />
+						<polyline class="icbLinePath" points="<?php echo esc_attr( implode( ' ', $infocards_line ) ); ?>" vector-effect="non-scaling-stroke" />
 					</svg>
 
-					<span class="icbLineEndDot" aria-hidden="true" style="left: <?php echo esc_attr( round( $end_point['x'], 4 ) ); ?>%; top: <?php echo esc_attr( round( $end_point['y'], 4 ) ); ?>%;"></span>
+					<span class="icbLineEndDot" aria-hidden="true" style="left: <?php echo esc_attr( round( $infocards_end_point['x'], 4 ) ); ?>%; top: <?php echo esc_attr( round( $infocards_end_point['y'], 4 ) ); ?>%;"></span>
 
-					<?php foreach ( $points as $point ) : ?>
-						<div class="icbLinePoint" tabindex="0" style="left: <?php echo esc_attr( round( $point['x'], 4 ) ); ?>%; width: <?php echo esc_attr( round( 100 / ( $count > 1 ? $last : 1 ), 4 ) ); ?>%;">
-							<span class="icbLineDot" style="top: <?php echo esc_attr( round( $point['y'], 4 ) ); ?>%;"></span>
-							<span class="icbLineTip" style="top: <?php echo esc_attr( round( $point['y'], 4 ) ); ?>%;">
-								<span class="icbLineTipDate"><?php echo esc_html( $point['label'] ); ?></span>
+					<?php foreach ( $infocards_points as $infocards_point ) : ?>
+						<div class="icbLinePoint" tabindex="0" style="left: <?php echo esc_attr( round( $infocards_point['x'], 4 ) ); ?>%; width: <?php echo esc_attr( round( 100 / ( $infocards_count > 1 ? $infocards_last : 1 ), 4 ) ); ?>%;">
+							<span class="icbLineDot" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;"></span>
+							<span class="icbLineTip" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;">
+								<span class="icbLineTipDate"><?php echo esc_html( $infocards_point['label'] ); ?></span>
 								<strong>
 									<?php
 									/* translators: %s: number of clicks. */
-									echo esc_html( sprintf( _n( '%s click', '%s clicks', $point['value'], 'info-cards' ), number_format_i18n( $point['value'] ) ) );
+									echo esc_html( sprintf( _n( '%s click', '%s clicks', $infocards_point['value'], 'info-cards' ), number_format_i18n( $infocards_point['value'] ) ) );
 									?>
 								</strong>
 							</span>
@@ -245,8 +245,8 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 				</div>
 
 				<div class="icbLineXAxis" aria-hidden="true">
-					<?php foreach ( $ticks as $position => $tick ) : ?>
-						<span class="<?php echo ( $position % 2 && $tick !== $last ) ? 'isAlt' : ''; ?>" style="left: <?php echo esc_attr( round( $points[ $tick ]['x'], 4 ) ); ?>%;"><?php echo esc_html( $points[ $tick ]['label'] ); ?></span>
+					<?php foreach ( $infocards_ticks as $infocards_position => $infocards_tick ) : ?>
+						<span class="<?php echo ( $infocards_position % 2 && $infocards_tick !== $infocards_last ) ? 'isAlt' : ''; ?>" style="left: <?php echo esc_attr( round( $infocards_points[ $infocards_tick ]['x'], 4 ) ); ?>%;"><?php echo esc_html( $infocards_points[ $infocards_tick ]['label'] ); ?></span>
 					<?php endforeach; ?>
 				</div>
 			</div>
@@ -260,8 +260,8 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 			<div class="icbPanelTools">
 				<form method="get" class="icbSearch">
 					<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE_SLUG ); ?>">
-					<?php foreach ( array_diff_key( $view_args, [ 's' => 1 ] ) as $name => $value ) : ?>
-						<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
+					<?php foreach ( array_diff_key( $view_args, [ 's' => 1 ] ) as $infocards_name => $infocards_value ) : ?>
+						<input type="hidden" name="<?php echo esc_attr( $infocards_name ); ?>" value="<?php echo esc_attr( $infocards_value ); ?>">
 					<?php endforeach; ?>
 
 					<div class="icbSearchInputWrap">
@@ -274,7 +274,7 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 					<button type="submit" class="button icbBtn icbBtnSecondary"><?php esc_html_e( 'Search', 'info-cards' ); ?></button>
 
 					<?php if ( '' !== $search ) : ?>
-						<a class="button button-link icbBtnClear" href="<?php echo esc_url( add_query_arg( array_diff_key( $view_args, [ 's' => 1 ] ), $base_url ) ); ?>">
+						<a class="button button-link icbBtnClear" href="<?php echo esc_url( add_query_arg( array_diff_key( $view_args, [ 's' => 1 ] ), $infocards_base_url ) ); ?>">
 							<?php esc_html_e( 'Clear', 'info-cards' ); ?>
 						</a>
 					<?php endif; ?>
@@ -313,16 +313,16 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 			 * it survives a reload, it can be bookmarked, and it works before
 			 * any JavaScript has run.
 			 */
-			$column = static function ( $key, $label, $is_number = false ) use ( $base_url, $view_args, $sort ) {
-				$url = add_query_arg( array_merge( $view_args, [ 'sort' => $key ] ), $base_url );
+			$infocards_column = static function ( $infocards_key, $infocards_label, $infocards_is_number = false ) use ( $infocards_base_url, $view_args, $sort ) {
+				$infocards_url = add_query_arg( array_merge( $view_args, [ 'sort' => $infocards_key ] ), $infocards_base_url );
 
 				printf(
 					'<th%1$s><a class="icbSort%2$s" href="%3$s">%4$s<span class="icbSortMark" aria-hidden="true">%5$s</span></a></th>',
-					$is_number ? ' class="icbNum"' : '',
-					$sort === $key ? ' isActive' : '',
-					esc_url( $url ),
-					esc_html( $label ),
-					$sort === $key ? '▾' : ''
+					$infocards_is_number ? ' class="icbNum"' : '',
+					$sort === $infocards_key ? ' isActive' : '',
+					esc_url( $infocards_url ),
+					esc_html( $infocards_label ),
+					$sort === $infocards_key ? '▾' : ''
 				);
 			};
 	?>
@@ -330,7 +330,7 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 				<table class="widefat striped icbTable">
 					<thead>
 						<tr>
-							<?php $column( 'title', __( 'Card', 'info-cards' ) ); ?>
+							<?php $infocards_column( 'title', __( 'Card', 'info-cards' ) ); ?>
 							<th>
 								<?php
 								printf(
@@ -340,33 +340,33 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 								);
 								?>
 							</th>
-							<?php $column( 'clicks', __( 'In range', 'info-cards' ), true ); ?>
+							<?php $infocards_column( 'clicks', __( 'In range', 'info-cards' ), true ); ?>
 							<th class="icbNum"><?php esc_html_e( 'Trend', 'info-cards' ); ?></th>
-							<?php $column( 'total', __( 'All time', 'info-cards' ), true ); ?>
-							<?php $column( 'last', __( 'Last clicked', 'info-cards' ) ); ?>
+							<?php $infocards_column( 'total', __( 'All time', 'info-cards' ), true ); ?>
+							<?php $infocards_column( 'last', __( 'Last clicked', 'info-cards' ) ); ?>
 						</tr>
 					</thead>
 					<tbody>
-						<?php foreach ( $window as $row ) : ?>
+						<?php foreach ( $window as $infocards_row ) : ?>
 							<tr>
 								<td class="icbCellCard">
-									<strong class="icbCardTitle"><?php echo esc_html( $row['title'] ); ?></strong>
-									<?php if ( $row['source'] ) : ?>
+									<strong class="icbCardTitle"><?php echo esc_html( $infocards_row['title'] ); ?></strong>
+									<?php if ( $infocards_row['source'] ) : ?>
 										<div class="icbRowSource">
-											<a href="<?php echo esc_url( $row['source'] ); ?>" target="_blank" rel="noopener noreferrer">
+											<a href="<?php echo esc_url( $infocards_row['source'] ); ?>" target="_blank" rel="noopener noreferrer">
 												<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-												<?php echo esc_html( '' !== (string) wp_parse_url( $row['source'], PHP_URL_PATH ) ? wp_parse_url( $row['source'], PHP_URL_PATH ) : $row['source'] ); ?>
+												<?php echo esc_html( '' !== (string) wp_parse_url( $infocards_row['source'], PHP_URL_PATH ) ? wp_parse_url( $infocards_row['source'], PHP_URL_PATH ) : $infocards_row['source'] ); ?>
 											</a>
 										</div>
 									<?php endif; ?>
 								</td>
 								<td class="icbSparkCell">
-									<?php echo self::sparkline( $row['series'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_attr()'d numbers. ?>
+									<?php echo wp_kses( self::sparkline( $infocards_row['series'] ), self::SPARKLINE_HTML ); ?>
 								</td>
-								<td class="icbNum icbValHighlight"><?php echo esc_html( number_format_i18n( $row['range'] ) ); ?></td>
-								<td class="icbNum"><?php echo self::trend_badge( $this->delta( $row['range'], $row['prev'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></td>
-								<td class="icbNum"><?php echo esc_html( number_format_i18n( $row['total'] ) ); ?></td>
-								<td class="icbMuted"><?php echo $row['last'] ? esc_html( $row['last'] ) : '&mdash;'; ?></td>
+								<td class="icbNum icbValHighlight"><?php echo esc_html( number_format_i18n( $infocards_row['range'] ) ); ?></td>
+								<td class="icbNum"><?php echo wp_kses_post( self::trend_badge( $this->delta( $infocards_row['range'], $infocards_row['prev'] ) ) ); ?></td>
+								<td class="icbNum"><?php echo esc_html( number_format_i18n( $infocards_row['total'] ) ); ?></td>
+								<td class="icbMuted"><?php echo $infocards_row['last'] ? esc_html( $infocards_row['last'] ) : '&mdash;'; ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
@@ -375,14 +375,14 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 
 			<?php if ( $pages > 1 ) : ?>
 				<div class="icbPager">
-					<?php for ( $page_number = 1; $page_number <= $pages; $page_number++ ) : ?>
+					<?php for ( $infocards_page_number = 1; $infocards_page_number <= $pages; $infocards_page_number++ ) : ?>
 						<?php
 						// The sort and the search have to survive paging, or
 						// page two quietly answers a different question.
-						$page_url = add_query_arg( array_merge( $view_args, [ 'paged' => $page_number ] ), $base_url );
+						$infocards_page_url = add_query_arg( array_merge( $view_args, [ 'paged' => $infocards_page_number ] ), $infocards_base_url );
 						?>
-						<a class="icbPage<?php echo $page_number === $paged ? ' isActive' : ''; ?>" href="<?php echo esc_url( $page_url ); ?>">
-							<?php echo esc_html( $page_number ); ?>
+						<a class="icbPage<?php echo $infocards_page_number === $paged ? ' isActive' : ''; ?>" href="<?php echo esc_url( $infocards_page_url ); ?>">
+							<?php echo esc_html( $infocards_page_number ); ?>
 						</a>
 					<?php endfor; ?>
 				</div>
@@ -401,10 +401,10 @@ $retention = (int) get_option( self::OPTION_RETENTION, 0 );
 			</label>
 
 			<select name="retention" id="icbRetention">
-				<option value="0" <?php selected( $retention, 0 ); ?>><?php esc_html_e( 'As long as possible (90 days)', 'info-cards' ); ?></option>
-				<option value="7" <?php selected( $retention, 7 ); ?>><?php esc_html_e( '7 days', 'info-cards' ); ?></option>
-				<option value="30" <?php selected( $retention, 30 ); ?>><?php esc_html_e( '30 days', 'info-cards' ); ?></option>
-				<option value="60" <?php selected( $retention, 60 ); ?>><?php esc_html_e( '60 days', 'info-cards' ); ?></option>
+				<option value="0" <?php selected( $infocards_retention, 0 ); ?>><?php esc_html_e( 'As long as possible (90 days)', 'info-cards' ); ?></option>
+				<option value="7" <?php selected( $infocards_retention, 7 ); ?>><?php esc_html_e( '7 days', 'info-cards' ); ?></option>
+				<option value="30" <?php selected( $infocards_retention, 30 ); ?>><?php esc_html_e( '30 days', 'info-cards' ); ?></option>
+				<option value="60" <?php selected( $infocards_retention, 60 ); ?>><?php esc_html_e( '60 days', 'info-cards' ); ?></option>
 			</select>
 
 			<button type="submit" class="button icbBtn icbBtnSecondary"><?php esc_html_e( 'Save', 'info-cards' ); ?></button>

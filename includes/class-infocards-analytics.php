@@ -36,6 +36,29 @@ class InfoCards_Analytics {
 	const DEDUPE_SECONDS = 60;
 
 	/**
+	 * What wp_kses() lets through in sparkline(). Attribute names are lower case there; the browser reads
+	 * viewbox of an inline SVG as viewBox.
+	 */
+	const SPARKLINE_HTML = [
+		'svg'      => [
+			'class'       => true,
+			'viewbox'     => true,
+			'width'       => true,
+			'height'      => true,
+			'fill'        => true,
+			'aria-hidden' => true,
+			'focusable'   => true,
+		],
+		'polyline' => [
+			'points'          => true,
+			'stroke'          => true,
+			'stroke-width'    => true,
+			'stroke-linecap'  => true,
+			'stroke-linejoin' => true,
+		],
+	];
+
+	/**
 	 * Most clicks recorded per address and minute.
 	 */
 	const RATE_LIMIT = 300;
@@ -332,9 +355,10 @@ class InfoCards_Analytics {
 	 */
 	public function track() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- see above: checked by signature.
-		$title     = isset( $_POST['title'] ) ? self::clean_title( sanitize_text_field( wp_unslash( $_POST['title'] ) ) ) : '';
-		$source    = isset( $_POST['source_url'] ) ? esc_url_raw( wp_unslash( $_POST['source_url'] ) ) : '';
-		$signature = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
+		// Only strings: a visitor can send title[]=… too.
+		$title     = isset( $_POST['title'] ) && is_string( $_POST['title'] ) ? self::clean_title( sanitize_text_field( wp_unslash( $_POST['title'] ) ) ) : '';
+		$source    = isset( $_POST['source_url'] ) && is_string( $_POST['source_url'] ) ? esc_url_raw( wp_unslash( $_POST['source_url'] ) ) : '';
+		$signature = isset( $_POST['key'] ) && is_string( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		// Pages rendered before version 3.0.7 and kept by a page cache have no signature: the card is looked up.
