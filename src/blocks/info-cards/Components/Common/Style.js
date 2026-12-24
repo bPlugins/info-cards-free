@@ -47,6 +47,14 @@
 			const css = sanitizeCSSValue(value);
 			return /src\s*\(/i.test(css) ? '' : css;
 		};
+		// style.scss has the grids of 1 to 6 columns, the most the editor offers. A higher number (typed in the
+		// code editor) gets its grid here.
+		const grids = [['desktop', '(min-width: 1025px)'], ['tablet', '(max-width: 1024px)'], ['mobile', '(max-width: 640px)']]
+			.map(([device, media]) => [Number(attributes.columns?.[device]), media])
+			.filter(([count]) => Number.isInteger(count) && 1 <= count && 12 >= count);
+		const manyColumns = grids.some(([count]) => 6 < count)
+			? grids.map(([count, media]) => `@media only screen and ${media} { ${cardsSl} { grid-template-columns: repeat(${count}, 1fr); } }`).join('')
+			: '';
 		const cleanBox = box => clean(getBoxValue(box && 'object' === typeof box ? box : {}));
 
 		// Shadow parts are strings (or numbers); a part that is not a CSS value takes the control's default.
@@ -84,7 +92,7 @@
 				)?.styles
 				}
 
-				
+				${manyColumns}
 				${cardsSl}{
 					${getBackgroundCSS(background)}
 					column-gap: ${clean(columnGap)};

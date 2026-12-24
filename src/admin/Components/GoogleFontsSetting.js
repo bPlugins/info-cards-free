@@ -8,9 +8,8 @@ import '../../../../bpl-tools/Admin/Settings/style.scss';
 /**
  * Settings page: the "Load Google Fonts" setting (same look as the bpl-tools Settings page).
  *
- * Off on a new site: a Google font chosen in a block's Typography loads from Google only after an
- * administrator turns this on. A site that used the plugin before this setting existed starts with it on
- * (includes/class-infocards-settings.php), so its blocks look and work the same after the update.
+ * Off until an administrator turns it on, also after an update from an older version
+ * (includes/class-infocards-settings.php): only then a Google font chosen in a block's Typography loads.
  * Saved by the AJAX action infocards_save_google_fonts.
  */
 const GoogleFontsSetting = ({ version, googleFonts = false, googleFontsNonce = '' }) => {

@@ -33,11 +33,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 $infocards_base_url  = admin_url( 'admin.php?page=' . self::PAGE_SLUG );
 $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 ?>
-<div class="wrap icbWrap">
-	<div class="icbHeader">
+<div class="wrap infocardsWrap">
+	<div class="infocardsHeader">
 		<div>
 			<h1><?php esc_html_e( 'Info Cards Analytics', 'info-cards' ); ?></h1>
-			<p class="icbSubtitle">
+			<p class="infocardsSubtitle">
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
 				<?php
 				printf(
@@ -56,10 +56,10 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 	// page — page four of the last 7 days rarely exists.
 	$infocards_keep_args = array_diff_key( $view_args, [ 'range' => 1 ] );
 	?>
-	<div class="icbFilterBar">
-		<div class="icbSeg" role="group" aria-label="<?php esc_attr_e( 'Date range', 'info-cards' ); ?>">
+	<div class="infocardsFilterBar">
+		<div class="infocardsSeg" role="group" aria-label="<?php esc_attr_e( 'Date range', 'info-cards' ); ?>">
 			<?php foreach ( $periods as $infocards_key => $infocards_preset ) : ?>
-				<a class="icbSegItem<?php echo (string) $infocards_key === $period['key'] ? ' isActive' : ''; ?>"
+				<a class="infocardsSegItem<?php echo (string) $infocards_key === $period['key'] ? ' isActive' : ''; ?>"
 					href="<?php echo esc_url( add_query_arg( array_merge( [ 'range' => (string) $infocards_key ], $infocards_keep_args ), $infocards_base_url ) ); ?>"
 					<?php echo (string) $infocards_key === $period['key'] ? 'aria-current="true"' : ''; ?>>
 					<?php echo esc_html( $infocards_preset['label'] ); ?>
@@ -70,69 +70,69 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 
 	<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only notice flags. ?>
 	<?php if ( isset( $_GET['cleared'] ) ) : ?>
-		<div class="notice notice-success is-dismissible icbNotice"><p><?php esc_html_e( 'Analytics cleared.', 'info-cards' ); ?></p></div>
+		<div class="notice notice-success is-dismissible infocardsNotice"><p><?php esc_html_e( 'Analytics cleared.', 'info-cards' ); ?></p></div>
 	<?php endif; ?>
 	<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 	<?php if ( isset( $_GET['saved'] ) ) : ?>
-		<div class="notice notice-success is-dismissible icbNotice"><p><?php esc_html_e( 'Retention saved.', 'info-cards' ); ?></p></div>
+		<div class="notice notice-success is-dismissible infocardsNotice"><p><?php esc_html_e( 'Retention saved.', 'info-cards' ); ?></p></div>
 	<?php endif; ?>
 
-	<div class="icbCards">
-		<div class="icbCard">
-			<div class="icbCardHeader">
-				<span class="icbCardLabel"><?php esc_html_e( 'Clicks', 'info-cards' ); ?></span>
-				<div class="icbCardIcon">
+	<div class="infocardsCards">
+		<div class="infocardsCard">
+			<div class="infocardsCardHeader">
+				<span class="infocardsCardLabel"><?php esc_html_e( 'Clicks', 'info-cards' ); ?></span>
+				<div class="infocardsCardIcon">
 					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
 				</div>
 			</div>
-			<strong class="icbCardValue"><?php echo esc_html( number_format_i18n( $total ) ); ?></strong>
+			<strong class="infocardsCardValue"><?php echo esc_html( number_format_i18n( $total ) ); ?></strong>
 			<?php if ( $has_previous ) : ?>
-				<div class="icbCardFooter">
+				<div class="infocardsCardFooter">
 					<?php echo wp_kses_post( self::trend_badge( $total_change ) ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
 
-		<div class="icbCard">
-			<div class="icbCardHeader">
-				<span class="icbCardLabel"><?php esc_html_e( 'Cards clicked', 'info-cards' ); ?></span>
-				<div class="icbCardIcon">
+		<div class="infocardsCard">
+			<div class="infocardsCardHeader">
+				<span class="infocardsCardLabel"><?php esc_html_e( 'Cards clicked', 'info-cards' ); ?></span>
+				<div class="infocardsCardIcon">
 					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
 				</div>
 			</div>
-			<strong class="icbCardValue"><?php echo esc_html( number_format_i18n( $cards_clicked ) ); ?></strong>
-			<span class="icbCardNote"><?php esc_html_e( 'distinct cards in this range', 'info-cards' ); ?></span>
+			<strong class="infocardsCardValue"><?php echo esc_html( number_format_i18n( $cards_clicked ) ); ?></strong>
+			<span class="infocardsCardNote"><?php esc_html_e( 'distinct cards in this range', 'info-cards' ); ?></span>
 		</div>
 
-		<div class="icbCard">
-			<div class="icbCardHeader">
-				<span class="icbCardLabel"><?php esc_html_e( 'Busiest day', 'info-cards' ); ?></span>
-				<div class="icbCardIcon">
+		<div class="infocardsCard">
+			<div class="infocardsCardHeader">
+				<span class="infocardsCardLabel"><?php esc_html_e( 'Busiest day', 'info-cards' ); ?></span>
+				<div class="infocardsCardIcon">
 					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
 				</div>
 			</div>
-			<strong class="icbCardValue"><?php echo esc_html( number_format_i18n( $busiest ) ); ?></strong>
-			<span class="icbCardNote"><?php esc_html_e( 'clicks in a single day', 'info-cards' ); ?></span>
+			<strong class="infocardsCardValue"><?php echo esc_html( number_format_i18n( $busiest ) ); ?></strong>
+			<span class="infocardsCardNote"><?php esc_html_e( 'clicks in a single day', 'info-cards' ); ?></span>
 		</div>
 
-		<div class="icbCard">
-			<div class="icbCardHeader">
-				<span class="icbCardLabel"><?php esc_html_e( 'Daily average', 'info-cards' ); ?></span>
-				<div class="icbCardIcon">
+		<div class="infocardsCard">
+			<div class="infocardsCardHeader">
+				<span class="infocardsCardLabel"><?php esc_html_e( 'Daily average', 'info-cards' ); ?></span>
+				<div class="infocardsCardIcon">
 					<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 				</div>
 			</div>
-			<strong class="icbCardValue"><?php echo esc_html( number_format_i18n( $average, $average > 0 && $average < 10 ? 1 : 0 ) ); ?></strong>
-			<span class="icbCardNote"><?php esc_html_e( 'across the range', 'info-cards' ); ?></span>
+			<strong class="infocardsCardValue"><?php echo esc_html( number_format_i18n( $average, $average > 0 && $average < 10 ? 1 : 0 ) ); ?></strong>
+			<span class="infocardsCardNote"><?php esc_html_e( 'across the range', 'info-cards' ); ?></span>
 		</div>
 	</div>
 
-	<div class="icbPanel">
-		<div class="icbPanelTitleRow">
+	<div class="infocardsPanel">
+		<div class="infocardsPanelTitleRow">
 			<div>
 				<h2><?php esc_html_e( 'Clicks per day', 'info-cards' ); ?></h2>
 				<?php if ( 0 !== $total ) : ?>
-					<p class="icbChartSub">
+					<p class="infocardsChartSub">
 						<?php
 						printf(
 							/* translators: %s: number of clicks in the selected range. */
@@ -146,7 +146,7 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 		</div>
 
 		<?php if ( 0 === $total ) : ?>
-			<div class="icbEmpty">
+			<div class="infocardsEmpty">
 				<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
 				<p>
 					<?php
@@ -210,29 +210,29 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 
 			$infocards_end_point = end( $infocards_points );
 			?>
-			<div class="icbLineChart<?php echo 1 === $infocards_count ? ' isSingle' : ''; ?>" role="img" aria-label="<?php esc_attr_e( 'Clicks per day', 'info-cards' ); ?>">
-				<div class="icbLineYAxis" aria-hidden="true">
+			<div class="infocardsLineChart<?php echo 1 === $infocards_count ? ' isSingle' : ''; ?>" role="img" aria-label="<?php esc_attr_e( 'Clicks per day', 'info-cards' ); ?>">
+				<div class="infocardsLineYAxis" aria-hidden="true">
 					<?php for ( $infocards_tick = 0; $infocards_tick <= 3; $infocards_tick++ ) : ?>
 						<span style="bottom: <?php echo esc_attr( round( ( $infocards_tick / 3 ) * 100, 4 ) ); ?>%;"><?php echo esc_html( number_format_i18n( $infocards_tick * $infocards_step ) ); ?></span>
 					<?php endfor; ?>
 				</div>
 
-				<div class="icbLinePlot">
-					<svg class="icbLineSvg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+				<div class="infocardsLinePlot">
+					<svg class="infocardsLineSvg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
 						<?php for ( $infocards_tick = 0; $infocards_tick <= 3; $infocards_tick++ ) : ?>
 							<?php $infocards_grid_y = round( 200 - ( ( $infocards_tick / 3 ) * 200 ), 2 ); ?>
-							<line class="icbLineGrid" x1="0" y1="<?php echo esc_attr( $infocards_grid_y ); ?>" x2="1000" y2="<?php echo esc_attr( $infocards_grid_y ); ?>" vector-effect="non-scaling-stroke" />
+							<line class="infocardsLineGrid" x1="0" y1="<?php echo esc_attr( $infocards_grid_y ); ?>" x2="1000" y2="<?php echo esc_attr( $infocards_grid_y ); ?>" vector-effect="non-scaling-stroke" />
 						<?php endfor; ?>
-						<polyline class="icbLinePath" points="<?php echo esc_attr( implode( ' ', $infocards_line ) ); ?>" vector-effect="non-scaling-stroke" />
+						<polyline class="infocardsLinePath" points="<?php echo esc_attr( implode( ' ', $infocards_line ) ); ?>" vector-effect="non-scaling-stroke" />
 					</svg>
 
-					<span class="icbLineEndDot" aria-hidden="true" style="left: <?php echo esc_attr( round( $infocards_end_point['x'], 4 ) ); ?>%; top: <?php echo esc_attr( round( $infocards_end_point['y'], 4 ) ); ?>%;"></span>
+					<span class="infocardsLineEndDot" aria-hidden="true" style="left: <?php echo esc_attr( round( $infocards_end_point['x'], 4 ) ); ?>%; top: <?php echo esc_attr( round( $infocards_end_point['y'], 4 ) ); ?>%;"></span>
 
 					<?php foreach ( $infocards_points as $infocards_point ) : ?>
-						<div class="icbLinePoint" tabindex="0" style="left: <?php echo esc_attr( round( $infocards_point['x'], 4 ) ); ?>%; width: <?php echo esc_attr( round( 100 / ( $infocards_count > 1 ? $infocards_last : 1 ), 4 ) ); ?>%;">
-							<span class="icbLineDot" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;"></span>
-							<span class="icbLineTip" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;">
-								<span class="icbLineTipDate"><?php echo esc_html( $infocards_point['label'] ); ?></span>
+						<div class="infocardsLinePoint" tabindex="0" style="left: <?php echo esc_attr( round( $infocards_point['x'], 4 ) ); ?>%; width: <?php echo esc_attr( round( 100 / ( $infocards_count > 1 ? $infocards_last : 1 ), 4 ) ); ?>%;">
+							<span class="infocardsLineDot" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;"></span>
+							<span class="infocardsLineTip" style="top: <?php echo esc_attr( round( $infocards_point['y'], 4 ) ); ?>%;">
+								<span class="infocardsLineTipDate"><?php echo esc_html( $infocards_point['label'] ); ?></span>
 								<strong>
 									<?php
 									/* translators: %s: number of clicks. */
@@ -244,7 +244,7 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 					<?php endforeach; ?>
 				</div>
 
-				<div class="icbLineXAxis" aria-hidden="true">
+				<div class="infocardsLineXAxis" aria-hidden="true">
 					<?php foreach ( $infocards_ticks as $infocards_position => $infocards_tick ) : ?>
 						<span class="<?php echo ( $infocards_position % 2 && $infocards_tick !== $infocards_last ) ? 'isAlt' : ''; ?>" style="left: <?php echo esc_attr( round( $infocards_points[ $infocards_tick ]['x'], 4 ) ); ?>%;"><?php echo esc_html( $infocards_points[ $infocards_tick ]['label'] ); ?></span>
 					<?php endforeach; ?>
@@ -253,28 +253,28 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 		<?php endif; ?>
 	</div>
 
-	<div class="icbPanel">
-		<div class="icbPanelHead">
+	<div class="infocardsPanel">
+		<div class="infocardsPanelHead">
 			<h2><?php esc_html_e( 'Most clicked cards', 'info-cards' ); ?></h2>
 
-			<div class="icbPanelTools">
-				<form method="get" class="icbSearch">
+			<div class="infocardsPanelTools">
+				<form method="get" class="infocardsSearch">
 					<input type="hidden" name="page" value="<?php echo esc_attr( self::PAGE_SLUG ); ?>">
 					<?php foreach ( array_diff_key( $view_args, [ 's' => 1 ] ) as $infocards_name => $infocards_value ) : ?>
 						<input type="hidden" name="<?php echo esc_attr( $infocards_name ); ?>" value="<?php echo esc_attr( $infocards_value ); ?>">
 					<?php endforeach; ?>
 
-					<div class="icbSearchInputWrap">
-						<svg class="icbSearchIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-						<label class="screen-reader-text" for="icbSearchInput"><?php esc_html_e( 'Search cards', 'info-cards' ); ?></label>
-						<input type="search" id="icbSearchInput" name="s" value="<?php echo esc_attr( $search ); ?>"
+					<div class="infocardsSearchInputWrap">
+						<svg class="infocardsSearchIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+						<label class="screen-reader-text" for="infocardsSearchInput"><?php esc_html_e( 'Search cards', 'info-cards' ); ?></label>
+						<input type="search" id="infocardsSearchInput" name="s" value="<?php echo esc_attr( $search ); ?>"
 							placeholder="<?php esc_attr_e( 'Search cards…', 'info-cards' ); ?>">
 					</div>
 
-					<button type="submit" class="button icbBtn icbBtnSecondary"><?php esc_html_e( 'Search', 'info-cards' ); ?></button>
+					<button type="submit" class="button infocardsBtn infocardsBtnSecondary"><?php esc_html_e( 'Search', 'info-cards' ); ?></button>
 
 					<?php if ( '' !== $search ) : ?>
-						<a class="button button-link icbBtnClear" href="<?php echo esc_url( add_query_arg( array_diff_key( $view_args, [ 's' => 1 ] ), $infocards_base_url ) ); ?>">
+						<a class="button button-link infocardsBtnClear" href="<?php echo esc_url( add_query_arg( array_diff_key( $view_args, [ 's' => 1 ] ), $infocards_base_url ) ); ?>">
 							<?php esc_html_e( 'Clear', 'info-cards' ); ?>
 						</a>
 					<?php endif; ?>
@@ -286,7 +286,7 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 						<input type="hidden" name="action" value="infocards_export_analytics">
 						<?php // Carried through so the export describes the range on screen. ?>
 						<input type="hidden" name="range" value="<?php echo esc_attr( $period['key'] ); ?>">
-						<button type="submit" class="button icbBtn icbBtnPrimary">
+						<button type="submit" class="button infocardsBtn infocardsBtnPrimary">
 							<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 							<?php esc_html_e( 'Export CSV', 'info-cards' ); ?>
 						</button>
@@ -296,7 +296,7 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 		</div>
 
 		<?php if ( ! $window ) : ?>
-			<div class="icbEmpty">
+			<div class="infocardsEmpty">
 				<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 				<p>
 					<?php
@@ -317,8 +317,8 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 				$infocards_url = add_query_arg( array_merge( $view_args, [ 'sort' => $infocards_key ] ), $infocards_base_url );
 
 				printf(
-					'<th%1$s><a class="icbSort%2$s" href="%3$s">%4$s<span class="icbSortMark" aria-hidden="true">%5$s</span></a></th>',
-					$infocards_is_number ? ' class="icbNum"' : '',
+					'<th%1$s><a class="infocardsSort%2$s" href="%3$s">%4$s<span class="infocardsSortMark" aria-hidden="true">%5$s</span></a></th>',
+					$infocards_is_number ? ' class="infocardsNum"' : '',
 					$sort === $infocards_key ? ' isActive' : '',
 					esc_url( $infocards_url ),
 					esc_html( $infocards_label ),
@@ -326,8 +326,8 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 				);
 			};
 	?>
-			<div class="icbTableWrap">
-				<table class="widefat striped icbTable">
+			<div class="infocardsTableWrap">
+				<table class="widefat striped infocardsTable">
 					<thead>
 						<tr>
 							<?php $infocards_column( 'title', __( 'Card', 'info-cards' ) ); ?>
@@ -341,7 +341,7 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 								?>
 							</th>
 							<?php $infocards_column( 'clicks', __( 'In range', 'info-cards' ), true ); ?>
-							<th class="icbNum"><?php esc_html_e( 'Trend', 'info-cards' ); ?></th>
+							<th class="infocardsNum"><?php esc_html_e( 'Trend', 'info-cards' ); ?></th>
 							<?php $infocards_column( 'total', __( 'All time', 'info-cards' ), true ); ?>
 							<?php $infocards_column( 'last', __( 'Last clicked', 'info-cards' ) ); ?>
 						</tr>
@@ -349,10 +349,10 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 					<tbody>
 						<?php foreach ( $window as $infocards_row ) : ?>
 							<tr>
-								<td class="icbCellCard">
-									<strong class="icbCardTitle"><?php echo esc_html( $infocards_row['title'] ); ?></strong>
+								<td class="infocardsCellCard">
+									<strong class="infocardsCardTitle"><?php echo esc_html( $infocards_row['title'] ); ?></strong>
 									<?php if ( $infocards_row['source'] ) : ?>
-										<div class="icbRowSource">
+										<div class="infocardsRowSource">
 											<a href="<?php echo esc_url( $infocards_row['source'] ); ?>" target="_blank" rel="noopener noreferrer">
 												<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
 												<?php echo esc_html( '' !== (string) wp_parse_url( $infocards_row['source'], PHP_URL_PATH ) ? wp_parse_url( $infocards_row['source'], PHP_URL_PATH ) : $infocards_row['source'] ); ?>
@@ -360,13 +360,13 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 										</div>
 									<?php endif; ?>
 								</td>
-								<td class="icbSparkCell">
+								<td class="infocardsSparkCell">
 									<?php echo wp_kses( self::sparkline( $infocards_row['series'] ), self::SPARKLINE_HTML ); ?>
 								</td>
-								<td class="icbNum icbValHighlight"><?php echo esc_html( number_format_i18n( $infocards_row['range'] ) ); ?></td>
-								<td class="icbNum"><?php echo wp_kses_post( self::trend_badge( $this->delta( $infocards_row['range'], $infocards_row['prev'] ) ) ); ?></td>
-								<td class="icbNum"><?php echo esc_html( number_format_i18n( $infocards_row['total'] ) ); ?></td>
-								<td class="icbMuted"><?php echo $infocards_row['last'] ? esc_html( $infocards_row['last'] ) : '&mdash;'; ?></td>
+								<td class="infocardsNum infocardsValHighlight"><?php echo esc_html( number_format_i18n( $infocards_row['range'] ) ); ?></td>
+								<td class="infocardsNum"><?php echo wp_kses_post( self::trend_badge( $this->delta( $infocards_row['range'], $infocards_row['prev'] ) ) ); ?></td>
+								<td class="infocardsNum"><?php echo esc_html( number_format_i18n( $infocards_row['total'] ) ); ?></td>
+								<td class="infocardsMuted"><?php echo $infocards_row['last'] ? esc_html( $infocards_row['last'] ) : '&mdash;'; ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
@@ -374,14 +374,14 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 			</div>
 
 			<?php if ( $pages > 1 ) : ?>
-				<div class="icbPager">
+				<div class="infocardsPager">
 					<?php for ( $infocards_page_number = 1; $infocards_page_number <= $pages; $infocards_page_number++ ) : ?>
 						<?php
 						// The sort and the search have to survive paging, or
 						// page two quietly answers a different question.
 						$infocards_page_url = add_query_arg( array_merge( $view_args, [ 'paged' => $infocards_page_number ] ), $infocards_base_url );
 						?>
-						<a class="icbPage<?php echo $infocards_page_number === $paged ? ' isActive' : ''; ?>" href="<?php echo esc_url( $infocards_page_url ); ?>">
+						<a class="infocardsPage<?php echo $infocards_page_number === $paged ? ' isActive' : ''; ?>" href="<?php echo esc_url( $infocards_page_url ); ?>">
 							<?php echo esc_html( $infocards_page_number ); ?>
 						</a>
 					<?php endfor; ?>
@@ -390,31 +390,31 @@ $infocards_retention = (int) get_option( self::OPTION_RETENTION, 0 );
 		<?php endif; ?>
 	</div>
 
-	<div class="icbPanel icbPanelSplit">
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="icbRetention">
+	<div class="infocardsPanel infocardsPanelSplit">
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="infocardsRetention">
 			<?php wp_nonce_field( 'infocards_save_retention' ); ?>
 			<input type="hidden" name="action" value="infocards_save_retention">
 
-			<label for="icbRetention">
+			<label for="infocardsRetention">
 				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
 				<?php esc_html_e( 'Keep history for', 'info-cards' ); ?>
 			</label>
 
-			<select name="retention" id="icbRetention">
+			<select name="retention" id="infocardsRetention">
 				<option value="0" <?php selected( $infocards_retention, 0 ); ?>><?php esc_html_e( 'As long as possible (90 days)', 'info-cards' ); ?></option>
 				<option value="7" <?php selected( $infocards_retention, 7 ); ?>><?php esc_html_e( '7 days', 'info-cards' ); ?></option>
 				<option value="30" <?php selected( $infocards_retention, 30 ); ?>><?php esc_html_e( '30 days', 'info-cards' ); ?></option>
 				<option value="60" <?php selected( $infocards_retention, 60 ); ?>><?php esc_html_e( '60 days', 'info-cards' ); ?></option>
 			</select>
 
-			<button type="submit" class="button icbBtn icbBtnSecondary"><?php esc_html_e( 'Save', 'info-cards' ); ?></button>
+			<button type="submit" class="button infocardsBtn infocardsBtnSecondary"><?php esc_html_e( 'Save', 'info-cards' ); ?></button>
 		</form>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"
 			data-infocards-confirm="<?php esc_attr_e( 'Delete all recorded clicks? This cannot be undone.', 'info-cards' ); ?>">
 			<?php wp_nonce_field( 'infocards_clear_analytics' ); ?>
 			<input type="hidden" name="action" value="infocards_clear_analytics">
-			<button type="submit" class="button button-link-delete icbBtnClearAnalytics">
+			<button type="submit" class="button button-link-delete infocardsBtnClearAnalytics">
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
 				<?php esc_html_e( 'Clear analytics', 'info-cards' ); ?>
 			</button>

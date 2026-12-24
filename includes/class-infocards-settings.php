@@ -19,11 +19,18 @@ class InfoCards_Settings {
 	const NONCE = 'infocards_google_fonts';
 
 	/**
+	 * Admin action and nonce of the question about Google Fonts.
+	 */
+	const ANSWER = 'infocards_google_fonts_answer';
+
+	/**
 	 * Hooks.
 	 */
 	public function __construct() {
 		add_action( 'init', [ $this, 'maybe_add_google_fonts_option' ], 5 );
 		add_action( 'wp_ajax_infocards_save_google_fonts', [ $this, 'save_google_fonts' ] );
+		add_action( 'admin_notices', [ $this, 'google_fonts_notice' ] );
+		add_action( 'admin_post_' . self::ANSWER, [ $this, 'save_answer' ] );
 	}
 
 	/**
@@ -33,8 +40,7 @@ class InfoCards_Settings {
 	 */
 	public static function get_options() {
 		$defaults = [
-			// Whether a Google font chosen in a block's Typography loads from Google. Off on a new site;
-			// see maybe_add_google_fonts_option() for sites updated from an earlier version.
+			// Whether a Google font chosen in a block's Typography loads from Google.
 			'google_fonts' => false,
 		];
 
@@ -54,8 +60,7 @@ class InfoCards_Settings {
 	}
 
 	/**
-	 * Whether Google Fonts may load (fonts.googleapis.com). Off unless an administrator turned it on,
-	 * or the site used the plugin before this setting existed.
+	 * Whether Google Fonts may load (fonts.googleapis.com). Off unless an administrator turned it on.
 	 *
 	 * @return bool
 	 */
@@ -64,56 +69,53 @@ class InfoCards_Settings {
 	}
 
 	/**
-	 * Gives the "Load Google Fonts" setting its first value.
+	 * Gives the "Load Google Fonts" setting its first value: off, on a new site and on an updated one.
 	 *
-	 * A new site starts with Google Fonts off. A site that used the plugin before version 3.0.7 starts with
-	 * it on: fonts chosen in a card always loaded there, so everything keeps looking and working the same.
-	 * Nothing is requested from Google until a card has a Google font chosen in its Typography.
+	 * Versions before 3.0.7 always loaded the chosen fonts, and the first 3.0.7 and 3.0.8 builds turned the
+	 * setting on for updated sites. Nothing may be requested from Google before an administrator agrees
+	 * (WordPress.org guideline 7), so only a value an administrator chose stays. A site whose cards use a
+	 * Google font gets one question on the plugin's own screens (google_fonts_notice()).
 	 *
 	 * Versions before 3.0.7 schedule their cleanup event without arguments, this version with one
-	 * (InfoCards_Analytics::schedule()). Finding the old event means such a version ran here, also when a
-	 * site went back to it for a while. An administrator's own choice is never changed.
+	 * (InfoCards_Analytics::schedule()): the old event is removed.
 	 *
 	 * @return void
 	 */
 	public function maybe_add_google_fonts_option() {
-		$stored  = get_option( self::OPTION, [] );
-		$stored  = is_array( $stored ) ? $stored : [];
-		$old_ran = false !== wp_next_scheduled( InfoCards_Analytics::CRON_HOOK );
+		if ( false !== wp_next_scheduled( InfoCards_Analytics::CRON_HOOK ) ) {
+			wp_clear_scheduled_hook( InfoCards_Analytics::CRON_HOOK );
+		}
 
-		if ( ! $old_ran && array_key_exists( 'google_fonts', $stored ) ) {
+		$stored = get_option( self::OPTION, [] );
+		$stored = is_array( $stored ) ? $stored : [];
+
+		if ( ! empty( $stored['google_fonts_chosen'] ) || ( isset( $stored['google_fonts'] ) && ! $stored['google_fonts'] ) ) {
 			return;
 		}
 
-		if ( empty( $stored['google_fonts_chosen'] ) ) {
-			self::update_options( [ 'google_fonts' => $old_ran || $this->used_before() ] );
-		}
-
-		if ( $old_ran ) {
-			wp_clear_scheduled_hook( InfoCards_Analytics::CRON_HOOK );
-		}
+		self::update_options(
+			[
+				'google_fonts'     => false,
+				'google_fonts_ask' => $this->uses_google_font(),
+			]
+		);
 	}
 
 	/**
-	 * Whether an earlier version was used on this site: it left an option, or Info Cards content exists
-	 * (any status: a post in the trash can be restored).
+	 * Whether an Info Cards block of this site has a font family chosen in its Typography (any post status:
+	 * a post in the trash can be restored).
 	 *
 	 * @return bool
 	 */
-	private function used_before() {
+	private function uses_google_font() {
 		global $wpdb;
 
-		$options = [ 'infocards_analytics_data', 'infocards_daily_clicks', 'infocards_analytics_retention', 'icbBlocks', 'icbDeleteDataOnUninstall', 'info-cards-redirect', 'info-cards-opt_in' ];
+		$block = '<!-- wp:icb/cards';
+		$font  = '"fontFamily":"';
 
-		foreach ( $options as $option ) {
-			if ( null !== get_option( $option, null ) ) {
-				return true;
-			}
-		}
+		$widgets = (string) wp_json_encode( get_option( 'widget_block', [] ), JSON_UNESCAPED_SLASHES );
 
-		$marker = '<!-- wp:icb/cards';
-
-		if ( false !== strpos( (string) wp_json_encode( get_option( 'widget_block', [] ), JSON_UNESCAPED_SLASHES ), $marker ) ) {
+		if ( false !== strpos( $widgets, $block ) && false !== strpos( stripslashes( $widgets ), $font ) ) {
 			return true;
 		}
 
@@ -121,10 +123,67 @@ class InfoCards_Settings {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (bool) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1",
-				'%' . $wpdb->esc_like( $marker ) . '%'
+				"SELECT ID FROM {$wpdb->posts} WHERE post_type <> 'revision' AND post_content LIKE %s LIMIT 1",
+				'%' . $wpdb->esc_like( $block ) . '%' . $wpdb->esc_like( $font ) . '%'
 			)
 		);
+	}
+
+	/**
+	 * Asks once, on this plugin's own screens, whether the Google fonts chosen in the cards may load.
+	 *
+	 * @return void
+	 */
+	public function google_fonts_notice() {
+		$options = self::get_options();
+		$screen  = get_current_screen();
+
+		if ( empty( $options['google_fonts_ask'] ) || ! empty( $options['google_fonts_chosen'] ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		if ( ! $screen || ( InfoCards_Plugin::POST_TYPE !== $screen->post_type && false === strpos( $screen->id, 'info-cards' ) ) ) {
+			return;
+		}
+		?>
+		<div class="notice notice-info">
+			<p>
+				<strong><?php esc_html_e( 'Some of your cards use a Google font. Load Google Fonts?', 'info-cards' ); ?></strong><br>
+				<?php esc_html_e( 'The font then loads from fonts.googleapis.com and fonts.gstatic.com, and each visitor\'s browser sends its IP address to Google. Until you turn it on, these cards show a standard font. You can change this later under Help And Demo > Settings.', 'info-cards' ); ?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="<?php echo esc_attr( self::ANSWER ); ?>">
+				<?php wp_nonce_field( self::ANSWER ); ?>
+				<p>
+					<button type="submit" class="button button-primary" name="google_fonts" value="1"><?php esc_html_e( 'Turn on Google Fonts', 'info-cards' ); ?></button>
+					<button type="submit" class="button" name="google_fonts" value="0"><?php esc_html_e( 'Keep them off', 'info-cards' ); ?></button>
+				</p>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Saves the answer to google_fonts_notice().
+	 *
+	 * @return void
+	 */
+	public function save_answer() {
+		check_admin_referer( self::ANSWER );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to perform this action.', 'info-cards' ), '', [ 'response' => 403 ] );
+		}
+
+		self::update_options(
+			[
+				'google_fonts'        => isset( $_POST['google_fonts'] ) && '1' === $_POST['google_fonts'],
+				'google_fonts_chosen' => true,
+			]
+		);
+
+		wp_safe_redirect( wp_get_referer() ? wp_get_referer() : admin_url() );
+		exit;
 	}
 
 	/**

@@ -1119,7 +1119,7 @@ class InfoCards_Analytics {
 
 		$line = implode( ' ', $points );
 
-		return '<svg class="icbSpark" viewBox="0 0 ' . $width . ' ' . $height . '" width="' . $width . '" height="' . $height . '"'
+		return '<svg class="infocardsSpark" viewBox="0 0 ' . $width . ' ' . $height . '" width="' . $width . '" height="' . $height . '"'
 			. ' fill="none" aria-hidden="true" focusable="false">'
 			. '<polyline points="' . esc_attr( $line ) . '" stroke="currentColor" stroke-width="1.5"'
 			. ' stroke-linecap="round" stroke-linejoin="round" />'
@@ -1307,13 +1307,13 @@ class InfoCards_Analytics {
 	 */
 	public static function trend_badge( $change ) {
 		if ( null === $change ) {
-			return '<span class="icbTrend isFlat">' . esc_html__( 'no change', 'info-cards' ) . '</span>';
+			return '<span class="infocardsTrend isFlat">' . esc_html__( 'no change', 'info-cards' ) . '</span>';
 		}
 
 		$rounded = (int) round( $change );
 		$class   = ( $rounded > 0 ) ? 'isUp' : ( ( $rounded < 0 ) ? 'isDown' : 'isFlat' );
 		$arrow   = ( $rounded > 0 ) ? '▲' : ( ( $rounded < 0 ) ? '▼' : '–' );
 
-		return '<span class="icbTrend ' . esc_attr( $class ) . '">' . $arrow . ' ' . esc_html( abs( $rounded ) ) . '%</span>';
+		return '<span class="infocardsTrend ' . esc_attr( $class ) . '">' . $arrow . ' ' . esc_html( abs( $rounded ) ) . '%</span>';
 	}
 }

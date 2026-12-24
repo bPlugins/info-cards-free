@@ -9,8 +9,8 @@
  *  - an existing attribute was removed, its type changed, or its default changed
  * Adding NEW attributes is allowed.
  *
- * The baseline is release 3.0.6, except the pictures of productsInfo and grabCardInfo: remote addresses
- * there, empty since 3.0.7. Only Pro themes read them (WordPress.org guideline 8).
+ * The baseline is release 3.0.6, except productsInfo and grabCardInfo: sample products there, empty
+ * since 3.0.8. Only Pro themes read them, and Info Cards Pro has its own defaults.
  *
  * Checks both src/blocks/info-cards/block.json and build/blocks/info-cards/block.json.
  */

@@ -109,7 +109,6 @@ class InfoCards_Plugin {
 		$can_manage   = current_user_can( 'manage_options' );
 
 		// "Load Google Fonts" setting, read by src/utils/googleFonts.js before any block CSS is printed.
-		// On the front end render.php prints it on the block.
 		wp_add_inline_script(
 			$editor_handle,
 			'window.infoCardsGoogleFonts = ' . wp_json_encode(
@@ -121,6 +120,18 @@ class InfoCards_Plugin {
 			'window.infoCardsEditor = ' . wp_json_encode(
 				[
 					'pricingUrl' => $can_manage ? $this->dashboard_url( 'pricing' ) : 'https://bplugins.com/products/info-cards/pricing/',
+				]
+			) . ';',
+			'before'
+		);
+
+		// Front end (view.js): the same setting, and the protocols a link may have (a site can add some).
+		wp_add_inline_script(
+			generate_block_asset_handle( self::BLOCK, 'viewScript' ),
+			'window.infoCardsView = ' . wp_json_encode(
+				[
+					'googleFonts' => $google_fonts,
+					'protocols'   => array_values( wp_allowed_protocols() ),
 				]
 			) . ';',
 			'before'
@@ -188,7 +199,6 @@ class InfoCards_Plugin {
 				'publicly_queryable'  => false,
 				'show_in_menu'        => self::DASHBOARD_SLUG,
 				'exclude_from_search' => true,
-				'menu_position'       => 14,
 				'has_archive'         => false,
 				'hierarchical'        => false,
 				'capability_type'     => 'page',

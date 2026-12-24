@@ -133,7 +133,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 = Does the plugin load Google Fonts? =
 
-Only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings). It is off on a new site. On a site that used the plugin before version 3.0.7 it is turned on during the update, so your cards look and work the same. Nothing is loaded from Google unless a card has a Google font chosen in its Typography.
+Only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings). It is off until an administrator turns it on, also after an update from an older version. If your cards use a Google font, the plugin's own screens ask you once whether to load it; until then these cards show a standard font. Nothing is loaded from Google unless a card has a Google font chosen in its Typography.
 
 
 == Screenshots ==
@@ -164,7 +164,7 @@ Only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings). It 
 The plugin connects to the following services only in the cases described here.
 
 = Google Fonts =
-Used only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings; off on a new site, and turned on automatically when updating a site that used the plugin before version 3.0.7). Then, on the pages that show a card with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
+Used only when "Load Google Fonts" is on (Info Cards > Help And Demo > Settings; off until an administrator turns it on). Then, on the pages that show a card with a Google font chosen in its Typography and in the block editor, the visitor's browser requests that font from fonts.googleapis.com and fonts.gstatic.com, which sends the visitor's IP address, browser details and the font name to Google.
 Terms: https://developers.google.com/terms - Privacy: https://policies.google.com/privacy
 
 = Freemius checkout =
@@ -180,7 +180,7 @@ Click analytics are stored only in your own site's database: the card title, the
 
 == Source Code & Build ==
 
-The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag v3.0.8), together with the shared bPlugins component library bpl-tools (tag v3.1.2).
+The JavaScript and CSS in the `build` folder are compiled from human-readable source code that is not included in the plugin zip. It is in the public repository below (tag v3.0.8). The repository starts with version 3.0.2; the files of earlier releases are in their tag at https://plugins.svn.wordpress.org/info-cards/tags/. It is built with the shared bPlugins component library bpl-tools (tag v3.1.2).
 
 * Plugin source: https://github.com/bPlugins/info-cards-free/tree/v3.0.8
 * bpl-tools source: https://github.com/bPlugins/bpl-tools/tree/v3.1.2
@@ -199,7 +199,7 @@ Bundled third-party code, fonts and images:
 * Immer, MIT: https://github.com/immerjs/immer
 * React Router, MIT: https://github.com/remix-run/react-router
 * Lato and Roboto fonts (admin pages only), SIL Open Font License 1.1: https://fonts.google.com/specimen/Lato, https://fonts.google.com/specimen/Roboto (licence texts in `assets/fonts/`)
-* Block example photo, Pexels License: https://www.pexels.com/photo/97533/
+* The picture of the block example was drawn for this plugin (same licence as the plugin).
 
 
 == Changelog ==
@@ -211,10 +211,13 @@ Bundled third-party code, fonts and images:
 * Security: The click counter ignores malformed requests instead of failing, counts repeated clicks from one address less often and does not count clicks in previews and drafts.
 * Security: The shortcode shows only the Info Cards block when it points to another page or post.
 * Fix: The block no longer crashes in the Widgets editor.
+* Security: Links and block markup typed by hand are checked more strictly.
+* Change: Google Fonts load only after an administrator turns them on (Info Cards > Help And Demo > Settings), also on updated sites. If your cards use a Google font, the plugin asks you once.
+* Update: The column styles reach only Info Cards, and the alignment button that had no effect is gone.
 * Update: Less unused data in the page HTML.
 
 = 3.0.7 - 22 Dec, 2026 =
-* New: "Load Google Fonts" setting. Updated sites keep their Google Fonts.
+* New: "Load Google Fonts" setting.
 * New: The Analytics page shows your real click summary: clicks, cards clicked, busiest day and daily average.
 * Update: The dashboard, the editor and the Analytics page load nothing from other servers, except a Google font chosen in a card while "Load Google Fonts" is on.
 * Update: Removed the Freemius SDK, the promotional banner and page, an unused external script and the "delete data on uninstall" switch, which had no effect. Your data is kept when the plugin is deleted.
@@ -291,4 +294,4 @@ Bundled third-party code, fonts and images:
 == Upgrade Notice ==
 
 = 3.0.8 =
-Security fixes and updated libraries. Your cards, shortcodes, analytics and settings stay as they are.
+Security fixes. If your cards use a Google font, turn on Google Fonts under Info Cards > Help And Demo > Settings after the update. Everything else stays as it is.

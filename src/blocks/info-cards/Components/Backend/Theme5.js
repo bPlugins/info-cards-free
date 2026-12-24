@@ -21,12 +21,12 @@ const Theme5 = ({ attributes, card, index, updateCard }) => {
     </>
   );
   return (
-    <div className="theme5-cards">
+    <div className="infocards-theme5Cards theme5-cards">
       {" "}
-      <div className={`theme5 card-${index} ${theme}`} key={index}>
-        <div className="imgBox">{"first" === imgPos && imgEl}</div>
-        <div className="content">
-          <div className="details">
+      <div className={`infocards-card theme5 card-${index} ${theme}`} key={index}>
+        <div className="infocards-imgBox imgBox">{"first" === imgPos && imgEl}</div>
+        <div className="infocards-content content">
+          <div className="infocards-details details">
             <RichText
               tagName="h2"
               value={title}
@@ -46,7 +46,7 @@ const Theme5 = ({ attributes, card, index, updateCard }) => {
             />
 
             {isBtn && (
-              <div className="actionBtn">
+              <div className="infocards-actionBtn actionBtn">
                 <RichText
                   tagName="button"
                   href={sanitizeUrl(btnUrl)}

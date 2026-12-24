@@ -5,7 +5,7 @@ const Cards = ({ attributes,  updateCard }) => {
     const { cards, theme, layout, columns } = attributes;
 
     return <>
-        <div className={`icbCards columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile} ${layout}`}>
+        <div className={`infocards-cards icbCards columns-${columns.desktop} columns-tablet-${columns.tablet} columns-mobile-${columns.mobile} infocards-${layout} ${layout}`}>
             {cards.map((card, index) => {
                 switch (theme) {
                     case 'default':

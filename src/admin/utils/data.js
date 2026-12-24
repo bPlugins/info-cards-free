@@ -172,7 +172,8 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         "<strong>Update:</strong> Updated libraries and less unused CSS.",
-        "<strong>Security:</strong> Safer card text when an author or contributor saves a post, a safer shortcode and click counter.",
+        "<strong>Security:</strong> Safer links and card text, a safer shortcode and click counter.",
+        "<strong>Update:</strong> Google Fonts load only after you turn them on (Settings).",
         "<strong>Fix:</strong> The block no longer crashes in the Widgets editor.",
       ],
     },
@@ -180,7 +181,7 @@ export const welcomeInfo = (adminUrl = "") => ({
       version: "3.0.7",
       type: "update",
       list: [
-        "<strong>New:</strong> \"Load Google Fonts\" setting (Settings). Updated sites keep their Google Fonts.",
+        "<strong>New:</strong> \"Load Google Fonts\" setting (Settings).",
         "<strong>New:</strong> The Analytics page shows your real click summary.",
         "<strong>Update:</strong> The dashboard and the editor no longer load anything from other servers.",
         "<strong>Security:</strong> Safer card text, styles, shortcode and click tracking.",

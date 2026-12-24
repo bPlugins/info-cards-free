@@ -215,53 +215,7 @@
 		},
 		"productsInfo": {
 			"type": "array",
-			"default": [
-				{
-					"title": "Alienware Gaming Laptop",
-					"description": "Alienware Laptop is one of the best Gaming Laptops. Every gamer loves it.",
-					"variant": [
-						"i3",
-						"i5",
-						"i6",
-						"i9"
-					],
-					"image": "",
-					"button": {
-						"text": "Buy Now",
-						"link": ""
-					}
-				},
-				{
-					"title": "Alienware Gaming Laptop",
-					"description": "Alienware Laptop is one of the best Gaming Laptops. Every gamer loves it.",
-					"variant": [
-						"i3",
-						"i5",
-						"i6",
-						"i9"
-					],
-					"image": "",
-					"button": {
-						"text": "Buy Now",
-						"link": ""
-					}
-				},
-				{
-					"title": "Alienware Gaming Laptop",
-					"description": "Alienware Laptop is one of the best Gaming Laptops. Every gamer loves it.",
-					"variant": [
-						"i3",
-						"i5",
-						"i6",
-						"i9"
-					],
-					"image": "",
-					"button": {
-						"text": "Buy Now",
-						"link": ""
-					}
-				}
-			]
+			"default": []
 		},
 		"styles": {
 			"type": "object",
@@ -271,15 +225,7 @@
 		},
 		"grabCardInfo": {
 			"type": "object",
-			"default": {
-				"image": "",
-				"title": "Grab A Device",
-				"description": "Your journey into spatial starts now. Get Meta Horizon OS for yourself or power up your entire team.",
-				"button": {
-					"text": "Purchase a Meta Quest",
-					"link": "#"
-				}
-			}
+			"default": {}
 		},
 		"alignment": {
 			"type": "string",

@@ -54,6 +54,15 @@ module.exports = {
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'tools/add-text-domain-loader.js')],
 			},
+			// Parts of bpl-tools this plugin does not show (crown, padlock, billing cycles...). See
+			// tools/patch-bpl-tools-loader.js.
+			{
+				test: /\.js$/,
+				include: path.resolve(__dirname, '../bpl-tools'),
+				exclude: /node_modules/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'tools/patch-bpl-tools-loader.js')],
+			},
 			// bpl-tools ColorsControl swatches: saved colours pass sanitizeCSSValue() before they reach
 			// ColorIndicator's style="background: …". See tools/safe-color-indicator-loader.js.
 			{

@@ -5,27 +5,28 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-// Columns
+// Columns: only in our own grid. :where() keeps the specificity of a single class, so CSS of a theme or a
+// user for .columns-N wins or loses as before. More than 6 columns: Components/Common/Style.js.
 
 @media only screen and (min-width: 1025px) {
-  @for $i from 1 through 12 {
-    .columns-#{$i} {
+  @for $i from 1 through 6 {
+    :where(.icbCards).columns-#{$i} {
       grid-template-columns: repeat(#{$i}, 1fr);
     }
   }
 }
 
 @media only screen and (max-width: 1024px) {
-  @for $i from 1 through 12 {
-    .columns-tablet-#{$i} {
+  @for $i from 1 through 6 {
+    :where(.icbCards).columns-tablet-#{$i} {
       grid-template-columns: repeat(#{$i}, 1fr);
     }
   }
 }
 
 @media only screen and (max-width: 640px) {
-  @for $i from 1 through 12 {
-    .columns-mobile-#{$i} {
+  @for $i from 1 through 6 {
+    :where(.icbCards).columns-mobile-#{$i} {
       grid-template-columns: repeat(#{$i}, 1fr);
     }
   }

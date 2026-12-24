@@ -5,7 +5,7 @@
  * Matching the dashboard color scheme, typography, elevations, and components.
  */
 
-.icbWrap {
+.infocardsWrap {
 	max-width: 100%;
 	margin: 24px auto 40px !important;
 	padding: 0 15px;
@@ -14,25 +14,25 @@
 	box-sizing: border-box;
 }
 
-.icbWrap *,
-.icbWrap *::before,
-.icbWrap *::after,
-.icbWrap input,
-.icbWrap select,
-.icbWrap button,
-.icbWrap .button,
-.icbWrap .icbBtn,
-.icbWrap .icbBtnPrimary,
-.icbWrap .icbBtnSecondary,
-.icbWrap .icbBtnClearAnalytics,
-.icbWrap .icbPanel {
+.infocardsWrap *,
+.infocardsWrap *::before,
+.infocardsWrap *::after,
+.infocardsWrap input,
+.infocardsWrap select,
+.infocardsWrap button,
+.infocardsWrap .button,
+.infocardsWrap .infocardsBtn,
+.infocardsWrap .infocardsBtnPrimary,
+.infocardsWrap .infocardsBtnSecondary,
+.infocardsWrap .infocardsBtnClearAnalytics,
+.infocardsWrap .infocardsPanel {
 	box-sizing: border-box;
 	border-radius: 0 !important;
 	-webkit-border-radius: 0 !important;
 	-moz-border-radius: 0 !important;
 }
 
-.icbHeader {
+.infocardsHeader {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
@@ -41,7 +41,7 @@
 	margin-bottom: 24px;
 }
 
-.icbWrap h1 {
+.infocardsWrap h1 {
 	margin: 0 0 6px;
 	padding: 0;
 	font-size: 26px;
@@ -51,7 +51,7 @@
 	line-height: 1.2;
 }
 
-.icbSubtitle {
+.infocardsSubtitle {
 	margin: 0;
 	max-width: 70ch;
 	color: #646970;
@@ -62,19 +62,19 @@
 	gap: 6px;
 }
 
-.icbSubtitle svg {
+.infocardsSubtitle svg {
 	color: #146ef5;
 	flex-shrink: 0;
 }
 
 /* ----------------------------------------------------------- range picker */
 
-.icbHeader + .icbFilterBar {
+.infocardsHeader + .infocardsFilterBar {
 	margin-top: -8px;
 }
 
-.icbFilterBar {
-	--icbAccent: #146ef5;
+.infocardsFilterBar {
+	--infocardsAccent: #146ef5;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -82,7 +82,7 @@
 	margin-bottom: 24px;
 }
 
-.icbSeg {
+.infocardsSeg {
 	display: inline-flex;
 	align-items: stretch;
 	flex-wrap: wrap;
@@ -91,15 +91,15 @@
 	border-radius: 0 !important;
 }
 
-.icbSeg > .icbSegItem {
+.infocardsSeg > .infocardsSegItem {
 	border-left: 1px solid #dcdfe4;
 }
 
-.icbSeg > :first-child {
+.infocardsSeg > :first-child {
 	border-left: 0;
 }
 
-.icbSegItem {
+.infocardsSegItem {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -113,31 +113,31 @@
 	transition: color 0.15s ease, background 0.15s ease;
 }
 
-.icbSegItem:hover,
-.icbSegItem:focus {
+.infocardsSegItem:hover,
+.infocardsSegItem:focus {
 	color: #070127;
 	background: #f6f7f9;
 	box-shadow: none;
 	outline: none;
 }
 
-.icbSegItem:focus-visible {
-	outline: 2px solid var(--icbAccent);
+.infocardsSegItem:focus-visible {
+	outline: 2px solid var(--infocardsAccent);
 	outline-offset: -2px;
 }
 
-.icbSegItem.isActive,
-.icbSegItem.isActive:hover {
-	color: var(--icbAccent);
+.infocardsSegItem.isActive,
+.infocardsSegItem.isActive:hover {
+	color: var(--infocardsAccent);
 	background: #e8f1fe;
-	box-shadow: inset 0 0 0 1px var(--icbAccent);
+	box-shadow: inset 0 0 0 1px var(--infocardsAccent);
 	font-weight: 600;
 }
 
 /* ---------------------------------------------------------------- notices */
 
-.icbNotice,
-.icbWrap .notice {
+.infocardsNotice,
+.infocardsWrap .notice {
 	background: #f0fdf4;
 	border: 1px solid #bbf7d0;
 	border-left: 4px solid #22c55e;
@@ -150,22 +150,22 @@
 	font-weight: 500;
 }
 
-.icbNotice p,
-.icbWrap .notice p {
+.infocardsNotice p,
+.infocardsWrap .notice p {
 	margin: 0;
 	padding: 0;
 }
 
 /* ---------------------------------------------------------------- figures */
 
-.icbCards {
+.infocardsCards {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 	gap: 20px;
 	margin-bottom: 24px;
 }
 
-.icbCard {
+.infocardsCard {
 	background: #ffffff;
 	border: 1px solid rgba(27, 46, 75, 0.1);
 	border-radius: 0 !important;
@@ -179,7 +179,7 @@
 	overflow: hidden;
 }
 
-.icbCard::before {
+.infocardsCard::before {
 	content: '';
 	position: absolute;
 	top: 0;
@@ -191,24 +191,24 @@
 	transition: opacity 0.2s ease;
 }
 
-.icbCard:hover {
+.infocardsCard:hover {
 	transform: translateY(-3px);
 	box-shadow: 0 10px 24px rgba(7, 1, 39, 0.08);
 	border-color: rgba(20, 110, 245, 0.3);
 }
 
-.icbCard:hover::before {
+.infocardsCard:hover::before {
 	opacity: 1;
 }
 
-.icbCardHeader {
+.infocardsCardHeader {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px;
 }
 
-.icbCardLabel {
+.infocardsCardLabel {
 	font-size: 12px;
 	font-weight: 700;
 	text-transform: uppercase;
@@ -216,7 +216,7 @@
 	color: #646970;
 }
 
-.icbCardIcon {
+.infocardsCardIcon {
 	width: 36px;
 	height: 36px;
 	border-radius: 0 !important;
@@ -228,7 +228,7 @@
 	flex-shrink: 0;
 }
 
-.icbCardValue {
+.infocardsCardValue {
 	font-size: 32px;
 	font-weight: 800;
 	color: #070127;
@@ -236,11 +236,11 @@
 	letter-spacing: -0.5px;
 }
 
-.icbCardFooter {
+.infocardsCardFooter {
 	margin-top: 2px;
 }
 
-.icbCardNote {
+.infocardsCardNote {
 	color: #8c8f94;
 	font-size: 12px;
 	font-weight: 400;
@@ -249,7 +249,7 @@
 
 /* ------------------------------------------------------------------ trend */
 
-.icbTrend {
+.infocardsTrend {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -260,17 +260,17 @@
 	white-space: nowrap;
 }
 
-.icbTrend.isUp {
+.infocardsTrend.isUp {
 	background: rgba(34, 197, 94, 0.12);
 	color: #15803d;
 }
 
-.icbTrend.isDown {
+.infocardsTrend.isDown {
 	background: rgba(239, 68, 68, 0.12);
 	color: #b91c1c;
 }
 
-.icbTrend.isFlat {
+.infocardsTrend.isFlat {
 	background: rgba(100, 116, 139, 0.12);
 	color: #646970;
 	font-weight: 500;
@@ -278,7 +278,7 @@
 
 /* ----------------------------------------------------------------- panels */
 
-.icbPanel {
+.infocardsPanel {
 	background: #ffffff;
 	border: 1px solid rgba(27, 46, 75, 0.1);
 	border-radius: 0 !important;
@@ -287,8 +287,8 @@
 	margin-bottom: 24px;
 }
 
-.icbPanelTitleRow,
-.icbPanelHead {
+.infocardsPanelTitleRow,
+.infocardsPanelHead {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -297,8 +297,8 @@
 	margin-bottom: 20px;
 }
 
-.icbPanel h2,
-.icbPanelHead h2 {
+.infocardsPanel h2,
+.infocardsPanelHead h2 {
 	margin: 0;
 	padding: 0;
 	font-size: 18px;
@@ -307,13 +307,7 @@
 	letter-spacing: -0.3px;
 }
 
-.icbPanelNote {
-	margin: -10px 0 18px;
-	color: #646970;
-	font-size: 13.5px;
-}
-
-.icbPanelSplit {
+.infocardsPanelSplit {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -321,7 +315,7 @@
 	gap: 20px;
 }
 
-.icbEmpty {
+.infocardsEmpty {
 	padding: 48px 24px;
 	text-align: center;
 	background: #f8fafc;
@@ -335,11 +329,11 @@
 	gap: 12px;
 }
 
-.icbEmpty svg {
+.infocardsEmpty svg {
 	color: #94a3b8;
 }
 
-.icbEmpty p {
+.infocardsEmpty p {
 	margin: 0;
 	font-size: 14px;
 	max-width: 480px;
@@ -349,19 +343,19 @@
 
 /* ------------------------------------------------------------------ chart */
 
-.icbChartSub {
+.infocardsChartSub {
 	margin: 6px 0 0;
 	color: #646970;
 	font-size: 13px;
 }
 
-.icbChartSub strong {
+.infocardsChartSub strong {
 	color: #070127;
 	font-weight: 700;
 }
 
-.icbLineChart {
-	--icbLine: #146ef5;
+.infocardsLineChart {
+	--infocardsLine: #146ef5;
 	display: grid;
 	grid-template-columns: auto 1fr;
 	grid-template-rows: 200px auto;
@@ -369,12 +363,12 @@
 	padding: 10px 12px 0 0;
 }
 
-.icbLineYAxis {
+.infocardsLineYAxis {
 	position: relative;
 	min-width: 18px;
 }
 
-.icbLineYAxis span {
+.infocardsLineYAxis span {
 	position: absolute;
 	right: 0;
 	transform: translateY(50%);
@@ -384,11 +378,11 @@
 	white-space: nowrap;
 }
 
-.icbLinePlot {
+.infocardsLinePlot {
 	position: relative;
 }
 
-.icbLineSvg {
+.infocardsLineSvg {
 	position: absolute;
 	top: 0;
 	left: 0;
@@ -397,38 +391,38 @@
 	overflow: visible;
 }
 
-.icbLineGrid {
+.infocardsLineGrid {
 	stroke: #eceef2;
 	stroke-width: 1;
 }
 
-.icbLinePath {
+.infocardsLinePath {
 	fill: none;
-	stroke: var(--icbLine);
+	stroke: var(--infocardsLine);
 	stroke-width: 1.5;
 	stroke-linejoin: round;
 	stroke-linecap: round;
 }
 
-.icbLineEndDot,
-.icbLineDot {
+.infocardsLineEndDot,
+.infocardsLineDot {
 	position: absolute;
 	width: 7px;
 	height: 7px;
 	border-radius: 50% !important;
-	background: var(--icbLine);
+	background: var(--infocardsLine);
 	transform: translate(-50%, -50%);
 	pointer-events: none;
 }
 
-.icbLinePoint {
+.infocardsLinePoint {
 	position: absolute;
 	top: 0;
 	bottom: 0;
 	transform: translateX(-50%);
 }
 
-.icbLinePoint::before {
+.infocardsLinePoint::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -439,18 +433,18 @@
 	transition: opacity 0.15s ease;
 }
 
-.icbLinePoint .icbLineDot {
+.infocardsLinePoint .infocardsLineDot {
 	left: 50%;
 	width: 9px;
 	height: 9px;
 	border: 2px solid #ffffff;
-	box-shadow: 0 0 0 1px var(--icbLine);
+	box-shadow: 0 0 0 1px var(--infocardsLine);
 	box-sizing: content-box;
 	opacity: 0;
 	transition: opacity 0.15s ease;
 }
 
-.icbLineTip {
+.infocardsLineTip {
 	position: absolute;
 	left: 50%;
 	z-index: 2;
@@ -472,37 +466,37 @@
 	pointer-events: none;
 }
 
-.icbLineTipDate {
+.infocardsLineTipDate {
 	color: #b9d3fc;
 	font-size: 11px;
 }
 
-.icbLinePoint:hover::before,
-.icbLinePoint:hover .icbLineDot,
-.icbLinePoint:hover .icbLineTip,
-.icbLinePoint:focus::before,
-.icbLinePoint:focus .icbLineDot,
-.icbLinePoint:focus .icbLineTip {
+.infocardsLinePoint:hover::before,
+.infocardsLinePoint:hover .infocardsLineDot,
+.infocardsLinePoint:hover .infocardsLineTip,
+.infocardsLinePoint:focus::before,
+.infocardsLinePoint:focus .infocardsLineDot,
+.infocardsLinePoint:focus .infocardsLineTip {
 	opacity: 1;
 	visibility: visible;
 }
 
-.icbLinePoint:focus {
+.infocardsLinePoint:focus {
 	outline: none;
 }
 
 /* A single day has no line to draw, so its points are always shown. */
-.icbLineChart.isSingle .icbLineDot {
+.infocardsLineChart.isSingle .infocardsLineDot {
 	opacity: 1;
 }
 
-.icbLineXAxis {
+.infocardsLineXAxis {
 	position: relative;
 	grid-column: 2;
 	height: 30px;
 }
 
-.icbLineXAxis span {
+.infocardsLineXAxis span {
 	position: absolute;
 	top: 12px;
 	transform: translateX(-50%);
@@ -512,40 +506,40 @@
 }
 
 @media (max-width: 600px) {
-	.icbLineXAxis span.isAlt {
+	.infocardsLineXAxis span.isAlt {
 		display: none;
 	}
 }
 
 /* ------------------------------------------------------------------ table */
 
-.icbPanelTools {
+.infocardsPanelTools {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 	flex-wrap: wrap;
 }
 
-.icbSearch {
+.infocardsSearch {
 	display: flex;
 	align-items: center;
 	gap: 8px;
 }
 
-.icbSearchInputWrap {
+.infocardsSearchInputWrap {
 	position: relative;
 	display: flex;
 	align-items: center;
 }
 
-.icbSearchIcon {
+.infocardsSearchIcon {
 	position: absolute;
 	left: 12px;
 	color: #94a3b8;
 	pointer-events: none;
 }
 
-.icbSearch input[type='search'] {
+.infocardsSearch input[type='search'] {
 	padding: 8px 14px 8px 36px;
 	border: 1px solid #cbd5e1;
 	border-radius: 0 !important;
@@ -557,7 +551,7 @@
 	width: 220px;
 }
 
-.icbSearch input[type='search']:focus {
+.infocardsSearch input[type='search']:focus {
 	border-color: #146ef5;
 	background: #ffffff;
 	box-shadow: 0 0 0 3px rgba(20, 110, 245, 0.15);
@@ -566,7 +560,7 @@
 
 /* ---------------------------------------------------------------- buttons */
 
-.icbBtn {
+.infocardsBtn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -584,32 +578,32 @@
 	line-height: 1 !important;
 }
 
-.icbBtnPrimary {
+.infocardsBtnPrimary {
 	background: #146ef5 !important;
 	color: #ffffff !important;
 	border-color: #146ef5 !important;
 }
 
-.icbBtnPrimary:hover {
+.infocardsBtnPrimary:hover {
 	background: #0f59c7 !important;
 	border-color: #0f59c7 !important;
 	box-shadow: 0 4px 12px rgba(20, 110, 245, 0.25);
 	color: #ffffff !important;
 }
 
-.icbBtnSecondary {
+.infocardsBtnSecondary {
 	background: #ffffff !important;
 	color: #1b2e4b !important;
 	border-color: #cbd5e1 !important;
 }
 
-.icbBtnSecondary:hover {
+.infocardsBtnSecondary:hover {
 	background: #f8fafc !important;
 	border-color: #94a3b8 !important;
 	color: #070127 !important;
 }
 
-.icbBtnClear {
+.infocardsBtnClear {
 	color: #646970 !important;
 	font-weight: 500 !important;
 	font-size: 13px !important;
@@ -617,20 +611,20 @@
 	margin-left: 4px;
 }
 
-.icbBtnClear:hover {
+.infocardsBtnClear:hover {
 	color: #ef4444 !important;
 }
 
 /* ----------------------------------------------------------- table markup */
 
-.icbTableWrap {
+.infocardsTableWrap {
 	border: 1px solid rgba(27, 46, 75, 0.1);
 	border-radius: 0 !important;
 	overflow: hidden;
 	margin-top: 4px;
 }
 
-.icbTable {
+.infocardsTable {
 	width: 100%;
 	border-collapse: collapse;
 	margin: 0;
@@ -638,7 +632,7 @@
 	border: none !important;
 }
 
-.icbTable thead th {
+.infocardsTable thead th {
 	background: #f8fafc;
 	color: #475569;
 	font-size: 11.5px;
@@ -650,7 +644,7 @@
 	text-align: left;
 }
 
-.icbTable tbody td {
+.infocardsTable tbody td {
 	padding: 14px 16px;
 	border-bottom: 1px solid #f1f5f9;
 	vertical-align: middle;
@@ -658,21 +652,21 @@
 	color: #1b2e4b;
 }
 
-.icbTable tbody tr:last-child td {
+.infocardsTable tbody tr:last-child td {
 	border-bottom: none;
 }
 
-.icbTable tbody tr:hover {
+.infocardsTable tbody tr:hover {
 	background: #f8fafc;
 }
 
-.icbTable .icbNum {
+.infocardsTable .infocardsNum {
 	width: 120px;
 	text-align: right;
 	font-variant-numeric: tabular-nums;
 }
 
-.icbSort {
+.infocardsSort {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -682,32 +676,32 @@
 	transition: color 0.15s ease;
 }
 
-.icbSort:hover {
+.infocardsSort:hover {
 	color: #146ef5;
 }
 
-.icbSort.isActive {
+.infocardsSort.isActive {
 	color: #146ef5;
 }
 
-.icbSortMark {
+.infocardsSortMark {
 	font-size: 11px;
 	line-height: 1;
 }
 
-.icbCardTitle {
+.infocardsCardTitle {
 	font-size: 14px;
 	font-weight: 600;
 	color: #070127;
 	display: block;
 }
 
-.icbRowSource {
+.infocardsRowSource {
 	margin-top: 3px;
 	font-size: 12px;
 }
 
-.icbRowSource a {
+.infocardsRowSource a {
 	color: #646970;
 	text-decoration: none;
 	display: inline-flex;
@@ -716,35 +710,24 @@
 	transition: color 0.15s ease;
 }
 
-.icbRowSource a:hover {
+.infocardsRowSource a:hover {
 	color: #146ef5;
 	text-decoration: underline;
 }
 
-.icbMuted {
+.infocardsMuted {
 	color: #646970;
 	font-size: 13px;
 }
 
-.icbValHighlight {
+.infocardsValHighlight {
 	font-weight: 700;
 	color: #070127;
 }
 
-.icbPill {
-	display: inline-block;
-	padding: 3px 10px;
-	border-radius: 0 !important;
-	background: #f1f5f9;
-	color: #1b2e4b;
-	font-size: 11.5px;
-	font-weight: 500;
-	white-space: nowrap;
-}
-
 /* ----------------------------------------------------------------- pager */
 
-.icbPager {
+.infocardsPager {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
@@ -752,7 +735,7 @@
 	margin-top: 20px;
 }
 
-.icbPage {
+.infocardsPage {
 	min-width: 36px;
 	height: 36px;
 	padding: 0 10px;
@@ -769,13 +752,13 @@
 	transition: all 0.15s ease;
 }
 
-.icbPage:hover {
+.infocardsPage:hover {
 	border-color: #146ef5;
 	color: #146ef5;
 	background: rgba(20, 110, 245, 0.05);
 }
 
-.icbPage.isActive {
+.infocardsPage.isActive {
 	background: #146ef5;
 	border-color: #146ef5;
 	color: #ffffff;
@@ -784,13 +767,13 @@
 
 /* -------------------------------------------------------------- retention */
 
-.icbRetention {
+.infocardsRetention {
 	display: flex;
 	align-items: center;
 	gap: 12px;
 }
 
-.icbRetention label {
+.infocardsRetention label {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -799,11 +782,11 @@
 	color: #1b2e4b;
 }
 
-.icbRetention label svg {
+.infocardsRetention label svg {
 	color: #646970;
 }
 
-#icbRetention {
+#infocardsRetention {
 	padding: 8px 14px;
 	border: 1px solid #cbd5e1;
 	border-radius: 0 !important;
@@ -815,13 +798,13 @@
 	transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-#icbRetention:focus {
+#infocardsRetention:focus {
 	border-color: #146ef5;
 	background: #ffffff;
 	box-shadow: 0 0 0 3px rgba(20, 110, 245, 0.15);
 }
 
-.icbBtnClearAnalytics {
+.infocardsBtnClearAnalytics {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -840,7 +823,7 @@
 	line-height: 1 !important;
 }
 
-.icbBtnClearAnalytics:hover {
+.infocardsBtnClearAnalytics:hover {
 	background: #ef4444 !important;
 	color: #ffffff !important;
 	border-color: #ef4444 !important;
@@ -849,17 +832,17 @@
 
 /* --------------------------------------------------------------- sparkline */
 
-.icbSparkCell {
+.infocardsSparkCell {
 	width: 120px;
 	color: #146ef5;
 }
 
-.icbSpark {
+.infocardsSpark {
 	display: block;
 	overflow: visible;
 	filter: drop-shadow(0 2px 4px rgba(20, 110, 245, 0.18));
 }
 
-.icbSpark polyline {
+.infocardsSpark polyline {
 	stroke-width: 2px;
 }

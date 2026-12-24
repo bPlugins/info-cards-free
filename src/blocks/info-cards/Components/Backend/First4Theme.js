@@ -13,10 +13,10 @@ const First4Theme = ({ attributes, card, index, updateCard }) => {
         {img ? <img src={img} alt={title} /> : <MediaPlaceholder label={__(' Card Image:', 'info-cards')} value={{ url: img }} onChange={val => updateCard(index, 'img', val?.url)} />}
     </>
 
-    return <div className={`card card-${index} ${theme} first4Theme`} key={index} >
+    return <div className={`infocards-card card card-${index} ${theme} first4Theme`} key={index} >
         {'first' === imgPos && imgEl}
 
-        <div className="content">
+        <div className="infocards-content content">
             <RichText
                 tagName="h2"
                 value={title}
@@ -35,7 +35,7 @@ const First4Theme = ({ attributes, card, index, updateCard }) => {
                 allowedFormats={["core/bold", "core/italic"]}
             />
 
-            {isBtn && <div className="btnWrapper">
+            {isBtn && <div className="infocards-btnWrapper btnWrapper">
                 <RichText
                     tagName="a"
                     href={sanitizeUrl(btnUrl)}

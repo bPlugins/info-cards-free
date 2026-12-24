@@ -7,11 +7,10 @@
  *
  * - `.mt5`, `.mt10`… : only in this plugin's inspector tabs and popovers.
  * - `.components-button.has-icon .dashicon` margin: there and in the block itself (card image upload).
+ * - max-width of `.editor-styles-wrapper` and `[data-align=full]`: only in a post that has this block, whose
+ *   editor canvas looks as before. Other posts get WordPress' own width.
  *
  * Every limit is inside :where(), so the specificity, and with it the result in the block, is unchanged.
- *
- * Not limited on purpose: the max-width rules of `.editor-styles-wrapper` and `[data-align=full]`. They also
- * apply to posts without this block, whose editor canvas could look different after an update.
  *
  * It also drops @keyframes that no rule of the same file uses any more (index.css and admin-dashboard.css).
  */
@@ -31,6 +30,16 @@ const GLOBAL_RULES = [
 		name: 'button dashicon',
 		test: /^\.components-button\.has-icon \.dashicon$/,
 		limit: (selector) => `:where(${PANELS},${BLOCK}) ${selector}`,
+	},
+	{
+		name: 'canvas width',
+		test: /^\.edit-post-visual-editor \.editor-styles-wrapper$/,
+		limit: (selector) => `${selector}:where(:has(${BLOCK}))`,
+	},
+	{
+		name: 'full width blocks',
+		test: /^\.(block-editor-block-list__block|wp-block)\[data-align=["']?full["']?\]$/,
+		limit: (selector) => `:where(.editor-styles-wrapper:has(${BLOCK})) ${selector}`,
 	},
 ];
 

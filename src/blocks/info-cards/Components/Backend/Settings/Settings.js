@@ -1,9 +1,7 @@
   import {
     InspectorControls,
     BlockControls,
-    AlignmentToolbar,
   } from "@wordpress/block-editor";
-  import { __ } from "@wordpress/i18n";
 
 
   import { TabPanel } from "@wordpress/components";
@@ -22,7 +20,6 @@ import { BBlocksAds } from "../../../../../../../bpl-tools/Components";
       theme,
       columns,
 
-      alignment
     } = attributes;
     
     // const [isProModalOpen, setIsProModalOpen] = useState(false);
@@ -71,28 +68,6 @@ import { BBlocksAds } from "../../../../../../../bpl-tools/Components";
           </TabPanel>
         </InspectorControls>
         <BlockControls>
-          <AlignmentToolbar
-            value={alignment}
-            onChange={(val) => setAttributes({ alignment: val })}
-            describedBy={__("Block Name Alignment", "info-cards")}
-            alignmentControls={[
-              {
-                title: __("Block Name in left", "info-cards"),
-                align: "left",
-                icon: "align-left",
-              },
-              {
-                title: __("Block Name in center", "info-cards"),
-                align: "center",
-                icon: "align-center",
-              },
-              {
-                title: __("Block Name in right", "info-cards"),
-                align: "right",
-                icon: "align-right",
-              },
-            ]}
-          />
 
 
         
