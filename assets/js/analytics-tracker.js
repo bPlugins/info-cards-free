@@ -1,8 +1,9 @@
 /**
  * Reports clicks on Info Cards cards. Which card it was comes from the block itself: render.php prints
- * each card's title and signature in data-clicks (InfoCards_Analytics::click_data()). Only a page that a
- * page cache kept from before version 3.0.7 has no data-clicks: there the title is read from the card and
- * the server looks it up in the post.
+ * each card's title and signature in data-clicks (InfoCards_Analytics::click_data()), except where clicks do
+ * not count (previews, drafts). A page that a page cache kept from before version 3.0.7 has neither
+ * data-clicks nor data-google-fonts: there the title is read from the card and the server looks it up in
+ * the post.
  */
 (function () {
 	'use strict';
@@ -56,6 +57,9 @@
 			if (card && card.btn && target.closest('.btnWrapper a, .actionBtn button')) {
 				card = card.btn;
 			}
+		} else if (block.hasAttribute('data-google-fonts')) {
+			// Clicks do not count here.
+			return;
 		} else {
 			const heading = list.children[index].querySelector('h2');
 

@@ -51,6 +51,13 @@ class InfoCards_Plugin {
 	const AJAX_BLOCKS = 'infocards_blocks';
 
 	/**
+	 * How many [icb] shortcodes are rendering a post that is not published yet, see is_rendering_draft().
+	 *
+	 * @var int
+	 */
+	private static $drafts = 0;
+
+	/**
 	 * Hooks.
 	 */
 	public function __construct() {
@@ -207,7 +214,8 @@ class InfoCards_Plugin {
 	/**
 	 * [icb id="N"]: renders the Info Cards block saved in post N.
 	 *
-	 * N is normally a "ShortCodes" post; a post of another viewable post type also works, as before.
+	 * N is normally a "ShortCodes" post; a post of another viewable post type also works, as before, but
+	 * only its Info Cards are shown.
 	 * Drafts, private and scheduled posts render only for users who may read them.
 	 *
 	 * @param array|string $atts Shortcode attributes.
@@ -239,52 +247,101 @@ class InfoCards_Plugin {
 			return '';
 		}
 
-		// Another post, page or pattern only when it has Info Cards in it.
-		if ( self::POST_TYPE !== $post->post_type && ! self::has_cards( $post->post_content ) ) {
+		$block = self::block_to_show( $post );
+
+		if ( ! $block ) {
 			return '';
 		}
 
-		// The first block, whatever wraps the cards (Group, Columns, synced pattern): the output old
-		// shortcodes always had. Only blank lines before it are skipped.
-		foreach ( parse_blocks( $post->post_content ) as $block ) {
-			if ( ! empty( $block['blockName'] ) || '' !== trim( $block['innerHTML'] ) ) {
-				return render_block( $block );
-			}
+		if ( in_array( $post->post_status, [ 'publish', 'private' ], true ) ) {
+			return render_block( $block );
 		}
 
-		return '';
+		++self::$drafts;
+
+		try {
+			return render_block( $block );
+		} finally {
+			--self::$drafts;
+		}
 	}
 
 	/**
-	 * Whether block markup contains Info Cards, directly or through a synced pattern.
+	 * Whether [icb] is rendering a draft, a pending or a scheduled post for somebody who may read it. Clicks
+	 * on such cards are not counted.
 	 *
-	 * @param string $content Block markup.
-	 * @param int[]  $seen    Patterns already looked into.
 	 * @return bool
 	 */
-	private static function has_cards( $content, &$seen = [] ) {
-		if ( has_block( self::BLOCK, $content ) ) {
-			return true;
-		}
+	public static function is_rendering_draft() {
+		return self::$drafts > 0;
+	}
 
-		if ( ! preg_match_all( '/<!-- wp:block \{[^>]*"ref":(\d+)/', $content, $matches ) ) {
-			return false;
-		}
+	/**
+	 * The block [icb] shows of a post: the first one, whatever wraps the cards (Group, Columns, synced
+	 * pattern), which is the output old shortcodes always had. Only blank lines before it are skipped.
+	 *
+	 * The first block of another post, page or pattern counts only when it has Info Cards in it; otherwise
+	 * the first Info Cards block of the post is shown, and never anything else.
+	 *
+	 * @param WP_Post $post The post.
+	 * @return array|null Parsed block.
+	 */
+	private static function block_to_show( $post ) {
+		$first = true;
+		$seen  = [];
 
-		foreach ( array_unique( array_map( 'intval', $matches[1] ) ) as $ref ) {
-			if ( in_array( $ref, $seen, true ) ) {
+		foreach ( parse_blocks( $post->post_content ) as $block ) {
+			if ( empty( $block['blockName'] ) && '' === trim( $block['innerHTML'] ) ) {
 				continue;
 			}
 
-			$seen[]  = $ref;
-			$pattern = get_post( $ref );
+			if ( self::POST_TYPE === $post->post_type ) {
+				return $block;
+			}
 
-			if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && self::has_cards( $pattern->post_content, $seen ) ) {
-				return true;
+			$cards = self::find_cards( [ $block ], $seen );
+
+			if ( $cards ) {
+				return $first ? $block : $cards;
+			}
+
+			$first = false;
+		}
+
+		return null;
+	}
+
+	/**
+	 * The first Info Cards block, looked for in inner blocks and synced patterns too. A pattern counts only
+	 * when WordPress itself would show it: published and without a password.
+	 *
+	 * @param array[] $blocks Parsed blocks.
+	 * @param int[]   $seen   Patterns already looked into.
+	 * @return array|null Parsed block.
+	 */
+	private static function find_cards( array $blocks, array &$seen ) {
+		foreach ( $blocks as $block ) {
+			if ( self::BLOCK === $block['blockName'] ) {
+				return $block;
+			}
+
+			$inner = $block['innerBlocks'];
+
+			if ( 'core/block' === $block['blockName'] ) {
+				$ref     = (int) ( $block['attrs']['ref'] ?? 0 );
+				$pattern = $ref > 0 && ! in_array( $ref, $seen, true ) ? get_post( $ref ) : null;
+				$seen[]  = $ref;
+				$inner   = $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status && '' === $pattern->post_password ? parse_blocks( $pattern->post_content ) : [];
+			}
+
+			$cards = self::find_cards( $inner, $seen );
+
+			if ( $cards ) {
+				return $cards;
 			}
 		}
 
-		return false;
+		return null;
 	}
 
 	/**

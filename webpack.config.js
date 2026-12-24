@@ -3,6 +3,7 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const AssetPhpGuardPlugin = require('./tools/asset-php-guard-plugin');
 const UnusedCssGuardPlugin = require('./tools/unused-css-guard-plugin');
+const ScopeEditorCssPlugin = require('./tools/scope-editor-css-plugin');
 
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
@@ -70,6 +71,8 @@ module.exports = {
 		new AssetPhpGuardPlugin(),
 		// No script may use a class whose CSS strip-unused-css-loader.js removed.
 		new UnusedCssGuardPlugin(),
+		// Global bpl-tools rules of the editor stylesheet: only for this plugin's block and panels.
+		new ScopeEditorCssPlugin(),
 	],
 	optimization: {}
 };

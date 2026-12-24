@@ -172,7 +172,8 @@ export const welcomeInfo = (adminUrl = "") => ({
       type: "update",
       list: [
         "<strong>Update:</strong> Updated libraries and less unused CSS.",
-        "<strong>Security:</strong> Safer card text when an author or contributor saves a post, and a safer click counter.",
+        "<strong>Security:</strong> Safer card text when an author or contributor saves a post, a safer shortcode and click counter.",
+        "<strong>Fix:</strong> The block no longer crashes in the Widgets editor.",
       ],
     },
     {
@@ -232,7 +233,7 @@ export const welcomeInfo = (adminUrl = "") => ({
     {
       version: "3.0.0",
       type: "new",
-      list: ["<strong>New:</strong> Added 8+ new built-in blocks."],
+      list: ["<strong>New:</strong> Added 8+ new built-in blocks (Pro)."],
     },
     {
       version: "2.0.7",

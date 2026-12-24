@@ -26,7 +26,15 @@ $infocards_decode = static function ( $value ) use ( &$infocards_decode ) {
 	return is_string( $value ) ? InfoCards_Plugin::decode_entities( $value ) : $value;
 };
 
-$infocards_attributes = $infocards_decode( $attributes );
+// Not printed: what only the editor or Info Cards Pro uses. The empty productsInfo stays, because view.js of
+// version 3.0.6 (still in browser and page caches) stops without it.
+$infocards_unused = [ 'styles', 'grabCardInfo', 'alignment', 'options', 'clientId', 'align', 'className' ];
+
+$infocards_attributes = array_diff_key( $attributes, array_flip( $infocards_unused ) );
+
+$infocards_attributes['productsInfo'] = [];
+
+$infocards_attributes = $infocards_decode( $infocards_attributes );
 $infocards_cards      = isset( $infocards_attributes['cards'] ) && is_array( $infocards_attributes['cards'] ) ? $infocards_attributes['cards'] : [];
 
 // Only safe protocols in the links.

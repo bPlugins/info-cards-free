@@ -110,7 +110,7 @@ Block plugin add additonal gutenberg block into the Block editor.
 
 = Do you offer the plugin customization service? =
 
-Yes, If you need any service from us please email at support[https://bplugins.com]
+Yes, If you need any service from us contact us at [bplugins.com](https://bplugins.com).
 
 = Can I use my brand's color? =
 Yes, Its a fully customizable.
@@ -175,7 +175,7 @@ Terms: https://freemius.com/terms/ - Privacy: https://freemius.com/privacy/
 The Demos, Documentation, Support and Pricing links open pages on bblockswp.com and bplugins.com in a new tab when clicked. Nothing is loaded from these sites before a click.
 Terms: https://bplugins.com/terms-of-service/ - Privacy: https://bplugins.com/privacy-policy/
 
-Click analytics are stored only in your own site's database: the card title, the page and the number of clicks per day. No IP address is stored; a salted hash of it is kept for about a minute to ignore repeated clicks.
+Click analytics are stored only in your own site's database: the card title, the page and the number of clicks per day. No IP address is stored; a salted hash of it (for IPv6, of its network part) and of the browser's user agent is used for about a minute to ignore repeated clicks and to count at most 5 clicks per card and address in that time.
 
 
 == Source Code & Build ==
@@ -187,9 +187,9 @@ The JavaScript and CSS in the `build` folder are compiled from human-readable so
 
 To build:
 
-1. Place the two repositories side by side: `info-cards-free/` and `bpl-tools/` in the same parent folder.
-2. In `bpl-tools/`: `npm install --legacy-peer-deps`
-3. In `info-cards-free/`: `npm ci --legacy-peer-deps && npm run build`
+1. Place the two repositories side by side: `info-cards-free/` and `bpl-tools/` in the same parent folder. bpl-tools needs no install of its own.
+2. In `info-cards-free/`: `npm ci --legacy-peer-deps`
+3. In `info-cards-free/`: `npm run build`. The output is written to `build/`.
 
 The source is in `src/` (block: `src/blocks/info-cards/`, dashboard: `src/admin/`) and the build helpers are in `tools/`.
 
@@ -208,7 +208,10 @@ Bundled third-party code, fonts and images:
 * Update: Immer, React Router and the bPlugins component library are up to date.
 * Update: Clearer text about Info Cards Pro, and less unused CSS.
 * Security: Unsafe styles in card texts are removed when an author or contributor saves a post.
-* Security: The click counter ignores malformed requests instead of failing.
+* Security: The click counter ignores malformed requests instead of failing, counts repeated clicks from one address less often and does not count clicks in previews and drafts.
+* Security: The shortcode shows only the Info Cards block when it points to another page or post.
+* Fix: The block no longer crashes in the Widgets editor.
+* Update: Less unused data in the page HTML.
 
 = 3.0.7 - 22 Dec, 2026 =
 * New: "Load Google Fonts" setting. Updated sites keep their Google Fonts.
@@ -239,7 +242,7 @@ Bundled third-party code, fonts and images:
 * Added a modern and intuitive dashboard layout.
 * Fixed CDN loading issue on page load
 = 3.0.0- 18 May, 2026 =
-* Added 8+ new built-in blocks.
+* Added 8+ new built-in blocks (Pro).
 = 2.0.4- 29 Aug, 2025 =
 * Added a help page to this plugin.;
 = 2.0.2- 18 Aug, 2025 =
@@ -289,36 +292,3 @@ Bundled third-party code, fonts and images:
 
 = 3.0.8 =
 Security fixes and updated libraries. Your cards, shortcodes, analytics and settings stay as they are.
-
-= 3.0.7 =
-No remote requests without your action, Google Fonts only when enabled, security fixes. Your cards, shortcodes, analytics and settings are kept.
-
-= 1.0.11 - 1 July, 2025 =
-* Resolved the button hide issue and added five new themes;
-
-= 1.0.10 - 18 June, 2025 =
-* Resolved breakpoint issues for desktop, tablet, and mobile devices;
-
-= 1.0.9 - 15 June, 2025 =
-* The "Undefined array key 'HTTP_HOST' issue has been resolved;
-
-= 1.0.8 - 27 May, 2025 =
-* Card text decoration problem fixed.
-
-= 1.0.7 - 25 April, 2025 =
-* Compatible with WordPress 6.8;
-
-= 1.0.6 - 15 Feb, 2025 =
-* I have fixed the vulnerability related to Cross-Site Scripting (XSS).
-
-= 1.0.5 - 15 Nov 2024 =
-* Fixed background issue in default theme
-
-= 1.0.4 - 13 Nov 2024 =
-* New feature added.
-
-= 1.0.1 =
-* Add a New Theme
-
-= 1.0.0 =
-* Initial Release

@@ -50,14 +50,11 @@ const Edit = ({ attributes, setAttributes, clientId ,device,CPTType,currentPostI
   );
 }
 export default withSelect((select) => {
-  const { getDeviceType } = select('core/editor');
-     const currentPostId = select('core/editor').getCurrentPostId();
-  const CPTType = select('core/editor').getCurrentPostType?.();
+  // The Widgets editor and the Customizer have no "core/editor" store.
+  const editor = select('core/editor');
   return {
-    device: getDeviceType()?.toLowerCase(),
-    currentPostId, CPTType
+    device: editor?.getDeviceType?.()?.toLowerCase(),
+    currentPostId: editor?.getCurrentPostId?.(),
+    CPTType: editor?.getCurrentPostType?.()
   };
 })(Edit);
-
-
-

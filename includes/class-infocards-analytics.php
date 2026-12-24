@@ -36,6 +36,12 @@ class InfoCards_Analytics {
 	const DEDUPE_SECONDS = 60;
 
 	/**
+	 * Most clicks counted per card and address in DEDUPE_SECONDS. More than one, because the visitors of an
+	 * office, a mobile network or a site behind a proxy share an address.
+	 */
+	const MAX_PER_ADDRESS = 5;
+
+	/**
 	 * What wp_kses() lets through in sparkline(). Attribute names are lower case there; the browser reads
 	 * viewbox of an inline SVG as viewBox.
 	 */
@@ -184,9 +190,13 @@ class InfoCards_Analytics {
 	 * and shortcodes alike), and cached pages keep working.
 	 *
 	 * @param array $cards The block's "cards" attribute, with character references decoded.
-	 * @return array{page: string, cards: array}
+	 * @return array{page: string, cards: array}|null Null where clicks do not count, see is_public_view().
 	 */
 	public static function click_data( $cards ) {
+		if ( ! self::is_public_view() ) {
+			return null;
+		}
+
 		$page = self::current_url();
 		$list = [];
 
@@ -216,6 +226,48 @@ class InfoCards_Analytics {
 			'page'  => $page,
 			'cards' => $list,
 		];
+	}
+
+	/**
+	 * Whether the block is being shown on the site itself. Somebody who may write but not publish must not
+	 * get signatures for unpublished cards: not from the block editor (wp-admin and the REST block
+	 * renderer), a preview, an unpublished post or [icb] with a draft.
+	 *
+	 * Cards that visitors and members load through AJAX or REST ("load more") are shown on the site, so there
+	 * only users who may write, and cards of a post that does not count, are refused.
+	 *
+	 * @return bool
+	 */
+	private static function is_public_view() {
+		if ( InfoCards_Plugin::is_rendering_draft() || is_preview() ) {
+			return false;
+		}
+
+		if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) && self::may_count( (int) get_the_ID() );
+		}
+
+		return ! is_singular() || self::may_count( get_queried_object_id() );
+	}
+
+	/**
+	 * Whether clicks on the page of a post count: not while the post is a draft, pending, scheduled or in
+	 * the trash. Private posts count. Pages that are no post (home, archives, virtual pages of other
+	 * plugins) have no ID here and count too.
+	 *
+	 * @param int $post_id Post ID, 0 for none.
+	 * @return bool
+	 */
+	private static function may_count( $post_id ) {
+		$post = $post_id > 0 ? get_post( $post_id ) : null;
+
+		if ( ! $post ) {
+			return true;
+		}
+
+		$status = get_post_status_object( (string) get_post_status( $post ) );
+
+		return $status && ( $status->public || $status->private );
 	}
 
 	/**
@@ -351,7 +403,8 @@ class InfoCards_Analytics {
 	 *
 	 * There is no nonce: the request changes nothing on behalf of the visitor, and a nonce in a cached
 	 * page expires. The signature made by click_data() proves that this site rendered the card; without one
-	 * the card must exist in the published post it was clicked in.
+	 * the card must exist in the published post it was clicked in. A signature made for a post that is not
+	 * published (previews had one before) does not count.
 	 */
 	public function track() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- see above: checked by signature.
@@ -381,25 +434,41 @@ class InfoCards_Analytics {
 			wp_send_json_error( 'too many requests', 429 );
 		}
 
+		$post_id = url_to_postid( $source );
+
+		if ( $signed ? ! self::may_count( $post_id ) : ( ! $post_id || ! self::is_card_of_post( $title, $post_id ) ) ) {
+			wp_send_json_error( 'invalid card', 403 );
+		}
+
 		if ( ! $signed ) {
-			$post_id = url_to_postid( $source );
-
-			if ( ! $post_id || ! self::is_card_of_post( $title, $post_id ) ) {
-				wp_send_json_error( 'invalid card', 403 );
-			}
-
 			$source = esc_url_raw( (string) get_permalink( $post_id ) );
 		}
 
+		// Answered after the lock is released: wp_send_json_success() ends the request.
+		$result = $this->locked(
+			function () use ( $title, $source ) {
+				return $this->record( $title, $source );
+			}
+		);
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * Adds a click to the stored numbers.
+	 *
+	 * @param string $title  Name of the card.
+	 * @param string $source Page address.
+	 * @return array{recorded: bool, reason?: string}
+	 */
+	private function record( $title, $source ) {
 		$key = md5( $title );
 
 		if ( $this->seen_recently( $key ) ) {
-			wp_send_json_success(
-				[
-					'recorded' => false,
-					'reason'   => 'duplicate',
-				]
-			);
+			return [
+				'recorded' => false,
+				'reason'   => 'duplicate',
+			];
 		}
 
 		$data  = $this->read( self::OPTION_DATA );
@@ -408,7 +477,7 @@ class InfoCards_Analytics {
 		if ( ! isset( $data[ $key ] ) ) {
 
 			if ( count( $data ) >= self::MAX_ENTRIES ) {
-				wp_send_json_success( [ 'recorded' => false ] );
+				return [ 'recorded' => false ];
 			}
 
 			$data[ $key ] = [
@@ -440,7 +509,56 @@ class InfoCards_Analytics {
 
 		$this->remember_visit( $key );
 
-		wp_send_json_success( [ 'recorded' => true ] );
+		return [ 'recorded' => true ];
+	}
+
+	/**
+	 * Runs a change of the stored numbers while no other request changes them, so that clicks at the same
+	 * moment are not lost. Without the lock (a database that has none, or one second of waiting) the change
+	 * is made anyway.
+	 *
+	 * @param callable $change Reads and writes the options.
+	 * @return mixed What $change returns.
+	 */
+	private function locked( callable $change ) {
+		global $wpdb;
+
+		// Lock names are shared by the whole database server.
+		$name   = 'infocards_' . md5( $wpdb->prefix . '|' . wp_salt( 'nonce' ) );
+		$errors = $wpdb->suppress_errors();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- WordPress has no function for a lock.
+		$locked = '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 1 )', $name ) );
+		$wpdb->suppress_errors( $errors );
+
+		try {
+			$this->forget_cached_options();
+
+			return $change();
+		} finally {
+			if ( $locked ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see above.
+				$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK( %s )', $name ) );
+			}
+		}
+	}
+
+	/**
+	 * Drops what this request read of the two options before it had the lock.
+	 *
+	 * @return void
+	 */
+	private function forget_cached_options() {
+		foreach ( [ self::OPTION_DATA, self::OPTION_DAILY ] as $option ) {
+			wp_cache_delete( $option, 'options' );
+
+			foreach ( [ 'alloptions', 'notoptions' ] as $list ) {
+				$cached = wp_cache_get( $list, 'options' );
+
+				if ( is_array( $cached ) && isset( $cached[ $option ] ) ) {
+					wp_cache_delete( $list, 'options' );
+				}
+			}
+		}
 	}
 
 	/**
@@ -557,25 +675,68 @@ class InfoCards_Analytics {
 	}
 
 	/**
-	 * Salted hash that stands for a visitor for DEDUPE_SECONDS.
+	 * Salted hash that stands for the address of the visitor. The address is the one of the connection;
+	 * headers like X-Forwarded-For can be made up. Of an IPv6 address only the network part (/64) counts,
+	 * because one visitor has all addresses in it.
 	 *
 	 * @return string
 	 */
-	private function visitor_key() {
-		$ip    = ! empty( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$agent = ! empty( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+	private function address_key() {
+		$ip     = ! empty( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$packed = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? (string) inet_pton( $ip ) : '';
 
-		return substr( md5( $ip . '|' . $agent . '|' . wp_salt( 'nonce' ) ), 0, 20 );
+		// ::ffff:0:0/96 and 64:ff9b::/96 hold an IPv4 address in the last part: there the whole address counts.
+		if ( '' !== $packed && 0 !== strpos( $packed, str_repeat( "\0", 8 ) ) && 0 !== strpos( $packed, "\x00\x64\xff\x9b" ) ) {
+			$ip = bin2hex( substr( $packed, 0, 8 ) );
+		}
+
+		return substr( md5( $ip . '|' . wp_salt( 'nonce' ) ), 0, 20 );
 	}
 
 	/**
-	 * Whether this visitor clicked this card a moment ago.
+	 * Hash that stands for the browser of the visitor.
+	 *
+	 * @return string
+	 */
+	private function browser_key() {
+		$agent = ! empty( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+
+		return substr( md5( $agent . '|' . wp_salt( 'nonce' ) ), 0, 12 );
+	}
+
+	/**
+	 * Clicks counted for the visitor's address in the last DEDUPE_SECONDS: card => browser => time. One
+	 * transient per address, so changing the user agent adds no rows to the database. Every new click renews
+	 * the transient, so each entry is dropped by its own time.
+	 *
+	 * @return array<string, array<string, int>>
+	 */
+	private function recent_clicks() {
+		$stored = get_transient( 'infocards_seen_' . $this->address_key() );
+		$recent = [];
+		$now    = time();
+
+		foreach ( is_array( $stored ) ? $stored : [] as $card => $browsers ) {
+			foreach ( is_array( $browsers ) ? $browsers : [] as $browser => $time ) {
+				if ( is_int( $time ) && $time <= $now && $time > $now - self::DEDUPE_SECONDS ) {
+					$recent[ $card ][ $browser ] = $time;
+				}
+			}
+		}
+
+		return $recent;
+	}
+
+	/**
+	 * Whether this browser clicked this card a moment ago, or its address reached MAX_PER_ADDRESS.
 	 *
 	 * @param string $card_key Card key.
 	 * @return bool
 	 */
 	private function seen_recently( $card_key ) {
-		return (bool) get_transient( 'infocards_seen_' . $this->visitor_key() . '_' . substr( $card_key, 0, 8 ) );
+		$browsers = $this->recent_clicks()[ $card_key ] ?? [];
+
+		return isset( $browsers[ $this->browser_key() ] ) || count( $browsers ) >= self::MAX_PER_ADDRESS;
 	}
 
 	/**
@@ -585,11 +746,11 @@ class InfoCards_Analytics {
 	 * @return void
 	 */
 	private function remember_visit( $card_key ) {
-		set_transient(
-			'infocards_seen_' . $this->visitor_key() . '_' . substr( $card_key, 0, 8 ),
-			1,
-			self::DEDUPE_SECONDS
-		);
+		$recent = $this->recent_clicks();
+
+		$recent[ $card_key ][ $this->browser_key() ] = time();
+
+		set_transient( 'infocards_seen_' . $this->address_key(), $recent, self::DEDUPE_SECONDS );
 	}
 
 	/**
@@ -599,11 +760,10 @@ class InfoCards_Analytics {
 	 * @return bool
 	 */
 	private function is_rate_limited() {
-		$ip     = ! empty( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$name   = 'infocards_rate_' . substr( md5( $ip . '|' . wp_salt( 'nonce' ) ), 0, 20 );
+		$name   = 'infocards_rate_' . $this->address_key();
 		$window = (int) floor( time() / MINUTE_IN_SECONDS );
 		$state  = get_transient( $name );
-		$count  = is_array( $state ) && ( $state['window'] ?? 0 ) === $window ? (int) $state['count'] : 0;
+		$count  = is_array( $state ) && ( $state['window'] ?? 0 ) === $window ? (int) ( $state['count'] ?? 0 ) : 0;
 
 		if ( $count >= self::RATE_LIMIT ) {
 			return true;
@@ -976,8 +1136,12 @@ class InfoCards_Analytics {
 			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ) );
 		}
 
-		delete_option( self::OPTION_DATA );
-		delete_option( self::OPTION_DAILY );
+		$this->locked(
+			static function () {
+				delete_option( self::OPTION_DATA );
+				delete_option( self::OPTION_DAILY );
+			}
+		);
 
 		wp_safe_redirect( add_query_arg( 'cleared', '1', admin_url( 'admin.php?page=' . self::PAGE_SLUG ) ) );
 		exit;
@@ -1016,6 +1180,20 @@ class InfoCards_Analytics {
 			return;
 		}
 
+		$this->locked(
+			function () use ( $days ) {
+				$this->drop_days( $days );
+			}
+		);
+	}
+
+	/**
+	 * Drops the day buckets older than a number of days.
+	 *
+	 * @param int $days Days to keep.
+	 * @return void
+	 */
+	private function drop_days( $days ) {
 		$cutoff  = $this->day_string( $this->today_date()->modify( '-' . ( $days - 1 ) . ' days' ) );
 		$entries = $this->read( self::OPTION_DATA );
 
