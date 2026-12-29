@@ -31,6 +31,7 @@ module.exports = [
 	'components-radio-control*',
 	'components-notice*',
 	'components-form-token-field*',
+	'components-toggle-group-control*',
 	// Spacing utilities. In use: mt5, mt10, mt15, mt20 and mb5.
 	'flex[1-6]',
 	'gap\\d+',
