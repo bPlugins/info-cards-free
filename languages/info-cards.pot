@@ -460,11 +460,6 @@ msgid "Lifetime"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-#, js-format
-msgid "Save %d%%"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "Pricing"
 msgstr ""
 
