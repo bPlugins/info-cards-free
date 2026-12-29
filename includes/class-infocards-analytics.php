@@ -951,7 +951,7 @@ class InfoCards_Analytics {
 	 */
 	public function export_csv() {
 		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'infocards_export_analytics' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ) );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ), '', [ 'response' => 403 ] );
 		}
 
 		$period = $this->current_window( isset( $_POST['range'] ) ? sanitize_key( wp_unslash( $_POST['range'] ) ) : '' );
@@ -1133,7 +1133,7 @@ class InfoCards_Analytics {
 	 */
 	public function clear() {
 		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'infocards_clear_analytics' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ) );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ), '', [ 'response' => 403 ] );
 		}
 
 		$this->locked(
@@ -1154,7 +1154,7 @@ class InfoCards_Analytics {
 	 */
 	public function save_retention() {
 		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'infocards_save_retention' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ) );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'info-cards' ), '', [ 'response' => 403 ] );
 		}
 
 		$days = isset( $_POST['retention'] ) ? absint( $_POST['retention'] ) : 0;
