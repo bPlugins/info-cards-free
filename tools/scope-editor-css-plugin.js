@@ -12,6 +12,10 @@
  *
  * Every limit is inside :where(), so the specificity, and with it the result in the block, is unchanged.
  *
+ * The dashboard stylesheet (admin-dashboard.css) uses names that every bPlugins plugin has. They get this
+ * plugin's own: the keyframes and the --bpl-dashboard-* variables are renamed, together with every use, and
+ * .dashboardBlocks counts only inside this plugin's dashboard.
+ *
  * It also drops @keyframes that no rule of the same file uses any more (index.css and admin-dashboard.css).
  */
 const postcss = require('postcss');
@@ -42,6 +46,14 @@ const GLOBAL_RULES = [
 		limit: (selector) => `:where(.editor-styles-wrapper:has(${BLOCK})) ${selector}`,
 	},
 ];
+
+// Dashboard: keyframes of bpl-tools and their name in this plugin.
+const KEYFRAMES = {
+	bPlOverviewPulse: 'infocardsOverviewPulse',
+	bplSettingsToastIn: 'infocardsSettingsToastIn',
+	bPlToastSlideInUp: 'infocardsToastSlideInUp',
+};
+const DASHBOARD = '#bpInfoCardsBlock';
 
 const EDITOR_CSS = /(^|\/)blocks\/info-cards\/index\.css$/;
 const DASHBOARD_CSS = /(^|\/)admin-dashboard\.css$/;
@@ -89,6 +101,41 @@ const dropUnusedKeyframes = (root) => {
 	});
 };
 
+/** Gives the dashboard's shared names this plugin's own. Returns the names that were not found. */
+const ownDashboardNames = (root) => {
+	const missing = new Set([...Object.keys(KEYFRAMES), '--bpl-dashboard-*', '.dashboardBlocks']);
+	const keyframes = new RegExp(`(?<![\\w-])(?:${Object.keys(KEYFRAMES).join('|')})(?![\\w-])`, 'g');
+	const variable = /--bpl-dashboard-/g;
+	const ownVariable = (text) => text.replace(variable, () => {
+		missing.delete('--bpl-dashboard-*');
+		return '--infocards-dashboard-';
+	});
+
+	root.walkAtRules(/keyframes$/i, (atRule) => {
+		if (KEYFRAMES[atRule.params]) {
+			missing.delete(atRule.params);
+			atRule.params = KEYFRAMES[atRule.params];
+		}
+	});
+
+	root.walkDecls((decl) => {
+		decl.prop = ownVariable(decl.prop);
+		decl.value = ownVariable(decl.value);
+		if (/^(-webkit-)?animation(-name)?$/i.test(decl.prop)) {
+			decl.value = decl.value.replace(keyframes, (name) => KEYFRAMES[name]);
+		}
+	});
+
+	root.walkRules((rule) => {
+		if (!isKeyframes(rule.parent) && rule.selector.includes('.dashboardBlocks')) {
+			missing.delete('.dashboardBlocks');
+			rule.selectors = rule.selectors.map((selector) => selector.startsWith('.dashboardBlocks') ? `:where(${DASHBOARD}) ${selector}` : selector);
+		}
+	});
+
+	return [...missing];
+};
+
 class ScopeEditorCssPlugin {
 	apply(compiler) {
 		const { Compilation, WebpackError, sources } = compiler.webpack;
@@ -108,6 +155,12 @@ class ScopeEditorCssPlugin {
 							});
 						}
 						dropUnusedKeyframes(root);
+
+						if (DASHBOARD_CSS.test(file)) {
+							ownDashboardNames(root).forEach((name) => {
+								compilation.errors.push(new WebpackError(`${file}: the bpl-tools name "${name}" was not found. Check tools/scope-editor-css-plugin.js.`));
+							});
+						}
 
 						const next = root.toString();
 						if (next !== css) {
