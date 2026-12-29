@@ -25,8 +25,13 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // render.php always prints both; a wrapper without them has no cards to show.
-    if (!attributes || "object" !== typeof attributes || !Array.isArray(attributes.cards) || null == attributes.columns) {
+    if (!attributes || "object" !== typeof attributes) {
+      return;
+    }
+
+    // render.php always prints both. A wrapper without them stays empty, as it did when React stopped on it.
+    if (!Array.isArray(attributes.cards) || null == attributes.columns) {
+      cardsEl.textContent = "";
       return;
     }
 
