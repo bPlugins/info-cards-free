@@ -25,7 +25,8 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (!attributes || "object" !== typeof attributes) {
+    // render.php always prints both; a wrapper without them has no cards to show.
+    if (!attributes || "object" !== typeof attributes || !Array.isArray(attributes.cards) || !attributes.columns) {
       return;
     }
 
