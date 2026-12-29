@@ -38,7 +38,7 @@
 		const mainSl = `#${id}`;
 
 		//  first 1-5 (default ta dhore 6 ta )  theme ar jonno 
-		const cardsSl = `#${id} .icbCards`;
+		const cardsSl = `#${id} .infocards-cards`;
 
 
 		// Values printed as they are into the CSS: anything that could end the rule ({ } ; < >) or load
