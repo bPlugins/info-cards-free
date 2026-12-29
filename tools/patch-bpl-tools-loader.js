@@ -15,6 +15,8 @@ const PATCHES = {
 	<path d='M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3zM9 12l2 2 4-4' />
 </svg>;`],
 	],
+	// The same crown in the general icon file. Its icons have no ";" at the end, so icon() does not fit here.
+	'utils/icons.js': [[/(export const crownIcon = )<svg[\s\S]*?<\/svg>/, '$1null']],
 	// Every plan is a lifetime plan: no billing cycle switch and no "Save N%".
 	'Admin/Pricing/Base.js': [
 		[/\{cycles\.length > 1 && <div className='pricingCycleWrap'>/, "{false && <div className='pricingCycleWrap'>"],
