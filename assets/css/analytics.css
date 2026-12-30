@@ -136,8 +136,8 @@
 
 /* ---------------------------------------------------------------- notices */
 
-.infocardsNotice,
-.infocardsWrap .notice {
+/* Only our own notices. .infocardsWrap keeps them stronger than .wrap .notice of WordPress. */
+.infocardsWrap .infocardsNotice {
 	background: #f0fdf4;
 	border: 1px solid #bbf7d0;
 	border-left: 4px solid #22c55e;
@@ -150,8 +150,7 @@
 	font-weight: 500;
 }
 
-.infocardsNotice p,
-.infocardsWrap .notice p {
+.infocardsWrap .infocardsNotice p {
 	margin: 0;
 	padding: 0;
 }

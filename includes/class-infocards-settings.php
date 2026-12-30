@@ -146,7 +146,7 @@ class InfoCards_Settings {
 			return;
 		}
 		?>
-		<div class="notice notice-info">
+		<div class="notice notice-info infocardsNotice">
 			<p>
 				<strong><?php esc_html_e( 'Some of your cards use a Google font. Load Google Fonts?', 'info-cards' ); ?></strong><br>
 				<?php esc_html_e( 'The font then loads from fonts.googleapis.com and fonts.gstatic.com, and each visitor\'s browser sends its IP address to Google. Until you turn it on, these cards show a standard font. You can change this later under Help And Demo > Settings.', 'info-cards' ); ?>

@@ -7,7 +7,6 @@ import {
   __experimentalBoxControl as BoxControl,
   __experimentalUnitControl as UnitControl,
   SelectControl,
-  contentAlign,
   
 } from "@wordpress/components";
 
@@ -30,6 +29,7 @@ const Style = ({
     padding,
     cardPadding,
     cardShadow,
+    contentAlign,
     contentPadding,
     titleColor,
     titleTypo,
@@ -134,7 +134,7 @@ const Style = ({
                 values={contentPadding}
                 resetValues={{
                   top: "0px",
-                  right: "0x",
+                  right: "0px",
                   bottom: "0px",
                   left: "0px",
                 }}
