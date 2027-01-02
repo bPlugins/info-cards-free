@@ -3,8 +3,8 @@
  * out of the build by strip-unused-css-loader.js. Entries are regular expressions of a whole class name;
  * a trailing * stands for any ending.
  *
- * Never list variant-*, size-* or fcPlan*: those names are put together at runtime, so the build cannot
- * see them in the scripts.
+ * Names with variant-*, size-* or fcPlan* are put together at runtime, so the build cannot see them in the
+ * scripts. List one only after a check that no component of this plugin passes that value.
  */
 module.exports = [
 	// Components: sale text, "now editing" outline, rating help, media area, date picker.
@@ -25,6 +25,11 @@ module.exports = [
 	'mini',
 	'bPlToolbar',
 	'outline',
+	// Button: this plugin shows only the primary variant, without the white look.
+	'variant-(?:secondary|danger)',
+	'variant-primary\\.white',
+	// Dashboard, Demos page: the button group next to the search field.
+	'toolbar \\.actions',
 	// Core controls that no panel of this block shows.
 	'components-datetime*',
 	'components-checkbox-control*',

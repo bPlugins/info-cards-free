@@ -1,6 +1,25 @@
 import escapeHTML from '../../escapeHTML';
 import { sanitizeImg, sanitizeUrl } from '../../utils/sanitizeUrl';
 
+// The button of this theme is a <button>, which has no link of its own. It stays one, because its look and the CSS
+// of users depend on it, and opens its address here. Without an address, or with the "#" of a new card, the click
+// does what it always did: it opens the link of the card, if there is one.
+const openLink = (event, btnUrl) => {
+    const url = sanitizeUrl(btnUrl);
+
+    if (!url || '#' === url || 'about:blank' === url) {
+        return;
+    }
+
+    event.preventDefault();
+
+    if (event.ctrlKey || event.metaKey || event.shiftKey) {
+        window.open(url, '_blank', 'noopener');
+    } else {
+        window.location.assign(url);
+    }
+};
+
 const Theme5 = ({ attributes, card, index }) => {
     const { theme, isImg, imgPos, isTab } = attributes;
 
@@ -20,7 +39,7 @@ const Theme5 = ({ attributes, card, index }) => {
                     {(btnLabal && isBtn) && <div className="infocards-actionBtn actionBtn">
 
 
-                        <button href={sanitizeUrl(btnUrl)} dangerouslySetInnerHTML={{ __html: escapeHTML(btnLabal) }} />
+                        <button href={sanitizeUrl(btnUrl)} onClick={(event) => openLink(event, btnUrl)} dangerouslySetInnerHTML={{ __html: escapeHTML(btnLabal) }} />
                     </div>
                     }
                 </div>

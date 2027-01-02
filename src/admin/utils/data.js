@@ -1,3 +1,5 @@
+import { __ } from "@wordpress/i18n";
+
 import pluginIcon from '../../images/icon-128x128.png';
 import pluginThumbnail from '../../images/icon.svg';
 
@@ -5,14 +7,19 @@ import { animatedGradientCardsIcon, expandableAnimatedCardSliderIcon, expandingF
 
 const slug = "info-cards";
 
+// The steps of the Welcome page are printed as HTML. A translation is plain text there, except for these three tags.
+const richText = (text) => text
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/&lt;(\/?(?:strong|code|pre))&gt;/g, "<$1>");
+
 export const dashboardInfo = (info) => {
   const { version, action, nonce, adminUrl = '', googleFonts = false, googleFontsNonce = '' } = info;
 
   return {
-    name: `Info Cards`,
-    displayName: `Info Cards — Add Text and Media in Card Layouts.`,
+    name: __("Info Cards", "info-cards"),
+    displayName: __("Info Cards — Add Text and Media in Card Layouts.", "info-cards"),
     description:
-      "The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content . With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message.",
+      __("The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content . With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message.", "info-cards"),
     slug,
     version,
     displayOurPlugins: false,
@@ -38,7 +45,7 @@ export const dashboardInfo = (info) => {
     googleFonts,
     googleFontsNonce,
     startButton: {
-      label: "Start Now",
+      label: __("Start Now", "info-cards"),
       // Opens a new ShortCode, which starts with an Info Cards block.
       url: `${adminUrl}post-new.php?post_type=icb`,
     },
@@ -47,8 +54,8 @@ export const dashboardInfo = (info) => {
 
 export const welcomeInfo = (adminUrl = "") => ({
   // Hero card keyword chips
-  keywords: ["Info Cards", "Shortcode", "6 Themes"],
-  keywordsLabel: "Features",
+  keywords: [__("Info Cards", "info-cards"), __("Shortcode", "info-cards"), __("6 Themes", "info-cards")],
+  keywordsLabel: __("Features", "info-cards"),
 
   // Getting Started tabbed steps
   gettingStarted: {
@@ -59,52 +66,52 @@ export const welcomeInfo = (adminUrl = "") => ({
         steps: [
           {
             num: 1,
-            title: "Add the Block",
-            body: "Open the block editor. Click <strong>+</strong> or type <strong>/Info Cards</strong>.",
-            link: { url: `${adminUrl}post-new.php`, label: "Open Editor" },
+            title: __("Add the Block", "info-cards"),
+            body: richText(__("Open the block editor. Click <strong>+</strong> or type <strong>/Info Cards</strong>.", "info-cards")),
+            link: { url: `${adminUrl}post-new.php`, label: __("Open Editor", "info-cards") },
           },
           {
             num: 2,
-            title: "Pick a Layout",
-            body: "Choose a card layout or one of the <strong>6 ready-made themes</strong>.",
+            title: __("Pick a Layout", "info-cards"),
+            body: richText(__("Choose a card layout or one of the <strong>6 ready-made themes</strong>.", "info-cards")),
           },
           {
             num: 3,
-            title: "Add Your Content",
-            body: "Add a title, description, image, button and link to each card.",
+            title: __("Add Your Content", "info-cards"),
+            body: richText(__("Add a title, description, image, button and link to each card.", "info-cards")),
           },
           {
             num: 4,
-            title: "Style & Publish",
-            body: "Adjust colors, typography, spacing, and borders, then publish.",
+            title: __("Style & Publish", "info-cards"),
+            body: richText(__("Adjust colors, typography, spacing and corners, then publish.", "info-cards")),
           },
         ],
       },
       {
         key: "shortcode",
-        label: "Shortcode",
+        label: __("Shortcode", "info-cards"),
         steps: [
           {
             num: 1,
-            title: "Create an Info Card",
-            body: "Go to <strong>Info Cards</strong> in your admin menu and click <strong>Add New</strong>.",
-            link: { url: `${adminUrl}post-new.php?post_type=icb`, label: "Add New" },
+            title: __("Create an Info Card", "info-cards"),
+            body: richText(__("Go to <strong>Info Cards -> ShortCodes</strong> and click <strong>Add New</strong>.", "info-cards")),
+            link: { url: `${adminUrl}post-new.php?post_type=icb`, label: __("Add New", "info-cards") },
           },
           {
             num: 2,
-            title: "Build & Publish",
-            body: "Add your cards, configure the layout, and <strong>Publish</strong> the post.",
+            title: __("Build & Publish", "info-cards"),
+            body: richText(__("Add your cards, configure the layout, and <strong>Publish</strong> the post.", "info-cards")),
           },
           {
             num: 3,
-            title: "Copy the Shortcode",
-            body: "Go to <strong>Info Cards -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[icb id=\"123\"]</code>).",
-            link: { url: `${adminUrl}edit.php?post_type=icb`, label: "All ShortCodes" },
+            title: __("Copy the Shortcode", "info-cards"),
+            body: richText(__("Go to <strong>Info Cards -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[icb id=\"123\"]</code>).", "info-cards")),
+            link: { url: `${adminUrl}edit.php?post_type=icb`, label: __("All ShortCodes", "info-cards") },
           },
           {
             num: 4,
-            title: "Paste & Display",
-            body: "Paste the shortcode into any post, page, widget, or page builder layout.",
+            title: __("Paste & Display", "info-cards"),
+            body: richText(__("Paste the shortcode into any post, page, widget, or page builder layout.", "info-cards")),
           },
         ],
       },
@@ -114,24 +121,24 @@ export const welcomeInfo = (adminUrl = "") => ({
         steps: [
           {
             num: 1,
-            title: "Create an Info Card",
-            body: "Go to <strong>Info Cards -> Add New</strong> to build and publish a card, then copy its shortcode.",
-            link: { url: `${adminUrl}post-new.php?post_type=icb`, label: "Add New" },
+            title: __("Create an Info Card", "info-cards"),
+            body: richText(__("Go to <strong>Info Cards -> ShortCodes</strong> and click <strong>Add New</strong> to build and publish a card, then copy its shortcode.", "info-cards")),
+            link: { url: `${adminUrl}post-new.php?post_type=icb`, label: __("Add New", "info-cards") },
           },
           {
             num: 2,
-            title: "Edit with Elementor",
-            body: "Open any post or page in the <strong>Elementor</strong> editor.",
+            title: __("Edit with Elementor", "info-cards"),
+            body: richText(__("Open any post or page in the <strong>Elementor</strong> editor.", "info-cards")),
           },
           {
             num: 3,
-            title: "Add Shortcode Widget",
-            body: "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.",
+            title: __("Add Shortcode Widget", "info-cards"),
+            body: richText(__("Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout.", "info-cards")),
           },
           {
             num: 4,
-            title: "Paste Shortcode",
-            body: "Paste your shortcode (e.g., <code>[icb id=\"123\"]</code>) into the widget input field and save your changes.",
+            title: __("Paste Shortcode", "info-cards"),
+            body: richText(__("Paste your shortcode (e.g., <code>[icb id=\"123\"]</code>) into the widget input field and save your changes.", "info-cards")),
           },
         ],
       },
@@ -141,24 +148,24 @@ export const welcomeInfo = (adminUrl = "") => ({
         steps: [
           {
             num: 1,
-            title: "Get the ID",
-            body: "Go to <strong>Info Cards -> ShortCodes</strong> and note the <strong>ID</strong> of the card you want to embed.",
-            link: { url: `${adminUrl}edit.php?post_type=icb`, label: "All ShortCodes" },
+            title: __("Get the ID", "info-cards"),
+            body: richText(__("Go to <strong>Info Cards -> ShortCodes</strong> and note the <strong>ID</strong> of the card you want to embed.", "info-cards")),
+            link: { url: `${adminUrl}edit.php?post_type=icb`, label: __("All ShortCodes", "info-cards") },
           },
           {
             num: 2,
-            title: "Copy PHP Function",
-            body: "Copy the WordPress <code>do_shortcode</code> function: <pre><code>&lt;?php echo do_shortcode('[icb id=\"YOUR_ID\"]'); ?&gt;</code></pre>",
+            title: __("Copy PHP Function", "info-cards"),
+            body: richText(__("Copy the WordPress <code>do_shortcode</code> function: <pre><code><?php echo do_shortcode('[icb id=\"YOUR_ID\"]'); ?></code></pre>", "info-cards")),
           },
           {
             num: 3,
-            title: "Insert in Template",
-            body: "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.",
+            title: __("Insert in Template", "info-cards"),
+            body: richText(__("Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor.", "info-cards")),
           },
           {
             num: 4,
-            title: "Replace ID & Save",
-            body: "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your info card.",
+            title: __("Replace ID & Save", "info-cards"),
+            body: richText(__("Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your info card.", "info-cards")),
           },
         ],
       },
@@ -258,7 +265,7 @@ export const welcomeInfo = (adminUrl = "") => ({
     },
   ],
   changelogsLimit: 6,
-  changelogsReadMoreLabel: "View More Changelogs",
+  changelogsReadMoreLabel: __("View More Changelogs", "info-cards"),
 });
 
 export const demoInfo = {
@@ -266,135 +273,135 @@ export const demoInfo = {
   demos: [
     {
       icon: infoCardsIcon,
-      title: "Info Cards",
+      title: __("Info Cards", "info-cards"),
       children: [
         {
-          title: "Default",
+          title: __("Default", "info-cards"),
           category: "basic",
-          description: "Clean and minimal default layout design.",
+          description: __("Clean and minimal default layout design.", "info-cards"),
           url: "https://bblockswp.com/demo/info-card-default/",
         },
         {
-          title: "Theme 1",
+          title: __("Theme 1", "info-cards"),
           category: "theme",
-          description: "Modern styled layout with enhanced typography.",
+          description: __("Modern styled layout with enhanced typography.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-1/",
         },
         {
-          title: "Theme 2",
+          title: __("Theme 2", "info-cards"),
           category: "theme",
-          description: "Balanced layout with subtle design accents.",
+          description: __("Balanced layout with subtle design accents.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-2/",
         },
         {
-          title: "Theme 3",
+          title: __("Theme 3", "info-cards"),
           category: "theme",
-          description: "Elegant card layout with refined spacing.",
+          description: __("Elegant card layout with refined spacing.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-3/",
         },
         {
-          title: "Theme 4",
+          title: __("Theme 4", "info-cards"),
           category: "theme",
-          description: "Bold visual style with strong highlight areas.",
+          description: __("Bold visual style with strong highlight areas.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-4/",
         },
         {
-          title: "Theme 5",
+          title: __("Theme 5", "info-cards"),
           category: "theme",
-          description: "Clean boxed layout with modern UI elements.",
+          description: __("Clean boxed layout with modern UI elements.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-5/",
         },
         {
-          title: "Theme 6 (Pro)",
+          title: __("Theme 6 (Pro)", "info-cards"),
           category: "theme",
-          description: "Creative layout with layered design structure.",
+          description: __("Creative layout with layered design structure.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-6/",
         },
         {
-          title: "Theme 7 (Pro)",
+          title: __("Theme 7 (Pro)", "info-cards"),
           category: "theme",
-          description: "Minimal and spacious design for modern sites.",
+          description: __("Minimal and spacious design for modern sites.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-7/",
         },
         {
-          title: "Theme 8 (Pro)",
+          title: __("Theme 8 (Pro)", "info-cards"),
           category: "theme",
-          description: "Professional style layout with refined visuals.",
+          description: __("Professional style layout with refined visuals.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-8/",
         },
         {
-          title: "Theme 9 (Pro)",
+          title: __("Theme 9 (Pro)", "info-cards"),
           category: "theme",
-          description: "Advanced structured layout with stylish elements.",
+          description: __("Advanced structured layout with stylish elements.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-9/",
         },
         {
-          title: "Theme 10 (Pro)",
+          title: __("Theme 10 (Pro)", "info-cards"),
           category: "theme",
-          description: "Modern UI layout optimized for readability.",
+          description: __("Modern UI layout optimized for readability.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-10/",
         },
         {
-          title: "Theme 11 (Pro)",
+          title: __("Theme 11 (Pro)", "info-cards"),
           category: "theme",
-          description: "Creative visual layout with dynamic design.",
+          description: __("Creative visual layout with dynamic design.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-11/",
         },
         {
-          title: "Theme 12 (Pro)",
+          title: __("Theme 12 (Pro)", "info-cards"),
           category: "premium",
-          description: "Advanced premium layout with enhanced styling.",
+          description: __("Advanced premium layout with enhanced styling.", "info-cards"),
           url: "https://bblockswp.com/demo/info-cards-theme-12/",
         },
       ]
     },
     {
       icon: foldOutRevealIcon,
-      title: "3D Fold Out Reveal (Pro)",
+      title: __("3D Fold Out Reveal (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-3d-fold-out-reveal/",
     },
     {
       icon: expandingFlexCardsIcon,
-      title: "Expanding Flex Cards (Pro)",
+      title: __("Expanding Flex Cards (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-expanding-flex-cards/",
     },
     {
       icon: animatedGradientCardsIcon,
-      title: "Animated Gradient Cards (Pro)",
+      title: __("Animated Gradient Cards (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-animated-gradient-cards/",
     },
     {
       icon: expandableAnimatedCardSliderIcon,
-      title: "Expandable Animated Card Slider (Pro)",
+      title: __("Expandable Animated Card Slider (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-2/",
     },
     {
       icon: magnifyingGlassCardsIcon,
-      title: "Magnifying Glass Cards (Pro)",
+      title: __("Magnifying Glass Cards (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-magnifying-glass-card/",
     },
     {
       icon: newsCardsIcon,
-      title: "News Cards (Pro)",
+      title: __("News Cards (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-news-cards/",
     },
     {
       icon: playerCardsIcon,
-      title: "Player Cards (Pro)",
+      title: __("Player Cards (Pro)", "info-cards"),
       category: "basic",
-      description: "Clean and minimal default layout design.",
+      description: __("Clean and minimal default layout design.", "info-cards"),
       url: "https://bblockswp.com/demo/info-cards-player-cards/",
     }
 
@@ -408,7 +415,7 @@ export const pricingInfo = {
   planId: 29468,
   licenses: [1, 3, null],
   button: {
-    label: "Buy Now ➜",
+    label: __("Buy Now ➜", "info-cards"),
   },
   featured: {
     selected: 3, // choose from licenses item

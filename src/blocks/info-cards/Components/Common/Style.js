@@ -7,6 +7,10 @@
 		import { getBoxValue } from "../../../../../../bpl-tools/utils/functions";
 		import { sanitizeCSSValue } from "../../../../../../bpl-tools/utils/common";
 
+		// A comment that is left open would swallow the rest of the block's CSS ("red//**" becomes "red/*" when it is
+		// cleaned). None of the CSS here has a comment, so none may start. Addresses may contain "/*" and stay.
+		const CSS = ({ children }) => <style>{children.flat().join('').replace(/url\([^)]*\)|"[^"]*"|\/+\*+/g, part => part.startsWith('/') ? '' : part)}</style>;
+
 		const Style = ({ attributes, id }) => {
 		const {
 			cards,
@@ -65,7 +69,7 @@
 		));
 
 		return (
-			<style>
+			<CSS>
 			{`
 				${getTypoCSS("", titleTypo)?.googleFontLink}
 				${getTypoCSS("", descTypo)?.googleFontLink}
@@ -106,9 +110,6 @@
 				}
 				${cardsSl} .first4Theme img{
 					height: ${clean(imgHeight)}
-				}
-				${cardsSl} .vertical .card img{
-					max-height: ${clean(imgHeight)}
 				}
 				${cardsSl} .first4Theme .content, ${cardsSl} .theme5 .content {
 					padding: ${cleanBox(contentPadding)};
@@ -153,7 +154,7 @@
 
 			`;
 			})}
-			</style>
+			</CSS>
 		);
 		};
 

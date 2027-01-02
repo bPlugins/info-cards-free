@@ -122,9 +122,9 @@ const Style = ({
               value={contentAlign}
               onChange={(val) => setAttributes({ contentAlign: val })}
               options={[
-                { label: "Left", value: "left" },
-                { label: "Center", value: "center" },
-                { label: "Right", value: "right" },
+                { label: __("Left", "info-cards"), value: "left" },
+                { label: __("Center", "info-cards"), value: "center" },
+                { label: __("Right", "info-cards"), value: "right" },
               ]}
             />
 
@@ -201,9 +201,9 @@ const Style = ({
               value={btnAlign}
               onChange={(val) => setAttributes({ btnAlign: val })}
               options={[
-                { label: "Left", value: "left" },
-                { label: "Center", value: "center" },
-                { label: "Right", value: "right" },
+                { label: __("Left", "info-cards"), value: "left" },
+                { label: __("Center", "info-cards"), value: "center" },
+                { label: __("Right", "info-cards"), value: "right" },
               ]}
             />
 

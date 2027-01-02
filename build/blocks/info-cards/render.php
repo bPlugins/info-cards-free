@@ -51,6 +51,19 @@ $infocards_attributes['cards'] = $infocards_cards;
 $infocards_json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
 $infocards_clicks     = class_exists( 'InfoCards_Analytics' ) ? InfoCards_Analytics::click_data( $infocards_cards ) : null;
 
+$infocards_id          = wp_unique_id( 'icbCards-' );
+$infocards_json        = (string) wp_json_encode( $infocards_attributes, $infocards_json_flags );
+$infocards_clicks_json = $infocards_clicks ? (string) wp_json_encode( $infocards_clicks, $infocards_json_flags ) : '';
+
+// WordPress runs shortcodes in the finished page, also inside these attributes, and some break the JSON.
+InfoCards_Plugin::remember_json(
+	$infocards_id,
+	[
+		'data-attributes' => $infocards_json,
+		'data-clicks'     => $infocards_clicks_json,
+	]
+);
+
 // WordPress prints the class "align" when no alignment is chosen (the saved default is ""): left out.
 $infocards_wrapper = get_block_wrapper_attributes();
 if ( empty( $attributes['align'] ) ) {
@@ -59,10 +72,10 @@ if ( empty( $attributes['align'] ) ) {
 ?>
 <div
 	<?php echo wp_kses_data( $infocards_wrapper ); ?>
-	id="<?php echo esc_attr( wp_unique_id( 'icbCards-' ) ); ?>"
+	id="<?php echo esc_attr( $infocards_id ); ?>"
 	<?php if ( $infocards_clicks ) : ?>
-	data-clicks='<?php echo esc_attr( wp_json_encode( $infocards_clicks, $infocards_json_flags ) ); ?>'
+	data-clicks='<?php echo esc_attr( $infocards_clicks_json ); ?>'
 	<?php endif; ?>
 	data-google-fonts="<?php echo InfoCards_Settings::google_fonts() ? '1' : '0'; ?>"
-	data-attributes='<?php echo esc_attr( wp_json_encode( $infocards_attributes, $infocards_json_flags ) ); ?>'>
+	data-attributes='<?php echo esc_attr( $infocards_json ); ?>'>
 </div>

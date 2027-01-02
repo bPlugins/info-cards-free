@@ -24,33 +24,6 @@ $shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
     width: 100%;
   }
 
-  &.is-stacked {
-    padding: 12px;
-    margin: 10px 0;
-    width: 100%;
-
-    .infoCardsShortCodeInner {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 8px;
-    }
-
-    .infoCardsShortCodeHeader {
-      span {
-        text-align: left;
-        font-size: 13px;
-        margin-bottom: 0;
-        white-space: normal;
-        line-height: 1.4;
-        text-wrap: nowrap;
-      }
-    }
-
-    .infoCardsShortCodeInputWrapper {
-      min-width: 100%;
-    }
-  }
-
   .infoCardsShortCodeHeader {
     margin-bottom: 0px;
     flex-shrink: 0;

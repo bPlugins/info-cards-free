@@ -967,13 +967,15 @@ class InfoCards_Analytics {
 		$this->put_csv_row(
 			$out,
 			[
-				'Card',
-				sprintf( 'Clicks (last %d days)', $range ),
-				sprintf( 'Clicks (previous %d days)', $range ),
-				'Change %',
-				'All-time clicks',
-				'Last clicked',
-				'Page',
+				__( 'Card', 'info-cards' ),
+				/* translators: %d: number of days. */
+				sprintf( __( 'Clicks (last %d days)', 'info-cards' ), $range ),
+				/* translators: %d: number of days. */
+				sprintf( __( 'Clicks (previous %d days)', 'info-cards' ), $range ),
+				__( 'Change %', 'info-cards' ),
+				__( 'All-time clicks', 'info-cards' ),
+				__( 'Last clicked', 'info-cards' ),
+				__( 'Page', 'info-cards' ),
 			]
 		);
 

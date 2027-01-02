@@ -1,4 +1,4 @@
-# Copyright (C) 2026 bPlugins
+# Copyright (C) 2027 bPlugins
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
@@ -9,15 +9,16 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T04:21:25+00:00\n"
+"POT-Creation-Date: 2027-01-02T03:21:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: info-cards\n"
 
 #. Plugin Name of the plugin
 #: info-cards.php
-#: includes/class-infocards-plugin.php:168
-#: includes/class-infocards-plugin.php:614
+#: includes/class-infocards-plugin.php:179
+#: includes/class-infocards-plugin.php:692
+#: build/admin-dashboard.js:1
 msgid "Info Cards"
 msgstr ""
 
@@ -59,89 +60,127 @@ msgid "3M"
 msgstr ""
 
 #: includes/class-infocards-analytics.php:954
-#: includes/class-infocards-analytics.php:1136
-#: includes/class-infocards-analytics.php:1157
+#: includes/class-infocards-analytics.php:1138
+#: includes/class-infocards-analytics.php:1159
+#: includes/class-infocards-rest-controller.php:65
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/class-infocards-analytics.php:1233
+#: includes/class-infocards-analytics.php:970
+#: includes/views/analytics.php:333
+#: build/blocks/info-cards/index.js:1
+msgid "Card"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-infocards-analytics.php:972
+#, php-format
+msgid "Clicks (last %d days)"
+msgstr ""
+
+#. translators: %d: number of days.
+#: includes/class-infocards-analytics.php:974
+#, php-format
+msgid "Clicks (previous %d days)"
+msgstr ""
+
+#: includes/class-infocards-analytics.php:975
+msgid "Change %"
+msgstr ""
+
+#: includes/class-infocards-analytics.php:976
+msgid "All-time clicks"
+msgstr ""
+
+#: includes/class-infocards-analytics.php:977
+#: includes/views/analytics.php:346
+msgid "Last clicked"
+msgstr ""
+
+#: includes/class-infocards-analytics.php:978
+msgid "Page"
+msgstr ""
+
+#: includes/class-infocards-analytics.php:1235
 msgid "You are not allowed to view this page."
 msgstr ""
 
-#: includes/class-infocards-analytics.php:1310
+#: includes/class-infocards-analytics.php:1312
 msgid "no change"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:186
+#: includes/class-infocards-plugin.php:197
 msgid "ShortCodes"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:187
-#: includes/class-infocards-plugin.php:578
-#: includes/class-infocards-plugin.php:599
+#: includes/class-infocards-plugin.php:198
+#: includes/class-infocards-plugin.php:656
+#: includes/class-infocards-plugin.php:677
 msgid "ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:188
+#: includes/class-infocards-plugin.php:199
+#: build/admin-dashboard.js:1
 msgid "Add New"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:189
+#: includes/class-infocards-plugin.php:200
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:190
+#: includes/class-infocards-plugin.php:201
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:191
+#: includes/class-infocards-plugin.php:202
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:192
+#: includes/class-infocards-plugin.php:203
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:193
+#: includes/class-infocards-plugin.php:204
 msgid "Search ShortCodes"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:194
+#: includes/class-infocards-plugin.php:205
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:579
+#: includes/class-infocards-plugin.php:657
 msgid "Date"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:600
+#: includes/class-infocards-plugin.php:678
 #: build/admin-post.js:1
+#: build/blocks/info-cards/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:613
+#: includes/class-infocards-plugin.php:691
 msgid "Info Cards - bPlugins"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:625
+#: includes/class-infocards-plugin.php:703
 msgid "Help And Demo - bPlugins"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:626
+#: includes/class-infocards-plugin.php:704
 msgid "Help And Demo"
 msgstr ""
 
-#: includes/class-infocards-plugin.php:702
+#: includes/class-infocards-plugin.php:780
 #: includes/class-infocards-settings.php:175
 #: includes/class-infocards-settings.php:198
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:712
+#: includes/class-infocards-plugin.php:790
 msgid "Invalid data."
 msgstr ""
 
-#: includes/class-infocards-plugin.php:733
+#: includes/class-infocards-plugin.php:811
 #: build/admin-dashboard.js:1
 msgid "Upgrade to Pro"
 msgstr ""
@@ -283,11 +322,6 @@ msgstr ""
 msgid "Nothing clicked in this range."
 msgstr ""
 
-#: includes/views/analytics.php:333
-#: build/blocks/info-cards/index.js:1
-msgid "Card"
-msgstr ""
-
 #. translators: %d: number of days in the selected range.
 #: includes/views/analytics.php:338
 #, php-format
@@ -304,10 +338,6 @@ msgstr ""
 
 #: includes/views/analytics.php:345
 msgid "All time"
-msgstr ""
-
-#: includes/views/analytics.php:346
-msgid "Last clicked"
 msgstr ""
 
 #: includes/views/analytics.php:400
@@ -910,7 +940,382 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
+#: build/admin-dashboard.js:1
+msgid "Info Cards — Add Text and Media in Card Layouts."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The Info Cards Block Plugin for WordPress allows you to create beautifully designed and informative cards within your content . With this plugin, you can present your content interactively and engagingly, making it easier for your audience to consume and understand your message."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "6 Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the block editor. Click <strong>+</strong> or type <strong>/Info Cards</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick a Layout"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Choose a card layout or one of the <strong>6 ready-made themes</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add Your Content"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add a title, description, image, button and link to each card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Style & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Adjust colors, typography, spacing and corners, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create an Info Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Info Cards -> ShortCodes</strong> and click <strong>Add New</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build & Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add your cards, configure the layout, and <strong>Publish</strong> the post."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Info Cards -> ShortCodes</strong> to find and copy the shortcode (e.g. <code>[icb id=\"123\"]</code>)."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "All ShortCodes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste & Display"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the shortcode into any post, page, widget, or page builder layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Info Cards -> ShortCodes</strong> and click <strong>Add New</strong> to build and publish a card, then copy its shortcode."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit with Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open any post or page in the <strong>Elementor</strong> editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor elements panel and drag it into your layout."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste your shortcode (e.g., <code>[icb id=\"123\"]</code>) into the widget input field and save your changes."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get the ID"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <strong>Info Cards -> ShortCodes</strong> and note the <strong>ID</strong> of the card you want to embed."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy PHP Function"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the WordPress <code>do_shortcode</code> function: <pre><code><?php echo do_shortcode('[icb id=\"YOUR_ID\"]'); ?></code></pre>"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Insert in Template"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open your theme or template files (e.g., <code>single.php</code>, <code>page.php</code>) in an editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Replace ID & Save"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste the code into your PHP file and replace <code>YOUR_ID</code> with the actual ID of your info card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clean and minimal default layout design."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Theme 1"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Modern styled layout with enhanced typography."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Theme 2"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Balanced layout with subtle design accents."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Theme 3"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Elegant card layout with refined spacing."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Theme 4"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Bold visual style with strong highlight areas."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+#: build/blocks/info-cards/index.js:1
+msgid "Theme 5"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Clean boxed layout with modern UI elements."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 6 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Creative layout with layered design structure."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 7 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Minimal and spacious design for modern sites."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 8 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Professional style layout with refined visuals."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 9 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Advanced structured layout with stylish elements."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 10 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Modern UI layout optimized for readability."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 11 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Creative visual layout with dynamic design."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 12 (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Advanced premium layout with enhanced styling."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "3D Fold Out Reveal (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Expanding Flex Cards (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Animated Gradient Cards (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Expandable Animated Card Slider (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Magnifying Glass Cards (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "News Cards (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Player Cards (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fully Customizable Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Custom Color Controls"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "6 Built-In Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Column & Gap Settings"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Image Support in Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Button & Card Links"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography Controls"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Responsive Card Layout"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Shortcode to Use Info Cards Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gradient Backgrounds"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Card Radius, Padding & Shadow"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Click Analytics with CSV Export"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "7 More Ready-Made Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "8 More Card Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Advanced Layout Templates"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Hover & Animation Effects of the Pro Themes"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Custom Analytics Date Ranges"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Info Cards Pro adds 7 more themes, 8 more card blocks and custom date ranges in the analytics, with a 14-day money-back guarantee."
+msgstr ""
+
 #: build/admin-post.js:1
+#: build/blocks/info-cards/index.js:1
 msgid "Copied Successfully!"
 msgstr ""
 
@@ -986,10 +1391,6 @@ msgstr ""
 
 #: build/blocks/info-cards/index.js:1
 msgid "Image"
-msgstr ""
-
-#: build/blocks/info-cards/index.js:1
-msgid "Default"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
@@ -1486,7 +1887,23 @@ msgid "Button Show"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
+msgid "Delete"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Add New Card"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
 msgid "Layout"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Vertical"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Horizontal"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
@@ -1554,6 +1971,10 @@ msgid "Alignment"
 msgstr ""
 
 #: build/blocks/info-cards/index.js:1
+msgid "Center"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
 msgid "Title"
 msgstr ""
 
@@ -1595,6 +2016,38 @@ msgstr ""
 
 #: build/blocks/info-cards/index.js:1
 msgid "Enter Description"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme-1"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme-2"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme-3"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme-4"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Theme-5"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/blocks/info-cards/index.js:1
+msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/blocks/info-cards/block.json

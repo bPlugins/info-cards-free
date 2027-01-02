@@ -58,6 +58,13 @@ class InfoCards_Plugin {
 	private static $drafts = 0;
 
 	/**
+	 * JSON of blocks whose texts have square brackets, by id and attribute, see repair_json().
+	 *
+	 * @var array<string, array<string, string>>
+	 */
+	private static $json = [];
+
+	/**
 	 * Hooks.
 	 */
 	public function __construct() {
@@ -67,6 +74,10 @@ class InfoCards_Plugin {
 		add_filter( 'use_block_editor_for_post', [ $this, 'use_block_editor' ], 999, 2 );
 		add_shortcode( 'icb', [ $this, 'shortcode' ] );
 		add_filter( 'content_save_pre', [ $this, 'filter_card_text' ], 11 );
+
+		// Right after do_shortcode(), which runs at 11.
+		add_filter( 'the_content', [ $this, 'repair_json' ], 12 );
+		add_filter( 'widget_block_content', [ $this, 'repair_json' ], 12 );
 
 		add_action( 'admin_menu', [ $this, 'admin_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'admin_enqueue_scripts' ] );
@@ -182,7 +193,7 @@ class InfoCards_Plugin {
 		register_post_type(
 			self::POST_TYPE,
 			[
-				'labels'              => [
+				'labels'                => [
 					'name'          => __( 'ShortCodes', 'info-cards' ),
 					'singular_name' => __( 'ShortCode', 'info-cards' ),
 					'add_new'       => __( 'Add New', 'info-cards' ),
@@ -193,19 +204,21 @@ class InfoCards_Plugin {
 					'search_items'  => __( 'Search ShortCodes', 'info-cards' ),
 					'not_found'     => __( 'Sorry, we couldn\'t find the ShortCode you are looking for.', 'info-cards' ),
 				],
-				'public'              => false,
-				'show_ui'             => true,
-				'show_in_rest'        => true,
-				'publicly_queryable'  => false,
-				'show_in_menu'        => self::DASHBOARD_SLUG,
-				'exclude_from_search' => true,
-				'has_archive'         => false,
-				'hierarchical'        => false,
-				'capability_type'     => 'page',
-				'rewrite'             => false,
-				'supports'            => [ 'title', 'editor' ],
-				'template'            => [ [ self::BLOCK ] ],
-				'template_lock'       => 'all',
+				'public'                => false,
+				'show_ui'               => true,
+				'show_in_rest'          => true,
+				// Published ShortCodes are not for visitors.
+				'rest_controller_class' => InfoCards_REST_Controller::class,
+				'publicly_queryable'    => false,
+				'show_in_menu'          => self::DASHBOARD_SLUG,
+				'exclude_from_search'   => true,
+				'has_archive'           => false,
+				'hierarchical'          => false,
+				'capability_type'       => 'page',
+				'rewrite'               => false,
+				'supports'              => [ 'title', 'editor' ],
+				'template'              => [ [ self::BLOCK ] ],
+				'template_lock'         => 'all',
 			]
 		);
 	}
@@ -352,6 +365,71 @@ class InfoCards_Plugin {
 		}
 
 		return null;
+	}
+
+	/**
+	 * Keeps the JSON of a block whose texts have square brackets. Called by render.php.
+	 *
+	 * @param string                $id   Id of the block's element.
+	 * @param array<string, string> $json JSON by attribute name. Quotes in a text are \u0022, so everything
+	 *                                    between two quotes is one text.
+	 * @return void
+	 */
+	public static function remember_json( $id, array $json ) {
+		foreach ( $json as $name => $value ) {
+			if ( self::typed_shortcodes( $value ) !== $value ) {
+				self::$json[ $id ][ $name ] = $value;
+			}
+		}
+	}
+
+	/**
+	 * WordPress runs the shortcodes of a page after the blocks are rendered, also in the texts of the cards. One
+	 * that prints HTML ([audio], [video]) breaks the JSON, and the whole block stayed empty. Only such a
+	 * block gets its JSON back, with the shortcodes as typed. Where the JSON is still good nothing changes: a
+	 * shortcode that prints plain text, such as a year, goes on working in a card.
+	 *
+	 * @param string $content Content after do_shortcode().
+	 * @return string
+	 */
+	public function repair_json( $content ) {
+		if ( ! self::$json || ! is_string( $content ) || false === strpos( $content, 'wp-block-icb-cards' ) ) {
+			return $content;
+		}
+
+		$tags    = new WP_HTML_Tag_Processor( $content );
+		$changed = false;
+
+		while ( $tags->next_tag( [ 'class_name' => 'wp-block-icb-cards' ] ) ) {
+			$id = $tags->get_attribute( 'id' );
+
+			foreach ( is_string( $id ) && isset( self::$json[ $id ] ) ? self::$json[ $id ] : [] as $name => $json ) {
+				$now = $tags->get_attribute( $name );
+
+				if ( is_string( $now ) && null === json_decode( $now ) ) {
+					$tags->set_attribute( $name, self::typed_shortcodes( $json ) );
+					$changed = true;
+				}
+			}
+		}
+
+		return $changed ? $tags->get_updated_html() : $content;
+	}
+
+	/**
+	 * The JSON with [ and ] in its texts as \u005b and \u005d, so no later do_shortcode() finds a shortcode.
+	 *
+	 * @param string $json JSON.
+	 * @return string
+	 */
+	private static function typed_shortcodes( $json ) {
+		return (string) preg_replace_callback(
+			'/"[^"]*+"/',
+			static function ( $text ) {
+				return str_replace( [ '[', ']' ], [ '\u005b', '\u005d' ], $text[0] );
+			},
+			$json
+		);
 	}
 
 	/**

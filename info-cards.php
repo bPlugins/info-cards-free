@@ -53,6 +53,7 @@ if ( ! $infocards_pro_active && ! defined( 'INFOCARDS_VERSION' ) ) {
 
 	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-settings.php';
 	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-analytics.php';
+	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-rest-controller.php';
 	require_once INFOCARDS_DIR_PATH . 'includes/class-infocards-plugin.php';
 
 	new InfoCards_Settings();

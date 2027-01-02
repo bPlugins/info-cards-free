@@ -4,6 +4,7 @@ import theme2Preview from '../../../images/previews/theme2.png';
 import theme3Preview from '../../../images/previews/theme3.png';
 import theme4Preview from '../../../images/previews/theme4.png';
 import theme5Preview from '../../../images/previews/theme5.png';
+  import { __ } from "@wordpress/i18n";
   import { produce } from "immer";
   import Cards from "../Components/Backend/Cards";
 
@@ -2121,7 +2122,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
 
   export const toolTipPresets = [
     {
-      label: "Default",
+      label: __("Default", "info-cards"),
       value: "default",
       img: defaultPreview,
       height: "auto",
@@ -2129,7 +2130,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
      
     },
     {
-      label: "Theme-1",
+      label: __("Theme-1", "info-cards"),
       value: "theme1",
       img: theme1Preview,
       height: "auto",
@@ -2137,7 +2138,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
       
     },
     {
-      label: "Theme-2",
+      label: __("Theme-2", "info-cards"),
       value: "theme2",
       img: theme2Preview,
       height: "auto",
@@ -2145,7 +2146,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
       
     },
     {
-      label: "Theme-3",
+      label: __("Theme-3", "info-cards"),
       value: "theme3",
       img: theme3Preview,
       height: "auto",
@@ -2153,7 +2154,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
      
     },
     {
-      label: "Theme-4",
+      label: __("Theme-4", "info-cards"),
       value: "theme4",
       img: theme4Preview,
       height: "auto",
@@ -2161,7 +2162,7 @@ import theme5Preview from '../../../images/previews/theme5.png';
     
     },
     {
-      label: "Theme-5",
+      label: __("Theme-5", "info-cards"),
       value: "theme5",
       img: theme5Preview,
       height: "auto",

@@ -172,7 +172,7 @@ const General = ({
                         className="removeItem"
                         onClick={() => handleCardDelete(index)}
                       >
-                        <Dashicon icon="no" /> Delete
+                        <Dashicon icon="no" /> {__("Delete", "info-cards")}
                       </Button>
                     )}
 
@@ -180,7 +180,7 @@ const General = ({
                       className="duplicateItem"
                       onClick={(e) => onDuplicateCard(e, index)}
                     >
-                      {gearIcon} Duplicate
+                      {gearIcon} {__("Duplicate", "info-cards")}
                     </Button>
                   </PanelRow>
                 </PanelBody>
@@ -189,7 +189,7 @@ const General = ({
 
             <div className="addItem mt15">
               <Button onClick={() => onAddCard()}>
-                <Dashicon icon="plus" /> Add New Card
+                <Dashicon icon="plus" /> {__("Add New Card", "info-cards")}
               </Button>
             </div>
           </PanelBody>
@@ -214,8 +214,8 @@ const General = ({
                 });
               }}
               options={[
-                { label: "Vertical", value: "vertical" },
-                { label: "Horizontal", value: "horizontal" },
+                { label: __("Vertical", "info-cards"), value: "vertical" },
+                { label: __("Horizontal", "info-cards"), value: "horizontal" },
               ]}
             />
 
@@ -367,12 +367,12 @@ const General = ({
              
               }}
               options={[
-                { label: "Default", value: "default" },
-                { label: "Theme 1", value: "theme1" },
-                { label: "Theme 2", value: "theme2" },
-                { label: "Theme 3", value: "theme3" },
-                { label: "Theme 4", value: "theme4" },
-                { label: "Theme 5", value: "theme5" }
+                { label: __("Default", "info-cards"), value: "default" },
+                { label: __("Theme 1", "info-cards"), value: "theme1" },
+                { label: __("Theme 2", "info-cards"), value: "theme2" },
+                { label: __("Theme 3", "info-cards"), value: "theme3" },
+                { label: __("Theme 4", "info-cards"), value: "theme4" },
+                { label: __("Theme 5", "info-cards"), value: "theme5" }
               
               ]}
             />
@@ -439,11 +439,11 @@ const General = ({
                   onChange={(val) => setAttributes({ imgPos: val })}
                   options={[
                     {
-                      label: "vertical" === layout ? "Top" : "Left",
+                      label: "vertical" === layout ? __("Top", "info-cards") : __("Left", "info-cards"),
                       value: "first",
                     },
                     {
-                      label: "vertical" === layout ? "Bottom" : "Right",
+                      label: "vertical" === layout ? __("Bottom", "info-cards") : __("Right", "info-cards"),
                       value: "last",
                     },
                   ]}

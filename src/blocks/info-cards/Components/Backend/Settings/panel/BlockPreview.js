@@ -4,15 +4,14 @@ import "./style.scss";
 const BlockPreview = ({ options, value, onChange }) => {
   const [activeIndex, setActiveIndex] = useState(null);
   const handleButtonClick = (blockValue, idx) => {
-    onChange(blockValue);
+    // The theme in use stays as it is, with the colours and columns that were changed.
+    if (blockValue !== value) {
+      onChange(blockValue);
+    }
     setActiveIndex(idx);
-    handleBlockReplace(blockValue);
   };
   const handleMouseInteraction = (idx, isEnter) => {
     setActiveIndex(isEnter ? idx : null);
-  };
-  const handleBlockReplace = (blockContent) => {
-    onChange(blockContent);
   };
 
   return (

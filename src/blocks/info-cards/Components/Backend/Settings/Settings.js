@@ -4,6 +4,7 @@
   } from "@wordpress/block-editor";
 
 
+  import { __ } from "@wordpress/i18n";
   import { TabPanel } from "@wordpress/components";
 
   import General from "./General/General";
@@ -37,8 +38,8 @@ import { BBlocksAds } from "../../../../../../../bpl-tools/Components";
             className="bPlTabPanel"
             activeClass="activeTab"
             tabs={[
-              { name: "general", title: "General" },
-              { name: "style", title: "Style" },
+              { name: "general", title: __("General", "info-cards") },
+              { name: "style", title: __("Style", "info-cards") },
             ]}
           >
             {(tab) => (

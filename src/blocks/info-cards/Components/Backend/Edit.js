@@ -1,5 +1,5 @@
 import { useBlockProps } from "@wordpress/block-editor";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { produce } from "immer";
 import { withSelect } from "@wordpress/data";
 
@@ -17,10 +17,6 @@ const Edit = ({ attributes, setAttributes, clientId ,device,CPTType,currentPostI
  const isBacked=true;
  const [activeIndex, setActiveIndex] = useState(0);
 
-
-  useEffect(() => {
-    clientId && setAttributes({ clientId });
-  }, [clientId]);
 
   function updateCard(index, property, value) {
     const cardsCopy = produce(cards, (draft) => {

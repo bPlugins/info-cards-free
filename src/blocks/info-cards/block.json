@@ -15,6 +15,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": [ "", "none", "left", "center", "right", "wide", "full" ],
 			"default": ""
 		},
 		"clientId": {
